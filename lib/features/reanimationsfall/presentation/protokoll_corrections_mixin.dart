@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/protokoll_entry_actions.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/vorbehandlung_dialog.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/protokoll_entry_actions.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/vorbehandlung_dialog.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
 
 /// Shared correction handling for the running case, the live Protokoll and
 /// the completed Protokoll.

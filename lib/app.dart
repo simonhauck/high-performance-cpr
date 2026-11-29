@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/core/clock.dart';
-import 'package:hp_cpr/core/vibrator.dart';
-import 'package:hp_cpr/core/wake_lock.dart';
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/start_page.dart';
-import 'package:hp_cpr/features/settings/data/disclaimer_store.dart';
-import 'package:hp_cpr/features/settings/domain/app_settings.dart';
-import 'package:hp_cpr/features/tutorial/data/tutorial_store.dart';
-import 'package:hp_cpr/features/tutorial/presentation/demo_start_request.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/navigation/app_routes.dart';
-import 'package:hp_cpr/ui/theme/due_colors.dart';
+import 'package:high_performance_cpr/core/clock.dart';
+import 'package:high_performance_cpr/core/vibrator.dart';
+import 'package:high_performance_cpr/core/wake_lock.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/start_page.dart';
+import 'package:high_performance_cpr/features/settings/data/disclaimer_store.dart';
+import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
+import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart';
+import 'package:high_performance_cpr/features/tutorial/presentation/demo_start_request.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
+import 'package:high_performance_cpr/ui/theme/due_colors.dart';
 
 class HpCprApp extends StatefulWidget {
   const HpCprApp({
@@ -93,7 +93,7 @@ class _HpCprAppState extends State<HpCprApp> {
     const seedColor = Color(0xFF1565C0);
 
     return MaterialApp(
-      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      onGenerateTitle: (context) => AppLocalizations.of(context).appLongTitle,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: seedColor),

@@ -1,10 +1,10 @@
-import 'package:hp_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/adrenalin.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/amiodaron.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/messwert.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/schock.dart';
+import 'package:high_performance_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/adrenalin.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/amiodaron.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/messwert.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/schock.dart';
 
 /// Encodes a [ReanimationsfallState] for the local store.
 Map<String, dynamic> reanimationsfallStateToJson(ReanimationsfallState state) {

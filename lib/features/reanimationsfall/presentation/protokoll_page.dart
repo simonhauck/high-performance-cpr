@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/protokoll_corrections_mixin.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/protokoll_liste.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/layout/content_page_scaffold.dart';
-import 'package:hp_cpr/ui/navigation/app_routes.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/protokoll_corrections_mixin.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/protokoll_liste.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/layout/content_page_scaffold.dart';
+import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
 /// The Protokoll of the currently running Reanimationsfall.
 class ProtokollPage extends StatefulWidget {

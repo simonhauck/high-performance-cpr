@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/core/vibrator.dart';
-import 'package:hp_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
-import 'package:hp_cpr/features/settings/domain/app_settings.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/layout/content_page_scaffold.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
-import 'package:hp_cpr/ui/navigation/app_destination.dart';
-import 'package:hp_cpr/ui/navigation/app_routes.dart';
+import 'package:high_performance_cpr/core/vibrator.dart';
+import 'package:high_performance_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
+import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/layout/content_page_scaffold.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/navigation/app_destination.dart';
+import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
 /// The app-wide settings for the Leitlinienprofil and alert signals.
 class SettingsPage extends StatefulWidget {

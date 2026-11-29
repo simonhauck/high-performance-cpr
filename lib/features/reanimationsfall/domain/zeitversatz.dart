@@ -1,10 +1,10 @@
-import 'package:hp_cpr/features/reanimationsfall/domain/adrenalin.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/amiodaron.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/ereignisse.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/messwert.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/protokoll.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/schock.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/adrenalin.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/amiodaron.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/ereignisse.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/messwert.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/protokoll.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/schock.dart';
 
 /// Moves a recorded event's case-relative time by [versatz].
 ///

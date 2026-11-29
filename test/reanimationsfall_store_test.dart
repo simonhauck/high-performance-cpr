@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
 
 import 'support/fake_clock.dart';
 

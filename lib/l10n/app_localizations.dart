@@ -94,11 +94,17 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('de')];
 
-  /// Name der App
+  /// Kurzname der App
   ///
   /// In de, this message translates to:
   /// **'HP-CPR'**
   String get appTitle;
+
+  /// Ausgeschriebener Name der App für Browser-Tab und App-Umschalter
+  ///
+  /// In de, this message translates to:
+  /// **'High-Performance CPR'**
+  String get appLongTitle;
 
   /// Überschrift der Startseite
   ///

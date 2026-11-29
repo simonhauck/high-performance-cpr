@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:hp_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_state_json.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/messwert.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
+import 'package:high_performance_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_state_json.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/messwert.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
 
 import 'support/fake_clock.dart';
 

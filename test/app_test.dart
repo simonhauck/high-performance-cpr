@@ -3,17 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-import 'package:hp_cpr/app.dart';
-import 'package:hp_cpr/features/about/presentation/about_page.dart';
-import 'package:hp_cpr/features/einsatzlog/presentation/einsatzlog_page.dart';
-import 'package:hp_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/phase_action_bar.dart';
-import 'package:hp_cpr/features/settings/data/disclaimer_store.dart';
-import 'package:hp_cpr/features/settings/domain/app_settings.dart';
-import 'package:hp_cpr/features/tutorial/data/tutorial_store.dart';
-import 'package:hp_cpr/ui/theme/due_colors.dart';
+import 'package:high_performance_cpr/app.dart';
+import 'package:high_performance_cpr/features/about/presentation/about_page.dart';
+import 'package:high_performance_cpr/features/einsatzlog/presentation/einsatzlog_page.dart';
+import 'package:high_performance_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/phase_action_bar.dart';
+import 'package:high_performance_cpr/features/settings/data/disclaimer_store.dart';
+import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
+import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart';
+import 'package:high_performance_cpr/ui/theme/due_colors.dart';
 
 import 'support/fake_clock.dart';
 import 'support/fake_vibrator.dart';
@@ -36,7 +36,7 @@ void main() {
     store = InMemoryReanimationsfallStore();
     PackageInfo.setMockInitialValues(
       appName: 'HP-CPR',
-      packageName: 'de.simonhauck.hp_cpr',
+      packageName: 'io.github.simonhauck.highperformancecpr',
       version: '0.1.0',
       buildNumber: '1',
       buildSignature: '',
@@ -2706,7 +2706,7 @@ void main() {
   ) async {
     LicenseRegistry.addLicense(() async* {
       yield const LicenseEntryWithLineBreaks([
-        'hp_cpr',
+        'high_performance_cpr',
       ], 'MIT License\n\nCopyright (c) 2026 Simon Hauck');
       yield const LicenseEntryWithLineBreaks([
         'wakelock_plus',
@@ -2723,10 +2723,10 @@ void main() {
     expect(find.text('HP-CPR'), findsOneWidget);
     expect(find.text('0.1.0 (Build 1)'), findsOneWidget);
     expect(find.text('MIT-Lizenz · © 2026 Simon Hauck'), findsOneWidget);
-    expect(find.text('hp_cpr'), findsOneWidget);
+    expect(find.text('high_performance_cpr'), findsOneWidget);
     expect(find.text('wakelock_plus'), findsOneWidget);
 
-    await tester.tap(find.text('hp_cpr'));
+    await tester.tap(find.text('high_performance_cpr'));
     await tester.pumpAndSettle();
 
     expect(

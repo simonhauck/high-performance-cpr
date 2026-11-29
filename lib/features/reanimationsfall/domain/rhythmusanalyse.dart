@@ -1,4 +1,4 @@
-import 'package:hp_cpr/features/reanimationsfall/domain/protokoll_ereignis.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/protokoll_ereignis.dart';
 
 /// The first-step category of a Rhythmusanalyse result.
 enum RhythmusanalyseKategorie { schockbar, nichtSchockbar, rosc, unklar }

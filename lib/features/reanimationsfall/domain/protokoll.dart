@@ -1,6 +1,6 @@
-import 'package:hp_cpr/features/reanimationsfall/domain/ereignisse.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/messwert.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/ereignisse.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/messwert.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
 
 /// The kind of an entry in a [Protokoll].
 enum ProtokollEintragTyp {

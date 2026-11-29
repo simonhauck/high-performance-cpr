@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:hp_cpr/core/app_info.dart';
-import 'package:hp_cpr/features/datenschutz/presentation/datenschutz_page.dart';
-import 'package:hp_cpr/features/impressum/presentation/impressum_page.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/layout/content_page_scaffold.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
-import 'package:hp_cpr/ui/navigation/app_destination.dart';
-import 'package:hp_cpr/ui/navigation/app_routes.dart';
+import 'package:high_performance_cpr/core/app_info.dart';
+import 'package:high_performance_cpr/features/datenschutz/presentation/datenschutz_page.dart';
+import 'package:high_performance_cpr/features/impressum/presentation/impressum_page.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/layout/content_page_scaffold.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/navigation/app_destination.dart';
+import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
-const _githubUrl = 'https://github.com/simonhauck/hp-cpr';
+const _githubUrl = 'https://github.com/simonhauck/high-performance-cpr';
 
 /// The app name, installed version, description, copyright, and links.
 class AboutPage extends StatefulWidget {

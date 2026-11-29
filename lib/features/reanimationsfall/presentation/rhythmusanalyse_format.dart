@@ -1,5 +1,5 @@
-import 'package:hp_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
 
 /// The German label shown for a recorded Rhythmusanalyse result.
 String rhythmusanalyseErgebnisLabel(

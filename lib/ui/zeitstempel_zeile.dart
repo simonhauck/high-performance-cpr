@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/features/reanimationsfall/presentation/timer_format.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/timer_format.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
 
 /// The case time over wall time column shared by all time-stamped rows.
 class ZeitstempelSpalte extends StatelessWidget {

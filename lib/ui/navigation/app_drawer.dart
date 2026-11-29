@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/features/tutorial/presentation/tutorial_page.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
-import 'package:hp_cpr/ui/navigation/app_destination.dart';
-import 'package:hp_cpr/ui/navigation/app_routes.dart';
+import 'package:high_performance_cpr/features/tutorial/presentation/tutorial_page.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/navigation/app_destination.dart';
+import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
 /// The app-wide drawer with the menu destinations.
 class AppDrawer extends StatelessWidget {

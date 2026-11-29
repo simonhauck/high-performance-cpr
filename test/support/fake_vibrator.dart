@@ -1,4 +1,4 @@
-import 'package:hp_cpr/core/vibrator.dart';
+import 'package:high_performance_cpr/core/vibrator.dart';
 
 class FakeVibrator implements Vibrator {
   int calls = 0;

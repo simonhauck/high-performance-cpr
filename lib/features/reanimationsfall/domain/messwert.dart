@@ -1,4 +1,4 @@
-import 'package:hp_cpr/features/reanimationsfall/domain/protokoll_ereignis.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/protokoll_ereignis.dart';
 
 /// The supported Messwerte types.
 enum MesswertTyp { temperatur, blutzucker, blutdruck, herzfrequenz }

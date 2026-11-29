@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:hp_cpr/ui/format/wall_time_format.dart';
+import 'package:high_performance_cpr/ui/format/wall_time_format.dart';
 
 void main() {
   test('a date is shown as dd.MM.yyyy with zero-padded day and month', () {

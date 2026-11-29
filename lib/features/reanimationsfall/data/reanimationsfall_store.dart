@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_state_json.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_state_json.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
 
 /// The local store for active, completed, and discarded Reanimationsfälle.
 abstract interface class ReanimationsfallStore {

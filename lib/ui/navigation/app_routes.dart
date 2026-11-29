@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/core/clock.dart';
-import 'package:hp_cpr/core/vibrator.dart';
-import 'package:hp_cpr/features/about/presentation/about_page.dart';
-import 'package:hp_cpr/features/einsatzlog/presentation/einsatzlog_page.dart';
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
-import 'package:hp_cpr/features/settings/domain/app_settings.dart';
-import 'package:hp_cpr/features/settings/presentation/settings_page.dart';
-import 'package:hp_cpr/features/tutorial/data/tutorial_store.dart';
-import 'package:hp_cpr/features/tutorial/presentation/demo_start_request.dart';
-import 'package:hp_cpr/ui/navigation/app_destination.dart';
+import 'package:high_performance_cpr/core/clock.dart';
+import 'package:high_performance_cpr/core/vibrator.dart';
+import 'package:high_performance_cpr/features/about/presentation/about_page.dart';
+import 'package:high_performance_cpr/features/einsatzlog/presentation/einsatzlog_page.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
+import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
+import 'package:high_performance_cpr/features/settings/presentation/settings_page.dart';
+import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart';
+import 'package:high_performance_cpr/features/tutorial/presentation/demo_start_request.dart';
+import 'package:high_performance_cpr/ui/navigation/app_destination.dart';
 
 /// Builds the pages behind the app menu.
 ///

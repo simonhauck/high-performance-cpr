@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
 
 /// Opens the free-text note dialog and returns its trimmed text.
 Future<String?> showNotizErfassenDialog(BuildContext context) {

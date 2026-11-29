@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/features/reanimationsfall/domain/protokoll.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/protokoll_edit_dialog.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/protokoll_format.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/protokoll.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/protokoll_edit_dialog.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/protokoll_format.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
 
 enum _EintragAktion { bearbeiten, entfernen, wiederherstellen }
 

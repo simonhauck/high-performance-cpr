@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:hp_cpr/features/datenschutz/domain/datenschutz_markdown.dart';
+import 'package:high_performance_cpr/features/datenschutz/domain/datenschutz_markdown.dart';
 
 void main() {
   group('parseDatenschutzMarkdown', () {

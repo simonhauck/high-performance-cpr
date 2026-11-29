@@ -1,6 +1,6 @@
-import 'package:hp_cpr/ui/format/wall_time_format.dart';
+import 'package:high_performance_cpr/ui/format/wall_time_format.dart';
 
-export 'package:hp_cpr/ui/format/wall_time_format.dart';
+export 'package:high_performance_cpr/ui/format/wall_time_format.dart';
 
 /// Formats a countdown as `MM:SS`.
 ///

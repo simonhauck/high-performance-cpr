@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/features/messwerte/presentation/messwert_format.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/messwert.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/zeitstempel_zeile.dart';
+import 'package:high_performance_cpr/features/messwerte/presentation/messwert_format.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/messwert.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/zeitstempel_zeile.dart';
 
 /// One recorded Messwert with its type, time, and optional note.
 class MesswertTile extends StatelessWidget {

@@ -32,9 +32,9 @@ The script needs Nix (it runs pandoc via `nix shell nixpkgs#pandoc`) and uses
 
 ## Public URLs
 
-- Web variant: <https://simonhauck.github.io/hp-cpr/datenschutz.html>
-- App variant (for the Google Play listing): <https://simonhauck.github.io/hp-cpr/datenschutz-app.html>
-- Impressum: <https://simonhauck.github.io/hp-cpr/impressum.html>
+- Web variant: <https://simonhauck.github.io/high-performance-cpr/datenschutz.html>
+- App variant (for the Google Play listing): <https://simonhauck.github.io/high-performance-cpr/datenschutz-app.html>
+- Impressum: <https://simonhauck.github.io/high-performance-cpr/impressum.html>
 
 GitHub Pages serves the latest GitHub Release, so the pages are live after the
 next release.

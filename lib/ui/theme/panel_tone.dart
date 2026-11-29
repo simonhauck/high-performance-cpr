@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/ui/theme/due_colors.dart';
+import 'package:high_performance_cpr/ui/theme/due_colors.dart';
 
 /// How urgently a panel asks for attention. Due is amber; red is reserved for
 /// overdue.

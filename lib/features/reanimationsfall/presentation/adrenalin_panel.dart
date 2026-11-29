@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/features/reanimationsfall/domain/adrenalin.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/medikament_card.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/timer_format.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
-import 'package:hp_cpr/ui/theme/panel_tone.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/adrenalin.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/medikament_card.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/timer_format.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/theme/panel_tone.dart';
 
 /// The Adrenalin Zeitfenster and the action to record a dose.
 class AdrenalinPanel extends StatelessWidget {

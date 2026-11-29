@@ -1,4 +1,4 @@
-import 'package:hp_cpr/features/reanimationsfall/domain/protokoll_ereignis.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/protokoll_ereignis.dart';
 
 /// Why the Zeitnehmer ended the Reanimationsfall.
 enum Beendigungsgrund { uebergabe, abbruch, sonstiges }

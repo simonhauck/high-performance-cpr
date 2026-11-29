@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:hp_cpr/features/messwerte/presentation/messwert_erfassen_dialog.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/adrenalin.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/amiodaron.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/ereignisse.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/messwert.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/protokoll.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/schock.dart';
-import 'package:hp_cpr/ui/dialogs/protokoll_zeitpunkt_fields.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/rhythmusanalyse_format.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/features/messwerte/presentation/messwert_erfassen_dialog.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/adrenalin.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/amiodaron.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/ereignisse.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/messwert.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/protokoll.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/schock.dart';
+import 'package:high_performance_cpr/ui/dialogs/protokoll_zeitpunkt_fields.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/rhythmusanalyse_format.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
 
 /// Opens the type-specific editor for one Protokoll entry.
 Future<ProtokollKorrektur?> showProtokollEditDialog(

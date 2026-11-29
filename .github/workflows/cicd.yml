@@ -108,9 +108,9 @@ jobs:
           VERSION: ${{ needs.release-please.outputs.version }}
         run: |
           set -euo pipefail
-          cp build/app/outputs/flutter-apk/app-release.apk "hp-cpr-${VERSION}-debug-signed.apk"
-          (cd build/web && zip -r "../../hp-cpr-web-${VERSION}.zip" .)
+          cp build/app/outputs/flutter-apk/app-release.apk "high-performance-cpr-${VERSION}-debug-signed.apk"
+          (cd build/web && zip -r "../../high-performance-cpr-web-${VERSION}.zip" .)
           gh release upload "$TAG" \
-            "hp-cpr-${VERSION}-debug-signed.apk" \
-            "hp-cpr-web-${VERSION}.zip" \
+            "high-performance-cpr-${VERSION}-debug-signed.apk" \
+            "high-performance-cpr-web-${VERSION}.zip" \
             --clobber
