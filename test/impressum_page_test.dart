@@ -1,10 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:high_performance_cpr/features/about/presentation/about_page.dart';
 import 'package:high_performance_cpr/features/impressum/presentation/impressum_page.dart';
@@ -16,24 +12,11 @@ import 'package:high_performance_cpr/features/tutorial/presentation/demo_start_r
 import 'package:high_performance_cpr/l10n/app_localizations.dart';
 import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
+import 'support/app_harness.dart' show mockPackageInfo;
+import 'support/disk_asset_bundle.dart';
 import 'support/fake_clock.dart';
 import 'support/fake_vibrator.dart';
 import 'support/roboto_font.dart';
-
-/// Serves the bundled assets from disk so loading completes in fake time.
-class _DiskAssetBundle extends CachingAssetBundle {
-  // The default loadString decodes large assets in an isolate, which never
-  // completes in fake time.
-  @override
-  Future<String> loadString(String key, {bool cache = true}) async =>
-      File(key).readAsStringSync();
-
-  @override
-  Future<ByteData> load(String key) async {
-    final bytes = File(key).readAsBytesSync();
-    return ByteData.sublistView(bytes);
-  }
-}
 
 void main() {
   // The tests serve the bundled files from disk, which the web test runner
@@ -56,13 +39,7 @@ void main() {
         tutorialStore: InMemoryTutorialStore(seen: true),
         demoStartRequest: DemoStartRequest(),
       );
-      PackageInfo.setMockInitialValues(
-        appName: 'HP-CPR',
-        packageName: 'io.github.simonhauck.highperformancecpr',
-        version: '0.1.0',
-        buildNumber: '1',
-        buildSignature: '',
-      );
+      mockPackageInfo();
     });
 
     Future<void> pump(WidgetTester tester, Widget home) {
@@ -71,7 +48,7 @@ void main() {
           locale: const Locale('de'),
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
-          home: DefaultAssetBundle(bundle: _DiskAssetBundle(), child: home),
+          home: DefaultAssetBundle(bundle: DiskAssetBundle(), child: home),
         ),
       );
     }

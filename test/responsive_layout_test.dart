@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:high_performance_cpr/app.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
@@ -12,6 +11,7 @@ import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart'
 import 'package:high_performance_cpr/features/tutorial/presentation/tutorial_page.dart';
 import 'package:high_performance_cpr/l10n/app_localizations.dart';
 
+import 'support/app_harness.dart' show mockPackageInfo;
 import 'support/fake_clock.dart';
 import 'support/medikament_finders.dart';
 import 'support/fake_wake_lock.dart';
@@ -29,13 +29,7 @@ void main() {
     tester.view.physicalSize = const Size(360, 640);
 
     final clock = FakeClock(wallTime: DateTime(2026, 10, 25, 8));
-    PackageInfo.setMockInitialValues(
-      appName: 'HP-CPR',
-      packageName: 'io.github.simonhauck.highperformancecpr',
-      version: '0.1.0',
-      buildNumber: '1',
-      buildSignature: '',
-    );
+    mockPackageInfo();
 
     await tester.pumpWidget(
       HpCprApp(
@@ -135,13 +129,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(360, 640);
-    PackageInfo.setMockInitialValues(
-      appName: 'HP-CPR',
-      packageName: 'io.github.simonhauck.highperformancecpr',
-      version: '0.1.0',
-      buildNumber: '1',
-      buildSignature: '',
-    );
+    mockPackageInfo();
 
     await tester.pumpWidget(
       HpCprApp(
@@ -183,13 +171,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(360, 640);
-    PackageInfo.setMockInitialValues(
-      appName: 'HP-CPR',
-      packageName: 'io.github.simonhauck.highperformancecpr',
-      version: '0.1.0',
-      buildNumber: '1',
-      buildSignature: '',
-    );
+    mockPackageInfo();
 
     final clock = FakeClock(wallTime: DateTime(2026, 10, 25, 8));
     await tester.pumpWidget(
