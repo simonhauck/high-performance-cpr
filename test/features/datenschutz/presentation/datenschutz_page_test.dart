@@ -12,11 +12,11 @@ import 'package:high_performance_cpr/features/tutorial/presentation/demo_start_r
 import 'package:high_performance_cpr/l10n/app_localizations.dart';
 import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
-import 'support/app_harness.dart' show mockPackageInfo;
-import 'support/disk_asset_bundle.dart';
-import 'support/fake_clock.dart';
-import 'support/fake_vibrator.dart';
-import 'support/roboto_font.dart';
+import '../../../support/app_harness.dart' show mockPackageInfo;
+import '../../../support/disk_asset_bundle.dart';
+import '../../../support/fake_clock.dart';
+import '../../../support/fake_vibrator.dart';
+import '../../../support/roboto_font.dart';
 
 void main() {
   // The tests serve the bundled files from disk, which the web test runner

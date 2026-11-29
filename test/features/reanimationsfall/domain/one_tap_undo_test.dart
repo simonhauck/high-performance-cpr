@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
 
-import 'support/fake_clock.dart';
+import '../../../support/fake_clock.dart';
 
 /// The references one-tap commands return so the UI can undo them (#66).
 void main() {

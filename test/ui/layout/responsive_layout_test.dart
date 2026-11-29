@@ -11,11 +11,11 @@ import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart'
 import 'package:high_performance_cpr/features/tutorial/presentation/tutorial_page.dart';
 import 'package:high_performance_cpr/l10n/app_localizations.dart';
 
-import 'support/app_harness.dart' show mockPackageInfo;
-import 'support/fake_clock.dart';
-import 'support/medikament_finders.dart';
-import 'support/fake_wake_lock.dart';
-import 'support/roboto_font.dart';
+import '../../support/app_harness.dart' show mockPackageInfo;
+import '../../support/fake_clock.dart';
+import '../../support/medikament_finders.dart';
+import '../../support/fake_wake_lock.dart';
+import '../../support/roboto_font.dart';
 
 void main() {
   setUpAll(loadRobotoFont);

@@ -8,11 +8,11 @@ import 'package:high_performance_cpr/features/settings/domain/app_settings.dart'
 import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart';
 import 'package:high_performance_cpr/features/tutorial/presentation/tutorial_page.dart';
 
-import 'support/app_harness.dart' show mockPackageInfo;
-import 'support/fake_clock.dart';
-import 'support/fake_vibrator.dart';
-import 'support/fake_wake_lock.dart';
-import 'support/roboto_font.dart';
+import '../../../support/app_harness.dart' show mockPackageInfo;
+import '../../../support/fake_clock.dart';
+import '../../../support/fake_vibrator.dart';
+import '../../../support/fake_wake_lock.dart';
+import '../../../support/roboto_font.dart';
 
 void main() {
   setUpAll(loadRobotoFont);

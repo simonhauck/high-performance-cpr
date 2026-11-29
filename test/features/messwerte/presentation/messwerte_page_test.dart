@@ -12,8 +12,8 @@ import 'package:high_performance_cpr/features/tutorial/presentation/demo_start_r
 import 'package:high_performance_cpr/l10n/app_localizations.dart';
 import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
-import 'support/fake_clock.dart';
-import 'support/fake_vibrator.dart';
+import '../../../support/fake_clock.dart';
+import '../../../support/fake_vibrator.dart';
 
 void main() {
   testWidgets('sorts Messwerte and Notizen by time and shows both times', (

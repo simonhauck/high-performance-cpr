@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
 
-import 'support/fake_clock.dart';
+import '../../../support/fake_clock.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

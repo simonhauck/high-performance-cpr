@@ -5,7 +5,7 @@ import 'package:high_performance_cpr/features/reanimationsfall/domain/amiodaron.
 import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
 
-import 'support/fake_clock.dart';
+import '../../../support/fake_clock.dart';
 
 /// Structural Protokoll corrections during a running case (#57, ADR 0007).
 void main() {
