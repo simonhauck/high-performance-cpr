@@ -7,8 +7,8 @@ permissions:
   contents: read
 
 jobs:
-  analyze-and-test:
-    name: Analyze, test, and build web
+  analyze-and-build:
+    name: Analyze and build web
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -18,16 +18,14 @@ jobs:
         with:
           nix-cache-prefix: nix-ci
 
-      - name: Format, analyze, and test
+      - name: Format, analyze, and check generated l10n
         uses: ./.github/actions/nix
         with:
           command: |
             dart format --output=none --set-exit-if-changed lib test
             flutter analyze
-            flutter test
             flutter gen-l10n
             git diff --exit-code -- lib/l10n
-            flutter test --platform chrome
 
       - name: Build web
         uses: ./.github/actions/build-web
@@ -45,6 +43,57 @@ jobs:
           command: |
             actionlint
             nixfmt --check flake.nix
+
+  test:
+    name: Test (${{ matrix.platform }} ${{ matrix.shard-index }}/${{ matrix.total-shards }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: vm
+            shard-index: 0
+            total-shards: 2
+          - platform: vm
+            shard-index: 1
+            total-shards: 2
+          - platform: chrome
+            shard-index: 0
+            total-shards: 3
+          - platform: chrome
+            shard-index: 1
+            total-shards: 3
+          - platform: chrome
+            shard-index: 2
+            total-shards: 3
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Nix and caches
+        uses: ./.github/actions/setup
+        with:
+          nix-cache-prefix: nix-ci
+
+      - name: Run test shard
+        uses: ./.github/actions/nix
+        with:
+          command: |
+            flutter test ${{ matrix.platform == 'chrome' && '--platform chrome' || '' }} --total-shards ${{ matrix.total-shards }} --shard-index ${{ matrix.shard-index }}
+
+  tests-passed:
+    name: Tests passed
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every test shard to succeed
+        env:
+          RESULT: ${{ needs.test.result }}
+        run: |
+          if [ "$RESULT" != success ]; then
+            echo "Test shards finished with: $RESULT"
+            exit 1
+          fi
 
   android:
     name: Build release APK

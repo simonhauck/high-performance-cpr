@@ -59,6 +59,8 @@ Every test file runs in its own isolate, and CI runs any subset of files in any 
 
 The `test` job in `.github/workflows/checks.yml` is a matrix. Each entry runs `flutter test --total-shards N --shard-index i`, with `--platform chrome` for the web entries. Flutter assigns whole test files to shards, so the split is by file count and is independent of layer or feature. The shard counts exist only in the matrix `include` list. The job `Tests passed` waits for all shards and fails unless every one succeeded; it is the single stable check that branch protection requires, whatever the number of shards.
 
+On Chrome every test file is compiled and loaded separately, so many tiny files cost time there; group tests into a file per topic rather than one file per test. Locally, the unsharded Chrome run takes about 150 s; each of the three shards takes about 105 s.
+
 The pre-push hook stays unsharded and runs `flutter test`.
 
 ### Reproducing a failing shard
