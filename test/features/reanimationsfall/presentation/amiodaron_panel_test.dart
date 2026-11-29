@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:high_performance_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
-import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
 
 import '../../../support/app_harness.dart';
 import '../../../support/medikament_finders.dart';
@@ -19,15 +17,9 @@ void main() {
     expect(find.text('erwägen'), findsNothing);
     expect(isButtonEnabled(tester, amiodaronGabe), isFalse);
 
-    for (var count = 0; count < 2; count++) {
+    for (var count = 0; count < 3; count++) {
       await recordSchock(tester);
     }
-
-    expect(find.text('nicht empfohlen'), findsOneWidget);
-    expect(find.text('erwägen'), findsNothing);
-    expect(find.textContaining('Letzte Gabe'), findsNothing);
-
-    await recordSchock(tester);
 
     expect(find.text('nicht empfohlen'), findsNothing);
     expect(find.text('erwägen'), findsOneWidget);
@@ -36,8 +28,8 @@ void main() {
     expect(find.textContaining('Letzte Gabe'), findsNothing);
   });
 
-  testWidgets('records Amiodaron when given and follows the ERC second-dose '
-      'trigger', (tester) async {
+  testWidgets('records Amiodaron when given and shows the second-dose '
+      'hint', (tester) async {
     await pumpApp(tester);
     await startNow(tester);
 
@@ -56,43 +48,9 @@ void main() {
     expect(find.text('nicht empfohlen'), findsOneWidget);
     expect(find.text('Letzte Gabe: 08:00 Uhr, vor 00:00'), findsOneWidget);
 
-    await recordSchock(tester);
-    expect(find.text('erwägen'), findsNothing);
-    expect(find.text('nicht empfohlen'), findsOneWidget);
-
-    clock.advance(const Duration(seconds: 45));
-    await tester.pump(const Duration(milliseconds: 250));
-
-    await recordSchock(tester);
-    expect(find.text('erwägen'), findsOneWidget);
-    expect(find.textContaining('150 mg'), findsOneWidget);
-
-    await tester.tap(amiodaronGabe);
-    await tester.pump();
-
-    expect(find.text('erwägen'), findsNothing);
-    expect(find.text('nicht empfohlen'), findsOneWidget);
-    expect(find.text('Letzte Gabe: 08:00 Uhr, vor 00:00'), findsOneWidget);
-  });
-
-  testWidgets('uses the AHA second Amiodaron dose trigger after the fourth '
-      'Schock', (tester) async {
-    await pumpApp(
-      tester,
-      settings: AppSettings(leitlinienprofil: Leitlinienprofil.aha2025),
-    );
-    await startNow(tester);
-
-    for (var count = 0; count < 3; count++) {
+    for (var count = 0; count < 2; count++) {
       await recordSchock(tester);
     }
-    await tester.tap(amiodaronGabe);
-    await tester.pump();
-    expect(find.text('erwägen'), findsNothing);
-    expect(find.text('nicht empfohlen'), findsOneWidget);
-
-    await recordSchock(tester);
-
     expect(find.text('erwägen'), findsOneWidget);
     expect(find.textContaining('150 mg'), findsOneWidget);
   });

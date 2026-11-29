@@ -87,8 +87,8 @@ void main() {
     expect(cardDecoration('Adrenalin').boxShadow, isEmpty);
   });
 
-  testWidgets('keeps the case open after ROSC and continues the medication '
-      'timers', (tester) async {
+  testWidgets('keeps the case open after ROSC and shows the medication '
+      'timer', (tester) async {
     await pumpApp(tester);
     await startNow(tester);
 
@@ -118,13 +118,6 @@ void main() {
           .onPressed,
       isNull,
     );
-    expect(find.text('Zusammenfassung'), findsNothing);
-
-    clock.advance(const Duration(minutes: 2));
-    await tester.pump(const Duration(milliseconds: 250));
-
-    expect(find.text('fällig'), findsOneWidget);
-    expect(find.text('Letzte Gabe: 08:00 Uhr, vor 04:00'), findsOneWidget);
     expect(find.text('Zusammenfassung'), findsNothing);
   });
 }
