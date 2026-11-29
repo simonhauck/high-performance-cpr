@@ -4,22 +4,24 @@ import 'package:high_performance_cpr/ui/layout/page_layout.dart';
 
 /// A SnackBar-styled notice pinned to the top of the running case.
 ///
-/// It confirms a one-tap entry and offers to undo it. It sits over the
+/// It confirms an entry and, after a one-tap entry, offers to undo it. It sits over the
 /// header, so the phase, medication, and footer actions stay reachable while
 /// it is shown. Swiping it up dismisses it.
-class UndoBanner extends StatelessWidget {
-  const UndoBanner({
+class TopNoticeBanner extends StatelessWidget {
+  const TopNoticeBanner({
     super.key,
     required this.text,
-    required this.actionLabel,
-    required this.onUndo,
     required this.onDismissed,
+    this.actionLabel,
+    this.onUndo,
   });
 
   final String text;
-  final String actionLabel;
-  final VoidCallback onUndo;
   final VoidCallback onDismissed;
+
+  /// The undo action; the notice shows no action when [onUndo] is null.
+  final String? actionLabel;
+  final VoidCallback? onUndo;
 
   @override
   Widget build(BuildContext context) {
@@ -59,15 +61,19 @@ class UndoBanner extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: PageLayout.space8),
-                TextButton(
-                  style: TextButton.styleFrom(
-                    foregroundColor:
-                        snackBarTheme.actionTextColor ?? colors.inversePrimary,
+                if (onUndo != null && actionLabel != null) ...[
+                  const SizedBox(width: PageLayout.space8),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      foregroundColor:
+                          snackBarTheme.actionTextColor ??
+                          colors.inversePrimary,
+                    ),
+                    onPressed: onUndo,
+                    child: Text(actionLabel!),
                   ),
-                  onPressed: onUndo,
-                  child: Text(actionLabel),
-                ),
+                ] else
+                  const SizedBox(width: PageLayout.space8),
               ],
             ),
           ),

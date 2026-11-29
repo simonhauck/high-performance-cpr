@@ -310,6 +310,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get saveButton => 'Speichern';
 
   @override
+  String get nextButton => 'Weiter';
+
+  @override
   String get backButton => 'Zurück';
 
   @override
@@ -724,6 +727,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get vorbehandlungErfassen => 'Vorbehandlung erfassen';
 
   @override
+  String vorbehandlungSchritt(int step, int count) {
+    return 'Schritt $step von $count';
+  }
+
+  @override
+  String get vorbehandlungFrage =>
+      'Lief die Reanimation schon vor der Übernahme?';
+
+  @override
+  String get vorbehandlungJa => 'Ja';
+
+  @override
+  String get vorbehandlungNein => 'Nein';
+
+  @override
   String get vorbehandlungLaufzeitLabel => 'Lief bei Übernahme seit';
 
   @override
@@ -744,14 +762,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String vorbehandlungStartzeitValue(String time) {
     return 'Startzeit: $time Uhr';
-  }
-
-  @override
-  String get vorbehandlungUebernahmeLabel => 'Übernahme';
-
-  @override
-  String vorbehandlungUebernahmeZuSpaet(String time) {
-    return 'Die Übernahme darf nicht nach $time Uhr liegen (erstes Ereignis oder jetzt).';
   }
 
   @override
@@ -838,7 +848,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tutorialStartBody =>
-      '„Jetzt starten“ bei der ersten Thoraxkompression tippen. Der Leitlinien-Chip zeigt das Zeitprofil (ERC oder AHA). Lief die Reanimation schon, lässt sich die Vorbehandlung nachtragen.';
+      '„Jetzt starten“ bei der ersten Thoraxkompression tippen. Je nach Leitlinie stehen zwei Profile zur Auswahl: ERC 2025 und AHA 2025.';
+
+  @override
+  String get tutorialVorbehandlungTitle => 'Vorbehandlung nachtragen';
+
+  @override
+  String get tutorialVorbehandlungBody =>
+      'Lief die Reanimation schon vor der Übernahme, lassen sich bereits gegebene Schocks, Adrenalin- und Amiodaron-Gaben mit „Vorbehandlung erfassen“ als Anzahl nachtragen.';
 
   @override
   String get tutorialDruckphaseTitle => 'Druckphase und Analyse';

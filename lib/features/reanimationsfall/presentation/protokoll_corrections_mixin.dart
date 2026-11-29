@@ -14,6 +14,11 @@ mixin ProtokollCorrectionsMixin<T extends StatefulWidget> on State<T> {
   Reanimationsfall get protokollFall;
   ReanimationsfallSession get protokollSession;
 
+  /// Confirms a correction or reports a failed one; a SnackBar by default.
+  void showProtokollNotice(String text) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
   bool applyProtokollKorrektur(ProtokollKorrektur korrektur) {
     return _apply(() => protokollFall.applyProtokollKorrektur(korrektur));
   }
@@ -60,12 +65,8 @@ mixin ProtokollCorrectionsMixin<T extends StatefulWidget> on State<T> {
       ),
     );
     if (applied && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context).vorbehandlungSavedSnackbar,
-          ),
-        ),
+      showProtokollNotice(
+        AppLocalizations.of(context).vorbehandlungSavedSnackbar,
       );
     }
     return applied;
@@ -87,10 +88,6 @@ mixin ProtokollCorrectionsMixin<T extends StatefulWidget> on State<T> {
 
   void _showError() {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(AppLocalizations.of(context).protokollCorrectionFailed),
-      ),
-    );
+    showProtokollNotice(AppLocalizations.of(context).protokollCorrectionFailed);
   }
 }

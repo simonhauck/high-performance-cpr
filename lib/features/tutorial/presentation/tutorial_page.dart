@@ -66,6 +66,11 @@ class _TutorialPageState extends State<TutorialPage> {
       l10n.tutorialStartBody,
     ),
     _Slide(
+      Icons.history,
+      l10n.tutorialVorbehandlungTitle,
+      l10n.tutorialVorbehandlungBody,
+    ),
+    _Slide(
       Icons.timer_outlined,
       l10n.tutorialDruckphaseTitle,
       l10n.tutorialDruckphaseBody,

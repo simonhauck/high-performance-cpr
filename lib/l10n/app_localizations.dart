@@ -646,6 +646,12 @@ abstract class AppLocalizations {
   /// **'Speichern'**
   String get saveButton;
 
+  /// Schaltfläche zum nächsten Schritt eines mehrstufigen Dialogs
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get nextButton;
+
   /// Schaltfläche zum Zurückgehen in einem Dialog
   ///
   /// In de, this message translates to:
@@ -1372,6 +1378,30 @@ abstract class AppLocalizations {
   /// **'Vorbehandlung erfassen'**
   String get vorbehandlungErfassen;
 
+  /// Fortschritt im Vorbehandlung-Formular
+  ///
+  /// In de, this message translates to:
+  /// **'Schritt {step} von {count}'**
+  String vorbehandlungSchritt(int step, int count);
+
+  /// Erste Frage im Vorbehandlung-Formular
+  ///
+  /// In de, this message translates to:
+  /// **'Lief die Reanimation schon vor der Übernahme?'**
+  String get vorbehandlungFrage;
+
+  /// Antwort im Vorbehandlung-Formular: die Reanimation lief schon, weiter zur Dauer
+  ///
+  /// In de, this message translates to:
+  /// **'Ja'**
+  String get vorbehandlungJa;
+
+  /// Antwort im Vorbehandlung-Formular: die Reanimation begann mit der Übernahme, speichert und schließt
+  ///
+  /// In de, this message translates to:
+  /// **'Nein'**
+  String get vorbehandlungNein;
+
   /// Beschriftung der Auswahl, wie lange die Reanimation bei der Übernahme bereits lief
   ///
   /// In de, this message translates to:
@@ -1407,18 +1437,6 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Startzeit: {time} Uhr'**
   String vorbehandlungStartzeitValue(String time);
-
-  /// Beschriftung der Uhrzeit der Übernahme
-  ///
-  /// In de, this message translates to:
-  /// **'Übernahme'**
-  String get vorbehandlungUebernahmeLabel;
-
-  /// Fehlermeldung, wenn die Übernahme nach dem ersten erfassten Ereignis oder in der Zukunft liegt
-  ///
-  /// In de, this message translates to:
-  /// **'Die Übernahme darf nicht nach {time} Uhr liegen (erstes Ereignis oder jetzt).'**
-  String vorbehandlungUebernahmeZuSpaet(String time);
 
   /// Fehlermeldung, wenn die gewählte Startzeit nach der Übernahme liegt
   ///
@@ -1559,8 +1577,20 @@ abstract class AppLocalizations {
   /// Anleitung: Text der Seite zum Fallstart
   ///
   /// In de, this message translates to:
-  /// **'„Jetzt starten“ bei der ersten Thoraxkompression tippen. Der Leitlinien-Chip zeigt das Zeitprofil (ERC oder AHA). Lief die Reanimation schon, lässt sich die Vorbehandlung nachtragen.'**
+  /// **'„Jetzt starten“ bei der ersten Thoraxkompression tippen. Je nach Leitlinie stehen zwei Profile zur Auswahl: ERC 2025 und AHA 2025.'**
   String get tutorialStartBody;
+
+  /// Anleitung: Titel der Seite zur Vorbehandlung
+  ///
+  /// In de, this message translates to:
+  /// **'Vorbehandlung nachtragen'**
+  String get tutorialVorbehandlungTitle;
+
+  /// Anleitung: Text der Seite zur Vorbehandlung
+  ///
+  /// In de, this message translates to:
+  /// **'Lief die Reanimation schon vor der Übernahme, lassen sich bereits gegebene Schocks, Adrenalin- und Amiodaron-Gaben mit „Vorbehandlung erfassen“ als Anzahl nachtragen.'**
+  String get tutorialVorbehandlungBody;
 
   /// Anleitung: Titel der Seite zu Druckphase und Analysephase
   ///

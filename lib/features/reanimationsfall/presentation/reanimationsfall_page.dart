@@ -24,7 +24,7 @@ import 'package:high_performance_cpr/features/reanimationsfall/presentation/rean
 import 'package:high_performance_cpr/features/reanimationsfall/presentation/rhythmusanalyse_dialog.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/presentation/schock_count_chip.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/presentation/timer_format.dart';
-import 'package:high_performance_cpr/features/reanimationsfall/presentation/undo_banner.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/top_notice_banner.dart';
 import 'package:high_performance_cpr/l10n/app_localizations.dart';
 import 'package:high_performance_cpr/ui/dialogs/destructive_confirm_dialog.dart';
 import 'package:high_performance_cpr/ui/dialogs/notiz_erfassen_dialog.dart';
@@ -63,10 +63,11 @@ class _ReanimationsfallPageState extends State<ReanimationsfallPage>
         ProtokollCorrectionsMixin<ReanimationsfallPage> {
   Timer? _ticker;
   final _signalDetector = SignalDetector();
-  Timer? _undoTimer;
+  Timer? _noticeTimer;
 
-  /// The entries the undo notice currently offers to remove, and its text.
-  ({List<ProtokollEintragRef> refs, String text})? _undoAngebot;
+  /// The text of the top notice, and the entries it offers to undo; a notice
+  /// without entries only confirms.
+  ({List<ProtokollEintragRef> refs, String text})? _notice;
 
   @override
   Reanimationsfall get protokollFall => widget.reanimationsfall;
@@ -91,7 +92,7 @@ class _ReanimationsfallPageState extends State<ReanimationsfallPage>
   @override
   void dispose() {
     _ticker?.cancel();
-    _undoTimer?.cancel();
+    _noticeTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     unawaited(widget.wakeLock.disable());
     super.dispose();
@@ -140,22 +141,31 @@ class _ReanimationsfallPageState extends State<ReanimationsfallPage>
             protokollDatenText(l10n, eintrag.daten, nummer: eintrag.nummer),
     ].join(' · ');
 
-    _undoTimer?.cancel();
-    _undoTimer = Timer(_undoDuration, _dismissUndo);
-    setState(() => _undoAngebot = (refs: refs, text: text));
+    _showNotice(l10n.undoRecordedNotice(text), refs: refs);
   }
 
-  void _dismissUndo() {
-    _undoTimer?.cancel();
-    _undoTimer = null;
-    if (!mounted || _undoAngebot == null) return;
-    setState(() => _undoAngebot = null);
+  /// Shows [text] as the top notice, replacing any previous one.
+  void _showNotice(String text, {List<ProtokollEintragRef> refs = const []}) {
+    _noticeTimer?.cancel();
+    _noticeTimer = Timer(_undoDuration, _dismissNotice);
+    setState(() => _notice = (refs: refs, text: text));
+  }
+
+  /// Shows correction notices at the top like the undo notice.
+  @override
+  void showProtokollNotice(String text) => _showNotice(text);
+
+  void _dismissNotice() {
+    _noticeTimer?.cancel();
+    _noticeTimer = null;
+    if (!mounted || _notice == null) return;
+    setState(() => _notice = null);
   }
 
   /// Removes the entries of the last one-tap command as append-only
   /// Korrekturen, so the Änderungsverlauf keeps them.
   void _undo(List<ProtokollEintragRef> refs) {
-    _dismissUndo();
+    _dismissNotice();
     if (!mounted) return;
     for (final ref in refs) {
       if (!applyProtokollKorrektur(ProtokollEintragEntfernt(ziel: ref))) {
@@ -352,12 +362,12 @@ class _ReanimationsfallPageState extends State<ReanimationsfallPage>
         if (didPop) return;
         unawaited(_requestLeave());
       },
-      child: Stack(children: [_buildScaffold(snapshot), _buildUndoBanner()]),
+      child: Stack(children: [_buildScaffold(snapshot), _buildNotice()]),
     );
   }
 
-  Widget _buildUndoBanner() {
-    final angebot = _undoAngebot;
+  Widget _buildNotice() {
+    final notice = _notice;
     return SafeArea(
       child: Align(
         alignment: Alignment.topCenter,
@@ -369,15 +379,16 @@ class _ReanimationsfallPageState extends State<ReanimationsfallPage>
             padding: const EdgeInsets.all(PageLayout.space8),
             child: AnimatedSwitcher(
               duration: kThemeAnimationDuration,
-              child: angebot == null
+              child: notice == null
                   ? const SizedBox.shrink()
-                  : UndoBanner(
-                      key: ObjectKey(angebot),
-                      text: AppLocalizations.of(context)
-                          .undoRecordedNotice(angebot.text),
+                  : TopNoticeBanner(
+                      key: ObjectKey(notice),
+                      text: notice.text,
                       actionLabel: AppLocalizations.of(context).undoAction,
-                      onUndo: () => _undo(angebot.refs),
-                      onDismissed: _dismissUndo,
+                      onUndo: notice.refs.isEmpty
+                          ? null
+                          : () => _undo(notice.refs),
+                      onDismissed: _dismissNotice,
                     ),
             ),
           ),
@@ -413,30 +424,30 @@ class _ReanimationsfallPageState extends State<ReanimationsfallPage>
           snapshot: snapshot,
           layout: layout,
           onRecordAdrenalin: _recordAdrenalin,
-          isRecordingEnabled: snapshot.istLaufend,
         );
         final amiodaronPanel = AmiodaronPanel(
           snapshot: snapshot,
           layout: layout,
           onRecordAmiodaron: _recordAmiodaron,
-          isRecordingEnabled: snapshot.istLaufend,
         );
+        // No medication is given during ROSC, so the cards are hidden.
+        final showsMedikamente = !snapshot.istRosc;
 
         if (layout.placesMedicationBeside) {
+          final phaseColumn = Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              reanimationsdauerPanel,
+              SizedBox(height: layout.contentGap),
+              Expanded(child: timer),
+            ],
+          );
+          if (!showsMedikamente) return phaseColumn;
+
           return Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                flex: PageLayout.phaseColumnFlex,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    reanimationsdauerPanel,
-                    SizedBox(height: layout.contentGap),
-                    Expanded(child: timer),
-                  ],
-                ),
-              ),
+              Expanded(flex: PageLayout.phaseColumnFlex, child: phaseColumn),
               SizedBox(width: layout.panelGap),
               Expanded(
                 flex: PageLayout.medicationColumnFlex,
@@ -478,10 +489,12 @@ class _ReanimationsfallPageState extends State<ReanimationsfallPage>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(child: main),
-            SizedBox(height: layout.contentGap),
-            adrenalinPanel,
-            SizedBox(height: layout.contentGap),
-            amiodaronPanel,
+            if (showsMedikamente) ...[
+              SizedBox(height: layout.contentGap),
+              adrenalinPanel,
+              SizedBox(height: layout.contentGap),
+              amiodaronPanel,
+            ],
           ],
         );
       },

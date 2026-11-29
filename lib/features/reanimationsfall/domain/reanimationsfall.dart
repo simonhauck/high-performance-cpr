@@ -1644,9 +1644,15 @@ class Reanimationsfall {
     final letzteAdrenalinGabe = adrenalinGaben.isEmpty
         ? null
         : adrenalinGaben.last;
+    // The Adrenalin Zeitfenster only runs within a Reanimationsabschnitt: it
+    // pauses at ROSC and resumes with the Reanimationswiederbeginn.
     final adrenalinSeitLetzterGabe = letzteAdrenalinGabe == null
         ? null
-        : elapsed - letzteAdrenalinGabe.zeitpunkt;
+        : _reanimationszeitSeit(
+            abschnitte,
+            letzteAdrenalinGabe.zeitpunkt,
+            elapsed,
+          );
     final adrenalinZeitfensterZustand = letzteAdrenalinGabe == null
         ? AdrenalinZeitfensterZustand.keine
         : _adrenalinZustand(adrenalinSeitLetzterGabe!);
@@ -1751,6 +1757,21 @@ class Reanimationsfall {
     }
 
     return abschnitte;
+  }
+
+  /// The time spent within [abschnitte] from [seit] up to [now].
+  static Duration _reanimationszeitSeit(
+    List<Reanimationsabschnitt> abschnitte,
+    Duration seit,
+    Duration now,
+  ) {
+    var summe = Duration.zero;
+    for (final abschnitt in abschnitte) {
+      final von = abschnitt.start > seit ? abschnitt.start : seit;
+      final bis = abschnitt.ende ?? now;
+      if (bis > von) summe += bis - von;
+    }
+    return summe;
   }
 
   int _compareStrukturgrenzen(_Strukturgrenze a, _Strukturgrenze b) {
@@ -2336,7 +2357,8 @@ class ReanimationsfallSnapshot {
   /// Every recorded Adrenalin dose.
   final List<AdrenalinGabe> adrenalinGaben;
 
-  /// The time since the last Adrenalin dose, or null before the first dose.
+  /// The resuscitation time since the last Adrenalin dose, or null before the
+  /// first dose. Time in ROSC does not count.
   final Duration? adrenalinSeitLetzterGabe;
 
   /// The state of the current Adrenalin Zeitfenster.

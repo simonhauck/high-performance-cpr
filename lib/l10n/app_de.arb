@@ -411,6 +411,10 @@
   "@saveButton": {
     "description": "Schaltfläche zum Speichern eines Dialogs"
   },
+  "nextButton": "Weiter",
+  "@nextButton": {
+    "description": "Schaltfläche zum nächsten Schritt eines mehrstufigen Dialogs"
+  },
   "backButton": "Zurück",
   "@backButton": {
     "description": "Schaltfläche zum Zurückgehen in einem Dialog"
@@ -1010,6 +1014,30 @@
   "@vorbehandlungErfassen": {
     "description": "Schaltfläche in der Aktionsleiste und Eintrag in Weitere Aktionen zum Öffnen des Vorbehandlung-Formulars"
   },
+  "vorbehandlungSchritt": "Schritt {step} von {count}",
+  "@vorbehandlungSchritt": {
+    "description": "Fortschritt im Vorbehandlung-Formular",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vorbehandlungFrage": "Lief die Reanimation schon vor der Übernahme?",
+  "@vorbehandlungFrage": {
+    "description": "Erste Frage im Vorbehandlung-Formular"
+  },
+  "vorbehandlungJa": "Ja",
+  "@vorbehandlungJa": {
+    "description": "Antwort im Vorbehandlung-Formular: die Reanimation lief schon, weiter zur Dauer"
+  },
+  "vorbehandlungNein": "Nein",
+  "@vorbehandlungNein": {
+    "description": "Antwort im Vorbehandlung-Formular: die Reanimation begann mit der Übernahme, speichert und schließt"
+  },
   "vorbehandlungLaufzeitLabel": "Lief bei Übernahme seit",
   "@vorbehandlungLaufzeitLabel": {
     "description": "Beschriftung der Auswahl, wie lange die Reanimation bei der Übernahme bereits lief"
@@ -1038,19 +1066,6 @@
   "vorbehandlungStartzeitValue": "Startzeit: {time} Uhr",
   "@vorbehandlungStartzeitValue": {
     "description": "Anzeige der Startzeit, die sich aus Übernahme und Laufzeit ergibt",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "vorbehandlungUebernahmeLabel": "Übernahme",
-  "@vorbehandlungUebernahmeLabel": {
-    "description": "Beschriftung der Uhrzeit der Übernahme"
-  },
-  "vorbehandlungUebernahmeZuSpaet": "Die Übernahme darf nicht nach {time} Uhr liegen (erstes Ereignis oder jetzt).",
-  "@vorbehandlungUebernahmeZuSpaet": {
-    "description": "Fehlermeldung, wenn die Übernahme nach dem ersten erfassten Ereignis oder in der Zukunft liegt",
     "placeholders": {
       "time": {
         "type": "String"
@@ -1179,9 +1194,17 @@
   "@tutorialStartTitle": {
     "description": "Anleitung: Titel der Seite zum Fallstart"
   },
-  "tutorialStartBody": "„Jetzt starten“ bei der ersten Thoraxkompression tippen. Der Leitlinien-Chip zeigt das Zeitprofil (ERC oder AHA). Lief die Reanimation schon, lässt sich die Vorbehandlung nachtragen.",
+  "tutorialStartBody": "„Jetzt starten“ bei der ersten Thoraxkompression tippen. Je nach Leitlinie stehen zwei Profile zur Auswahl: ERC 2025 und AHA 2025.",
   "@tutorialStartBody": {
     "description": "Anleitung: Text der Seite zum Fallstart"
+  },
+  "tutorialVorbehandlungTitle": "Vorbehandlung nachtragen",
+  "@tutorialVorbehandlungTitle": {
+    "description": "Anleitung: Titel der Seite zur Vorbehandlung"
+  },
+  "tutorialVorbehandlungBody": "Lief die Reanimation schon vor der Übernahme, lassen sich bereits gegebene Schocks, Adrenalin- und Amiodaron-Gaben mit „Vorbehandlung erfassen“ als Anzahl nachtragen.",
+  "@tutorialVorbehandlungBody": {
+    "description": "Anleitung: Text der Seite zur Vorbehandlung"
   },
   "tutorialDruckphaseTitle": "Druckphase und Analyse",
   "@tutorialDruckphaseTitle": {
