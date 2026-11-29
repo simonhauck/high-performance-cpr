@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/simonhauck/hp-cpr/compare/v0.4.0...v0.5.0) (2026-11-29)
+
+
+### Features
+
+* **tutorial:** add a swipeable intro with a demo case ([#116](https://github.com/simonhauck/hp-cpr/issues/116)) ([e57c2fc](https://github.com/simonhauck/hp-cpr/commit/e57c2fc0bb5b911f19053020afd6702a2da4952b))
+
 ## [0.4.0](https://github.com/simonhauck/hp-cpr/compare/v0.3.0...v0.4.0) (2026-11-24)
 
 
