@@ -119,5 +119,9 @@ void main() {
       isNull,
     );
     expect(find.text('Zusammenfassung'), findsNothing);
+
+    clock.advance(const Duration(minutes: 2));
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(find.text('Letzte Gabe: 08:00 Uhr, vor 04:00'), findsOneWidget);
   });
 }

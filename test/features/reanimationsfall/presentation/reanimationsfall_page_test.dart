@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:high_performance_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
+import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
 import 'package:high_performance_cpr/ui/theme/due_colors.dart';
 
 import '../../../support/app_harness.dart';
@@ -144,6 +146,22 @@ void main() {
     await tester.pump(const Duration(milliseconds: 250));
     expect(find.text('Analyse fällig'), findsOneWidget);
     expect(find.text('Analyse starten'), findsOneWidget);
+  });
+
+  testWidgets('shows the AHA wording for an overdue pause', (tester) async {
+    final settings = AppSettings(leitlinienprofil: Leitlinienprofil.aha2025);
+    await pumpApp(tester, settings: settings);
+    await startNow(tester);
+
+    await tester.tap(find.text('Analyse starten'));
+    await tester.pump();
+    clock.advance(const Duration(seconds: 11));
+    await tester.pump(const Duration(milliseconds: 250));
+
+    expect(
+      find.text('Pulskontrolle über 10 s – CPR fortsetzen'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('keeps the timer accurate after the app is backgrounded', (

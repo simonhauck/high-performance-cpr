@@ -44,7 +44,7 @@ void main() {
 
     expect(find.text('Erste Gabe fällig'), findsNothing);
 
-    for (var count = 0; count < 3; count++) {
+    for (var i = 0; i < 3; i++) {
       await recordSchock(tester);
     }
 
