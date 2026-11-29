@@ -88,6 +88,45 @@ void main() {
       );
     });
 
+    test('the Zeitfenster continues during ROSC', () {
+      final clock = FakeClock();
+      final reanimationsfall = Reanimationsfall.start(clock: clock);
+
+      reanimationsfall.recordAdrenalin();
+      clock.advance(const Duration(minutes: 2));
+      reanimationsfall.recordRosc();
+      expect(
+        reanimationsfall.snapshot().adrenalinZeitfensterZustand,
+        AdrenalinZeitfensterZustand.wartet,
+      );
+
+      clock.advance(const Duration(minutes: 2));
+
+      final snapshot = reanimationsfall.snapshot();
+      expect(snapshot.adrenalinSeitLetzterGabe, const Duration(minutes: 4));
+      expect(
+        snapshot.adrenalinZeitfensterZustand,
+        AdrenalinZeitfensterZustand.faellig,
+      );
+    });
+
+    test('removing the only dose clears the Zeitfenster', () {
+      final clock = FakeClock();
+      final reanimationsfall = Reanimationsfall.start(clock: clock);
+
+      final ref = reanimationsfall.recordAdrenalin();
+      reanimationsfall.applyProtokollKorrektur(
+        ProtokollEintragEntfernt(ziel: ref),
+      );
+
+      final snapshot = reanimationsfall.snapshot();
+      expect(snapshot.letzteAdrenalinGabe, isNull);
+      expect(
+        snapshot.adrenalinZeitfensterZustand,
+        AdrenalinZeitfensterZustand.keine,
+      );
+    });
+
     test(
       'a shockable result makes Adrenalin due at the profile shock count',
       () {

@@ -55,6 +55,24 @@ void main() {
       expect(snapshot.vorbehandlung.schocks, 3);
     });
 
+    test(
+      'are broken out of the totals of Schocks, Adrenalin and Amiodaron',
+      () {
+        final fall = start(FakeClock());
+        save(fall, schocks: 3, adrenalin: 1, amiodaron: 2);
+        fall.recordSchock();
+        fall.recordSchock();
+
+        final snapshot = fall.snapshot();
+        expect(snapshot.schockAnzahl, 5);
+        expect(snapshot.vorbehandlung.schocks, 3);
+        expect(snapshot.adrenalinAnzahl, 1);
+        expect(snapshot.vorbehandlung.adrenalin, 1);
+        expect(snapshot.amiodaronAnzahl, 2);
+        expect(snapshot.vorbehandlung.amiodaron, 2);
+      },
+    );
+
     test('number app Schocks after the Vorbehandlung Schocks', () {
       final fall = start(FakeClock());
       save(fall, schocks: 2);

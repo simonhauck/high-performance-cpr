@@ -53,6 +53,17 @@ void main() {
     expect(eintrag(ref).istEntfernt, isTrue);
   });
 
+  test('undoing a Schock keeps an earlier Adrenalin dose', () {
+    fall.recordAdrenalin();
+    final schock = fall.recordSchock();
+
+    undo([schock]);
+
+    final snapshot = fall.snapshot();
+    expect(snapshot.schockAnzahl, 0);
+    expect(snapshot.adrenalinGaben, hasLength(1));
+  });
+
   test('undoing a shockable result with a Schock returns to the '
       'Analysephase', () {
     fall.enterAnalysephase();
