@@ -1,0 +1,44 @@
+name: Set up Android release signing
+description: Write android/key.properties and the keystore from the release signing secrets. Fails if any secret is empty.
+
+inputs:
+  keystore-base64:
+    description: Base64-encoded PKCS12 keystore (secret ANDROID_KEYSTORE_BASE64).
+    required: true
+  keystore-password:
+    description: Keystore password (secret ANDROID_KEYSTORE_PASSWORD).
+    required: true
+  key-alias:
+    description: Alias of the signing key (secret ANDROID_KEY_ALIAS).
+    required: true
+  key-password:
+    description: Key password (secret ANDROID_KEY_PASSWORD).
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Write key.properties
+      shell: bash
+      env:
+        KEYSTORE_BASE64: ${{ inputs.keystore-base64 }}
+        KEYSTORE_PASSWORD: ${{ inputs.keystore-password }}
+        KEY_ALIAS: ${{ inputs.key-alias }}
+        KEY_PASSWORD: ${{ inputs.key-password }}
+      run: |
+        set -euo pipefail
+        for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+          if [ -z "${!name}" ]; then
+            echo "::error::Release signing input for $name is empty. Are the github-pages environment secrets set?"
+            exit 1
+          fi
+        done
+        umask 077
+        keystore="$RUNNER_TEMP/release.jks"
+        printf '%s' "$KEYSTORE_BASE64" | base64 --decode >"$keystore"
+        {
+          echo "storePassword=$KEYSTORE_PASSWORD"
+          echo "keyPassword=$KEY_PASSWORD"
+          echo "keyAlias=$KEY_ALIAS"
+          echo "storeFile=$keystore"
+        } >android/key.properties

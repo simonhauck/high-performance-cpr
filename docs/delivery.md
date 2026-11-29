@@ -15,6 +15,7 @@ Every pull request runs the same checks in CI:
 - `flutter gen-l10n` plus a diff check on `lib/l10n`
 - `flutter build web --release`
 - `flutter build apk --release`
+- `flutter build appbundle --release`
 - Conventional PR title and exactly one type label
 
 The tests run in parallel shards (two on the VM, three on Chrome); the `Tests passed` job gates them. See [`testing.md`](testing.md).
@@ -68,7 +69,7 @@ tool/android-signing/upload-secrets.sh
 
 This sets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`, and `ANDROID_KEY_ALIAS` on the `github-pages` environment. To restore from the backup, put both files back in that directory and run the upload script again. `key.properties` may name the keystore with an optional `storeFile`; without it, Gradle uses `release.jks` next to `key.properties`.
 
-The release job writes `android/key.properties` from the secrets, builds the APK and the app bundle, and fails if either is still debug-signed. Gradle uses `android/key.properties` when it exists and falls back to the debug key otherwise. For a signed local build, link the file:
+The release job passes the secrets explicitly to the `build-apk` and `build-aab` actions with `signing: release`. Each action writes `android/key.properties`, builds, and runs `tool/android-signing/verify-signature.sh`, which fails unless the artifact's certificate SHA-256 matches the keystore's. An empty secret fails the build instead of falling back to the debug key. Without inputs, the actions build debug-signed, as the PR and `main` checks do. To check a local build: `tool/android-signing/verify-signature.sh build/app/outputs/bundle/release/app-release.aab`. Gradle uses `android/key.properties` when it exists and falls back to the debug key otherwise. For a signed local build, link the file:
 
 ```bash
 ln -s ~/.local/share/high-performance-cpr/android-signing/key.properties android/key.properties

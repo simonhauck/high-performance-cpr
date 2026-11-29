@@ -97,7 +97,7 @@ jobs:
           fi
 
   android:
-    name: Build release APK
+    name: Build release APK and AAB
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -110,6 +110,9 @@ jobs:
 
       - name: Build APK
         uses: ./.github/actions/build-apk
+
+      - name: Build AAB
+        uses: ./.github/actions/build-aab
 
       - name: Upload APK
         uses: actions/upload-artifact@v7

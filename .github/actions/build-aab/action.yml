@@ -1,0 +1,66 @@
+name: Build AAB release
+description: Build the Flutter release app bundle (AAB) at build/app/outputs/bundle/release/app-release.aab. With signing 'release', sign it with the given key and verify the signature. Requires Nix to be installed.
+
+inputs:
+  signing:
+    description: "'debug' signs with the debug key; 'release' signs with the key from the inputs below and verifies it."
+    required: false
+    default: debug
+  keystore-base64:
+    description: Base64-encoded PKCS12 keystore. Required for release signing.
+    required: false
+    default: ""
+  keystore-password:
+    description: Keystore password. Required for release signing.
+    required: false
+    default: ""
+  key-alias:
+    description: Alias of the signing key. Required for release signing.
+    required: false
+    default: ""
+  key-password:
+    description: Key password. Required for release signing.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Check signing mode
+      shell: bash
+      env:
+        SIGNING: ${{ inputs.signing }}
+      run: |
+        set -euo pipefail
+        case "$SIGNING" in
+          debug) rm -f android/key.properties ;;
+          release) ;;
+          *) echo "::error::Unknown signing mode '$SIGNING'; use 'debug' or 'release'."; exit 1 ;;
+        esac
+
+    - name: Set up release signing
+      if: inputs.signing == 'release'
+      uses: ./.github/actions/android-signing
+      with:
+        keystore-base64: ${{ inputs.keystore-base64 }}
+        keystore-password: ${{ inputs.keystore-password }}
+        key-alias: ${{ inputs.key-alias }}
+        key-password: ${{ inputs.key-password }}
+
+    - name: Build app bundle
+      uses: ./.github/actions/nix
+      with:
+        flake: .#android
+        command: flutter build appbundle --release
+
+    - name: Verify app bundle signature
+      if: inputs.signing == 'release'
+      uses: ./.github/actions/nix
+      with:
+        flake: .#android
+        command: tool/android-signing/verify-signature.sh build/app/outputs/bundle/release/app-release.aab
+
+    - name: Remove signing files
+      if: always() && inputs.signing == 'release'
+      shell: bash
+      run: rm -f android/key.properties "$RUNNER_TEMP/release.jks"
