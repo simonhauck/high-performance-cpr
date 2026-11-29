@@ -29,6 +29,7 @@ Builds:
 flutter build web --release
 flutter build apk --debug
 flutter build apk --release
+flutter build appbundle --release
 ```
 
 ## Issues
@@ -69,8 +70,8 @@ All commits follow [Conventional Commits](https://www.conventionalcommits.org/):
 - CI runs on pull requests and on `main`. Direct pushes to `main` are allowed; force pushes and deletions are blocked. Releases and Pages deployments are gated by the CI checks.
 - Releases are batched by release-please. Merge the release PR manually; do not auto-merge it. `GITHUB_TOKEN` is used deliberately, so the generated release PR does not run CI; the merged release commit is checked before tagging or deploying.
 - Renovate merges minor, patch, pin, and digest updates directly into `main` without a PR (`automergeType: branch`) once CI passes on its `renovate/**` branch; it may bypass the PR ruleset for this. Major updates and failed automerges arrive as PRs labeled `dependencies` and `maintenance`.
-- The APK attached to a release is release-mode but debug-signed. It is a test artifact, not a Play Store upload.
-- Google Play publishing is out of scope until a developer account exists.
+- The APK and AAB attached to a release are signed with the release (upload) key from the `github-pages` environment secrets; see `tool/android-signing/`. APKs built by PR and `main` checks stay debug-signed. Never read, print, or commit the keystore or `key.properties`.
+- The AAB is uploaded to Google Play internal testing by hand. Automated Play publishing is out of scope for now.
 - `nix develop` points the local git hooks at `.githooks`; the pre-push hook runs format, analyze, and VM tests. Bypass it only deliberately with `git push --no-verify`.
 
 ## UI language

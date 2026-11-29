@@ -98,7 +98,10 @@ flutter build web --release
 
 # Android APKs, output under build/app/outputs/flutter-apk/
 flutter build apk --debug
-flutter build apk --release # release-mode, debug-signed by the current signing config
+flutter build apk --release # debug-signed unless android/key.properties exists (see delivery.md)
+
+# Android App Bundle for Google Play, output under build/app/outputs/bundle/release/
+flutter build appbundle --release # same signing rule as the release APK
 ```
 
 ## Localization
