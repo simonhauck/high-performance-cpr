@@ -32,6 +32,37 @@ void main() {
       );
     });
 
+    test(
+      'ends a resumed case with the CPR duration without the ROSC pause',
+      () {
+        final clock = FakeClock();
+        final reanimationsfall = Reanimationsfall.start(clock: clock);
+
+        clock.advance(const Duration(minutes: 2));
+        reanimationsfall.recordRosc();
+        clock.advance(const Duration(seconds: 30));
+        reanimationsfall.resumeResuscitation();
+        clock.advance(const Duration(seconds: 10));
+        reanimationsfall.endReanimationsfall(Beendigungsgrund.uebergabe);
+
+        final ended = reanimationsfall.snapshot();
+        expect(ended.cprDauer, const Duration(minutes: 2, seconds: 10));
+        expect(
+          ended.reanimationsdauer,
+          const Duration(minutes: 2, seconds: 40),
+        );
+        expect(
+          ended.roscEreignisse.single.zeitpunkt,
+          const Duration(minutes: 2),
+        );
+        expect(
+          ended.wiederbeginnEreignisse.single.zeitpunkt,
+          const Duration(minutes: 2, seconds: 30),
+        );
+        expect(ended.ende!.zeitpunkt, const Duration(minutes: 2, seconds: 40));
+      },
+    );
+
     test('ends the Reanimationsfall from the running Druckphase', () {
       final clock = FakeClock();
       final reanimationsfall = Reanimationsfall.start(clock: clock);

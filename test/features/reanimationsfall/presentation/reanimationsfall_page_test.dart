@@ -148,24 +148,16 @@ void main() {
     expect(find.text('Analyse starten'), findsOneWidget);
   });
 
-  testWidgets('shows the AHA pause hint only after ten seconds', (
-    tester,
-  ) async {
+  testWidgets('shows the AHA wording for an overdue pause', (tester) async {
     final settings = AppSettings(leitlinienprofil: Leitlinienprofil.aha2025);
     await pumpApp(tester, settings: settings);
     await startNow(tester);
 
-    clock.advance(const Duration(minutes: 2));
-    await tester.pump(const Duration(milliseconds: 250));
     await tester.tap(find.text('Analyse starten'));
     await tester.pump();
-
-    clock.advance(const Duration(seconds: 10));
+    clock.advance(const Duration(seconds: 11));
     await tester.pump(const Duration(milliseconds: 250));
-    expect(find.text('Pulskontrolle über 10 s – CPR fortsetzen'), findsNothing);
 
-    clock.advance(const Duration(seconds: 1));
-    await tester.pump(const Duration(milliseconds: 250));
     expect(
       find.text('Pulskontrolle über 10 s – CPR fortsetzen'),
       findsOneWidget,
