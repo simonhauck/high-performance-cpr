@@ -2,7 +2,11 @@
   "@@locale": "de",
   "appTitle": "HP-CPR",
   "@appTitle": {
-    "description": "Name der App"
+    "description": "Kurzname der App"
+  },
+  "appLongTitle": "High-Performance CPR",
+  "@appLongTitle": {
+    "description": "Ausgeschriebener Name der App für Browser-Tab und App-Umschalter"
   },
   "newCaseTitle": "Neuer Reanimationsfall",
   "@newCaseTitle": {

@@ -93,7 +93,7 @@ class _HpCprAppState extends State<HpCprApp> {
     const seedColor = Color(0xFF1565C0);
 
     return MaterialApp(
-      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      onGenerateTitle: (context) => AppLocalizations.of(context).appLongTitle,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: seedColor),
