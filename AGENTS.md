@@ -108,6 +108,15 @@ All commits follow [Conventional Commits](https://www.conventionalcommits.org/):
 - Shared timer-page frames belong in `PageScaffold`; settings and dialogs keep their own shells but still use the same spacing tokens.
 - Add new shared geometry values to `PageLayout` and reuse them instead of defining local copies in widgets.
 
+## Tests
+
+- Test files mirror `lib/`: `lib/features/x/domain/y.dart` has its tests in `test/features/x/domain/y_test.dart`; `lib/ui/` and `lib/core/` mirror to `test/ui/` and `test/core/`.
+- Test a rule at the lowest layer that can observe it: a domain test first, then a widget test that pumps a single page or dialog with fakes. Only a few full-app flows live in `test/app_test.dart`.
+- Shared helpers and fakes live in `test/support/`. Do not copy `pumpApp` and similar helpers into individual files.
+- Tests must not depend on order or shard: no state shared between tests, and every test sets up what it needs.
+- CI splits the tests into shards. Run one locally with `flutter test --total-shards N --shard-index i` (add `--platform chrome` for the web shards).
+- See [`docs/testing.md`](docs/testing.md) for layout, layers, fakes, naming, and sharding.
+
 ## MCP
 
 The Dart/Flutter MCP server is configured in `opencode.json` (OpenCode) and `.mcp.json` (Claude Code); keep both in sync. It is started directly via `dart mcp-server`, so OpenCode and Claude Code must run from the Nix dev shell so that `dart` is on the `PATH`. If a shared OpenCode background service is already running outside the dev shell, use `opencode --standalone` or stop the service before starting and restart it inside the dev shell. After code changes to a running app, use hot reload or hot restart.
