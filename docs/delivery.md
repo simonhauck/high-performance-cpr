@@ -51,7 +51,19 @@ Google Play uploads are manual: download the `.aab` from the GitHub Release and 
 
 ## Android signing
 
-Release APKs and app bundles are signed with one long-lived key. It is also the Play upload key, so keep it safe: a lost key cannot be recovered, and a new key forces every user to uninstall before they can update.
+Release APKs and app bundles are signed with one long-lived key, our **upload key**. Google Play uses [Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756) with two keys:
+
+| Key | Held by | Signs |
+| --- | --- | --- |
+| Upload key (`release.jks`) | us: password manager and `github-pages` secrets | the GitHub Release APK and the AAB we upload; Play checks it and removes it |
+| App signing key | Google only, generated in Play Console | the APKs Play installs on devices |
+
+What a lost or leaked upload key means differs per channel:
+
+- **Google Play:** request an upload key reset in Play Console. Play installs keep updating, because their signature comes from Google's app signing key.
+- **GitHub Release APK:** there is no recovery. A new key forces everyone who installed the GitHub APK to uninstall before they can update.
+
+Because the two channels are signed with different keys, a device cannot switch between the GitHub APK and the Play app without uninstalling first, which deletes the app's local data. Treat the GitHub APK as a test artifact and the Play app as the channel for users.
 
 Only the release job signs. Its secrets live in the `github-pages` environment, which only `main` can deploy from, so PR and `main` check runs cannot read them; their APK artifacts stay debug-signed. Switching between a debug-signed and a release-signed APK on a device requires uninstalling first.
 
