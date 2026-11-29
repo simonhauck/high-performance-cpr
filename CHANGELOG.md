@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0](https://github.com/simonhauck/high-performance-cpr/compare/v0.4.0...v0.5.0) (2026-11-29)
+
+
+### Features
+
+* rework the Anleitung, ROSC medication, and Vorbehandlung form ([#125](https://github.com/simonhauck/high-performance-cpr/issues/125)) ([b16618d](https://github.com/simonhauck/high-performance-cpr/commit/b16618d5d838796cbde7690a5874dd5e8f32d3e9))
+* **tutorial:** add a swipeable intro with a demo case ([#116](https://github.com/simonhauck/high-performance-cpr/issues/116)) ([e57c2fc](https://github.com/simonhauck/high-performance-cpr/commit/e57c2fc0bb5b911f19053020afd6702a2da4952b))
+
 ## [0.4.0](https://github.com/simonhauck/hp-cpr/compare/v0.3.0...v0.4.0) (2026-11-24)
 
 
