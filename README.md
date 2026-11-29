@@ -6,9 +6,6 @@ HP-CPR is a team approach to resuscitation: every team member has a defined role
 
 **Try it:** <https://simonhauck.github.io/hp-cpr/> (latest release, runs in the browser). An Android APK for testing is attached to each [GitHub Release](https://github.com/simonhauck/hp-cpr/releases).
 
-> [!WARNING]
-> HP-CPR Companion is under active development. It is not a medical device and must not be used to treat patients.
-
 ## A Reanimationsfall in the app
 
 The interface is German, and so are the domain terms used here. Their meaning is defined in the [glossary](GLOSSARY.md).
