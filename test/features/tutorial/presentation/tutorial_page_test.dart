@@ -119,6 +119,21 @@ void main() {
     expect(find.text('Überspringen').hitTestable(), findsNothing);
   });
 
+  testWidgets('explains the Vorbehandlung on its own page after Fall starten', (
+    tester,
+  ) async {
+    await pumpApp(tester, InMemoryTutorialStore());
+
+    await tester.tap(find.text('Weiter'));
+    await tester.pumpAndSettle();
+    expect(find.text('Fall starten'), findsOneWidget);
+    expect(find.textContaining('Vorbehandlung'), findsNothing);
+
+    await tester.tap(find.text('Weiter'));
+    await tester.pumpAndSettle();
+    expect(find.text('Vorbehandlung nachtragen'), findsOneWidget);
+  });
+
   testWidgets('starts a demo case from the last page without enabling the '
       'Demo-Modus setting', (tester) async {
     await pumpApp(tester, InMemoryTutorialStore());

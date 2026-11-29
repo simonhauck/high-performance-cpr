@@ -88,24 +88,30 @@ void main() {
       );
     });
 
-    test('the Zeitfenster continues during ROSC', () {
+    test('pauses the Zeitfenster during ROSC and resumes it with the '
+        'Reanimationswiederbeginn', () {
       final clock = FakeClock();
       final reanimationsfall = Reanimationsfall.start(clock: clock);
-
       reanimationsfall.recordAdrenalin();
+
       clock.advance(const Duration(minutes: 2));
       reanimationsfall.recordRosc();
+      clock.advance(const Duration(minutes: 10));
+
+      final rosc = reanimationsfall.snapshot();
+      expect(rosc.adrenalinSeitLetzterGabe, const Duration(minutes: 2));
       expect(
-        reanimationsfall.snapshot().adrenalinZeitfensterZustand,
+        rosc.adrenalinZeitfensterZustand,
         AdrenalinZeitfensterZustand.wartet,
       );
 
-      clock.advance(const Duration(minutes: 2));
+      reanimationsfall.resumeResuscitation();
+      clock.advance(const Duration(minutes: 1));
 
-      final snapshot = reanimationsfall.snapshot();
-      expect(snapshot.adrenalinSeitLetzterGabe, const Duration(minutes: 4));
+      final resumed = reanimationsfall.snapshot();
+      expect(resumed.adrenalinSeitLetzterGabe, const Duration(minutes: 3));
       expect(
-        snapshot.adrenalinZeitfensterZustand,
+        resumed.adrenalinZeitfensterZustand,
         AdrenalinZeitfensterZustand.faellig,
       );
     });

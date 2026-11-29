@@ -125,7 +125,7 @@ A defibrillation event recorded with its time and shock count; shock energy is o
 _Avoid_: Defibrillation in UI copy, shock delivery
 
 **Zeitfenster**:
-The interval in which a time-based drug dose should be given, for example 3–5 minutes for adrenaline.
+The interval in which a time-based drug dose should be given, for example 3–5 minutes for adrenaline. It counts only time within a Reanimationsabschnitt: it pauses at ROSC and resumes where it stopped with a Reanimationswiederbeginn.
 _Avoid_: Timer, countdown
 
 **Gabe**:

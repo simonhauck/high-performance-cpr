@@ -15,15 +15,11 @@ class AdrenalinPanel extends StatelessWidget {
     required this.snapshot,
     required this.layout,
     required this.onRecordAdrenalin,
-    this.isRecordingEnabled = true,
   });
 
   final ReanimationsfallSnapshot snapshot;
   final PageLayout layout;
   final VoidCallback onRecordAdrenalin;
-
-  /// Recording is disabled while the case is interrupted by ROSC.
-  final bool isRecordingEnabled;
 
   @override
   Widget build(BuildContext context) {
@@ -31,15 +27,13 @@ class AdrenalinPanel extends StatelessWidget {
     final theme = Theme.of(context);
     final state = snapshot.adrenalinZeitfensterZustand;
     final isFirstDoseDue = snapshot.istErsteAdrenalinGabeFaellig;
-    final stateTone = switch (state) {
+    final tone = switch (state) {
       AdrenalinZeitfensterZustand.keine when isFirstDoseDue => PanelTone.due,
       AdrenalinZeitfensterZustand.keine ||
       AdrenalinZeitfensterZustand.wartet => PanelTone.neutral,
       AdrenalinZeitfensterZustand.faellig => PanelTone.due,
       AdrenalinZeitfensterZustand.ueberfaellig => PanelTone.overdue,
     };
-    // Without a way to record, the card does not call for a dose.
-    final tone = isRecordingEnabled ? stateTone : PanelTone.neutral;
     final stateColor = tone.colors(context).accent;
     final stateLabel = switch (state) {
       AdrenalinZeitfensterZustand.keine when isFirstDoseDue =>
@@ -130,7 +124,7 @@ class AdrenalinPanel extends StatelessWidget {
       label: l10n.adrenalinLabel,
       stateLabel: stateLabel,
       tone: tone,
-      onRecord: isRecordingEnabled ? onRecordAdrenalin : null,
+      onRecord: onRecordAdrenalin,
       details: details,
     );
   }

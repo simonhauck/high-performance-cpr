@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/top_notice_banner.dart';
 
 import '../../../support/app_harness.dart';
 import '../../../support/medikament_finders.dart';
@@ -10,8 +11,11 @@ void main() {
 
   group('Vorbehandlung', () {
     Future<void> saveLaufzeit(WidgetTester tester, String chip) async {
+      await answerVorbehandlungJa(tester);
       expect(find.text('Lief bei Übernahme seit'), findsOneWidget);
       await tester.tap(find.widgetWithText(ChoiceChip, chip));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Weiter'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Speichern'));
       await tester.pump();
@@ -28,10 +32,25 @@ void main() {
       expect(vorbehandlungButton(), findsOneWidget);
       await tester.tap(vorbehandlungButton());
       await tester.pumpAndSettle();
-      expect(find.text('08:00:00 Uhr'), findsOneWidget);
+      await answerVorbehandlungJa(tester);
+      expect(find.text('Startzeit: 08:00:00 Uhr'), findsOneWidget);
+      expect(find.text('Übernahme'), findsNothing);
+      await tester.tap(find.text('Zurück'));
+      await tester.pumpAndSettle();
       await saveLaufzeit(tester, '5 min');
 
-      expect(find.text('Vorbehandlung gespeichert'), findsOneWidget);
+      // Like the undo notice, the confirmation sits at the top of the case.
+      final notice = find.ancestor(
+        of: find.text('Vorbehandlung gespeichert'),
+        matching: find.byType(TopNoticeBanner),
+      );
+      expect(notice, findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
+      expect(find.text('Rückgängig'), findsNothing);
+      expect(
+        tester.getRect(notice).top,
+        lessThan(tester.getRect(find.text('Aktionen')).top),
+      );
       expect(find.text('Startzeit 07:55:00 Uhr'), findsOneWidget);
       expect(find.text('05:30'), findsOneWidget);
       expect(find.text('01:30'), findsOneWidget);
@@ -95,6 +114,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(entry);
       await tester.pumpAndSettle();
+      await answerVorbehandlungJa(tester);
 
       await tester.enterText(
         find.byKey(const ValueKey('vorbehandlung-laufzeit-minuten')),
@@ -102,6 +122,8 @@ void main() {
       );
       await tester.pump();
       expect(find.text('Startzeit: 07:48:00 Uhr'), findsOneWidget);
+      await tester.tap(find.text('Weiter'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Speichern'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
@@ -129,7 +151,10 @@ void main() {
       expect(find.text('Übernahme'), findsOneWidget);
       await tester.tap(find.text('Übernahme'));
       await tester.pumpAndSettle();
-      expect(find.text('Lief bei Übernahme seit'), findsOneWidget);
+      expect(
+        find.text('Lief die Reanimation schon vor der Übernahme?'),
+        findsOneWidget,
+      );
       await tester.tap(find.text('Abbrechen'));
       await tester.pumpAndSettle();
 
@@ -194,6 +219,7 @@ void main() {
       await startNow(tester);
       await tester.tap(vorbehandlungButton());
       await tester.pumpAndSettle();
+      await goToVorbehandlungAnzahlen(tester);
 
       expect(
         tester
@@ -268,6 +294,7 @@ void main() {
       await startNow(tester);
       await tester.tap(vorbehandlungButton());
       await tester.pumpAndSettle();
+      await goToVorbehandlungAnzahlen(tester);
       await tapCount(tester, 'vorbehandlung-schocks-mehr', 2);
       await tapCount(tester, 'vorbehandlung-amiodaron-mehr');
       await tester.ensureVisible(
@@ -291,6 +318,9 @@ void main() {
       );
       await tester.tap(find.text('Vorbehandlung'));
       await tester.pumpAndSettle();
+      // A recorded Vorbehandlung emphasizes „Ja“.
+      expect(find.widgetWithText(FilledButton, 'Ja'), findsOneWidget);
+      await goToVorbehandlungAnzahlen(tester);
       expect(
         tester
             .widget<Text>(
@@ -300,6 +330,71 @@ void main() {
         '2',
       );
       expect(find.text('Larynxtubus'), findsOneWidget);
+    });
+
+    testWidgets('„Nein“ saves no Vorbehandlung and hides the button', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await startNow(tester);
+      await tester.tap(vorbehandlungButton());
+      await tester.pumpAndSettle();
+
+      expect(find.text('Schritt 1 von 3'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'Ja'), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('vorbehandlung-nein')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.text('Vorbehandlung gespeichert'), findsOneWidget);
+      expect(vorbehandlungButton(), findsNothing);
+      expect(find.text('Schocks: 0'), findsOneWidget);
+      final state = (await store.load()).single;
+      expect(state.startzeit, DateTime(2026, 10, 25, 8));
+      final korrektur = state.korrekturen
+          .whereType<VorbehandlungKorrigiert>()
+          .last;
+      expect(korrektur.schocks, 0);
+      expect(korrektur.adrenalin, 0);
+      expect(korrektur.amiodaron, 0);
+      expect(korrektur.notiz, isNull);
+    });
+
+    testWidgets('steps back and forth and keeps the entered values', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await startNow(tester);
+      await tester.tap(vorbehandlungButton());
+      await tester.pumpAndSettle();
+      await answerVorbehandlungJa(tester);
+
+      expect(find.text('Schritt 2 von 3'), findsOneWidget);
+      await tester.tap(find.widgetWithText(ChoiceChip, '3 min'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Weiter'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Schritt 3 von 3'), findsOneWidget);
+      await tapCount(tester, 'vorbehandlung-schocks-mehr', 2);
+      await tester.tap(find.text('Zurück'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Startzeit: 07:57:00 Uhr'), findsOneWidget);
+      await tester.tap(find.text('Weiter'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<Text>(
+              find.byKey(const ValueKey('vorbehandlung-schocks-wert')),
+            )
+            .data,
+        '2',
+      );
+      await saveForm(tester);
+
+      expect(find.text('Startzeit 07:57:00 Uhr'), findsOneWidget);
+      expect(find.text('Schocks: 2'), findsOneWidget);
     });
   });
 }

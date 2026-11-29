@@ -69,7 +69,7 @@ void main() {
       final later = reanimationsfall.snapshot();
       expect(later.reanimationsdauer, const Duration(minutes: 2));
       expect(later.cprDauer, const Duration(seconds: 60));
-      expect(later.adrenalinSeitLetzterGabe, const Duration(minutes: 2));
+      expect(later.adrenalinSeitLetzterGabe, const Duration(seconds: 60));
       expect(later.letzteAdrenalinGabe, isNotNull);
     });
 

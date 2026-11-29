@@ -49,6 +49,7 @@ void main() {
     }) async {
       await tester.tap(vorbehandlungButton());
       await tester.pumpAndSettle();
+      await goToVorbehandlungAnzahlen(tester);
       await tapCount(tester, 'vorbehandlung-schocks-mehr', schocks);
       await tapCount(tester, 'vorbehandlung-adrenalin-mehr', adrenalin);
       await tapCount(tester, 'vorbehandlung-amiodaron-mehr', amiodaron);
@@ -122,7 +123,10 @@ void main() {
       await tester.pump(const Duration(milliseconds: 250));
       await tester.tap(vorbehandlungButton());
       await tester.pumpAndSettle();
+      await answerVorbehandlungJa(tester);
       await tester.tap(find.widgetWithText(ChoiceChip, '5 min'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Weiter'));
       await tester.pumpAndSettle();
       await saveForm(tester);
       await tester.pump(const Duration(seconds: 5));
@@ -148,6 +152,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(vorbehandlungEntry);
       await tester.pumpAndSettle();
+      await goToVorbehandlungAnzahlen(tester);
       await tapCount(tester, 'vorbehandlung-schocks-mehr');
       await tapCount(tester, 'vorbehandlung-amiodaron-mehr');
       await saveForm(tester);

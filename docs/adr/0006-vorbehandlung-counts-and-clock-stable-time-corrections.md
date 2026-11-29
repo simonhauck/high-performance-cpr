@@ -15,3 +15,9 @@ Both the `Startzeit` and the `Übernahme` can be corrected at any time through t
 The `Vorbehandlung erfassen` entry point is a button in the bottom action bar, directly before `Aktionen`, instead of a dismissible prompt in the phase strip. It is shown on an open case (laufend or ROSC) until the Vorbehandlung form has been saved once, and there is no dismiss action any more. The persisted `vorbehandlungHinweisAusgeblendet` flag is gone; stored states that still carry the key decode and ignore it. After the first save the form stays reachable from `Weitere Aktionen` and from the Startzeit and Übernahme entries in the Protokoll, which also covers a case that has already ended.
 
 Reason: on phones the prompt shrank to an icon and truncated the phase label, so it was easy to miss at the Übernahme. The button costs bar space only until the form is saved once.
+
+## Amendment 2026-11-29: stepper without the Übernahme time
+
+The Vorbehandlung form is a stepper. It first asks whether the resuscitation was already running at the Übernahme; „Nein“ saves an empty Vorbehandlung with `Startzeit = Übernahme` and closes. „Ja“ leads to the duration, then to the counts and the Notiz. The form no longer offers the Übernahme as a clock time: it stays at the time of the start tap, and only the Startzeit is corrected through the duration. The domain still accepts an Übernahme correction within `Startzeit ≤ Übernahme ≤ first event recorded in the app`, for example from stored Korrekturen.
+
+Reason: a separate Übernahme time next to "Lief bei Übernahme seit" confused users, and the start tap already marks the Übernahme.

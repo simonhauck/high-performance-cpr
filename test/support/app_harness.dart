@@ -106,6 +106,19 @@ Finder vorbehandlungButton() => find.descendant(
   matching: find.text('Vorbehandlung erfassen'),
 );
 
+/// Answers „Ja“ on the first step of the open Vorbehandlung form.
+Future<void> answerVorbehandlungJa(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('vorbehandlung-ja')));
+  await tester.pumpAndSettle();
+}
+
+/// Moves the open Vorbehandlung form to its counts step.
+Future<void> goToVorbehandlungAnzahlen(WidgetTester tester) async {
+  await answerVorbehandlungJa(tester);
+  await tester.tap(find.text('Weiter'));
+  await tester.pumpAndSettle();
+}
+
 Future<void> openActions(WidgetTester tester) async {
   await tester.tap(find.text('Aktionen'));
   await tester.pumpAndSettle();

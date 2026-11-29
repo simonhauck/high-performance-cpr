@@ -9,23 +9,19 @@ import 'package:high_performance_cpr/ui/theme/panel_tone.dart';
 
 /// The Amiodaron recommendation status and the last recorded dose.
 ///
-/// The card is always visible and its button always stays in place; it is
-/// disabled while no dose is recommended or the case is interrupted by ROSC.
+/// The card is visible while the resuscitation is running and its button
+/// always stays in place; it is disabled while no dose is recommended.
 class AmiodaronPanel extends StatelessWidget {
   const AmiodaronPanel({
     super.key,
     required this.snapshot,
     required this.layout,
     required this.onRecordAmiodaron,
-    this.isRecordingEnabled = true,
   });
 
   final ReanimationsfallSnapshot snapshot;
   final PageLayout layout;
   final VoidCallback onRecordAmiodaron;
-
-  /// Recording is disabled while the case is interrupted by ROSC.
-  final bool isRecordingEnabled;
 
   @override
   Widget build(BuildContext context) {
@@ -38,9 +34,7 @@ class AmiodaronPanel extends StatelessWidget {
     final stateLabel = isRecommended
         ? l10n.amiodaronStateConsider
         : l10n.amiodaronStateNotRecommended;
-    final tone = isRecommended && isRecordingEnabled
-        ? PanelTone.due
-        : PanelTone.neutral;
+    final tone = isRecommended ? PanelTone.due : PanelTone.neutral;
     final stateColor = tone.colors(context).accent;
 
     return MedikamentCard(
@@ -49,7 +43,7 @@ class AmiodaronPanel extends StatelessWidget {
       label: l10n.amiodaronLabel,
       stateLabel: stateLabel,
       tone: tone,
-      onRecord: isRecommended && isRecordingEnabled ? onRecordAmiodaron : null,
+      onRecord: isRecommended ? onRecordAmiodaron : null,
       details: !isRecommended && lastDose == null
           ? null
           : (allowWrap) => Column(

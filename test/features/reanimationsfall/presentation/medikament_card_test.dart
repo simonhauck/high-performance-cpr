@@ -8,7 +8,7 @@ import '../../../support/medikament_finders.dart';
 void main() {
   setUpAppHarness();
 
-  testWidgets('disables both medication buttons during ROSC', (tester) async {
+  testWidgets('hides both medication cards during ROSC', (tester) async {
     await pumpApp(tester);
     await startNow(tester);
 
@@ -27,13 +27,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Reanimation wieder aufnehmen'), findsOneWidget);
-    expect(isButtonEnabled(tester, adrenalinGabe), isFalse);
-    expect(isButtonEnabled(tester, amiodaronGabe), isFalse);
+    expect(find.text('Adrenalin'), findsNothing);
+    expect(find.text('Amiodaron'), findsNothing);
+    expect(find.text('Gabe erfassen'), findsNothing);
   });
 
-  testWidgets('emphasizes a due medication card and calms it during ROSC', (
-    tester,
-  ) async {
+  testWidgets('emphasizes a due medication card', (tester) async {
     await pumpApp(tester);
     await startNow(tester);
 
@@ -75,20 +74,10 @@ void main() {
     expect(due.color, DueColors.light.dueContainer);
     expect(due.boxShadow!.single.color, DueColors.light.due);
     expect(hasBadge('erwägen'), isTrue);
-
-    await tester.tap(find.text('Analyse starten'));
-    await tester.pump();
-    await tester.tap(find.text('ROSC'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('ROSC bestätigen'));
-    await tester.pumpAndSettle();
-
-    expect(cardDecoration('Amiodaron').boxShadow, isEmpty);
-    expect(cardDecoration('Adrenalin').boxShadow, isEmpty);
   });
 
-  testWidgets('keeps the case open after ROSC and shows the medication '
-      'timer', (tester) async {
+  testWidgets('keeps the case open after ROSC and resumes the Adrenalin '
+      'Zeitfenster after a Reanimationswiederbeginn', (tester) async {
     await pumpApp(tester);
     await startNow(tester);
 
@@ -104,24 +93,22 @@ void main() {
     await tester.tap(find.text('ROSC bestätigen'));
     await tester.pumpAndSettle();
 
-    expect(find.text('ROSC'), findsWidgets);
     expect(find.text('ROSC · Reanimation pausiert'), findsOneWidget);
     expect(find.byIcon(Icons.favorite), findsOneWidget);
-    expect(find.text('Reanimation wieder aufnehmen'), findsOneWidget);
     expect(find.text('Aktionen'), findsOneWidget);
-    expect(find.text('Letzte Gabe: 08:00 Uhr, vor 02:00'), findsOneWidget);
-    expect(
-      tester
-          .widget<FilledButton>(
-            find.widgetWithText(FilledButton, 'Gabe erfassen').first,
-          )
-          .onPressed,
-      isNull,
-    );
     expect(find.text('Zusammenfassung'), findsNothing);
 
-    clock.advance(const Duration(minutes: 2));
+    clock.advance(const Duration(minutes: 10));
     await tester.pump(const Duration(milliseconds: 250));
-    expect(find.text('Letzte Gabe: 08:00 Uhr, vor 04:00'), findsOneWidget);
+    await tester.tap(find.text('Reanimation wieder aufnehmen'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Letzte Gabe: 08:00 Uhr, vor 12:00'), findsOneWidget);
+    expect(find.text('wartet'), findsOneWidget);
+
+    clock.advance(const Duration(minutes: 1));
+    await tester.pump(const Duration(milliseconds: 250));
+
+    expect(find.text('fällig'), findsOneWidget);
   });
 }

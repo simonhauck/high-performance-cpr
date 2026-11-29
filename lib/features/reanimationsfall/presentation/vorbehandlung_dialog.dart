@@ -36,24 +36,22 @@ Future<VorbehandlungEingabe?> showVorbehandlungDialog(
       uebernahme: snapshot.uebernahme,
       laufzeitBeiUebernahme: snapshot.laufzeitBeiUebernahme,
       vorbehandlung: snapshot.vorbehandlung,
-      spaetesteUebernahme: snapshot.spaetesteUebernahme,
     ),
   );
 }
 
-/// The Vorbehandlung form: how long the resuscitation had been running at the
-/// Übernahme, and the Übernahme as a clock time.
+/// The Vorbehandlung form as a stepper: whether the resuscitation was already
+/// running at the Übernahme, then how long, then the counts and the Notiz. "Nein" saves no Vorbehandlung at once.
 ///
 /// The duration is relative to the Übernahme, not to now. It is chosen from
 /// presets, typed in minutes, or derived from a Startzeit picked as a clock
-/// time. The form blocks values that break
-/// `Startzeit ≤ Übernahme ≤ first event recorded in the app`.
+/// time. The Übernahme stays as
+/// recorded; the form blocks a Startzeit after it.
 class VorbehandlungDialog extends StatefulWidget {
   const VorbehandlungDialog({
     super.key,
     required this.uebernahme,
     required this.laufzeitBeiUebernahme,
-    required this.spaetesteUebernahme,
     this.vorbehandlung = Vorbehandlung.keine,
   });
 
@@ -62,9 +60,6 @@ class VorbehandlungDialog extends StatefulWidget {
 
   /// The counts and the Notiz the form starts with.
   final Vorbehandlung vorbehandlung;
-
-  /// The first event recorded in the app, now, or the end of the case.
-  final DateTime spaetesteUebernahme;
 
   /// The "Lief bei Übernahme seit" presets in minutes.
   static const laufzeitPresets = [1, 2, 3, 5, 8, 10];
@@ -76,8 +71,11 @@ class VorbehandlungDialog extends StatefulWidget {
   State<VorbehandlungDialog> createState() => _VorbehandlungDialogState();
 }
 
+enum _Schritt { frage, laufzeit, anzahlen }
+
 class _VorbehandlungDialogState extends State<VorbehandlungDialog> {
-  late DateTime _uebernahme = widget.uebernahme;
+  _Schritt _schritt = _Schritt.frage;
+  late final DateTime _uebernahme = widget.uebernahme;
   late Duration _laufzeit = widget.laufzeitBeiUebernahme;
   late final TextEditingController _minutenController = TextEditingController(
     text: _isCustomMinutes(_laufzeit) ? '${_laufzeit.inMinutes}' : '',
@@ -107,11 +105,6 @@ class _VorbehandlungDialogState extends State<VorbehandlungDialog> {
   String? _fehler(AppLocalizations l10n) {
     if (_laufzeit.isNegative) {
       return l10n.vorbehandlungStartzeitNachUebernahme;
-    }
-    if (_uebernahme.isAfter(widget.spaetesteUebernahme)) {
-      return l10n.vorbehandlungUebernahmeZuSpaet(
-        formatWallTime(widget.spaetesteUebernahme),
-      );
     }
     return null;
   }
@@ -146,15 +139,6 @@ class _VorbehandlungDialogState extends State<VorbehandlungDialog> {
     });
   }
 
-  Future<void> _pickUebernahme() async {
-    final time = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.fromDateTime(_uebernahme),
-    );
-    if (time == null || !mounted) return;
-    setState(() => _uebernahme = _closestDateTime(time, _uebernahme));
-  }
-
   /// The instant with the clock [time] closest to [reference], so a pick
   /// across midnight lands on the neighbouring day.
   static DateTime _closestDateTime(TimeOfDay time, DateTime reference) {
@@ -174,6 +158,23 @@ class _VorbehandlungDialogState extends State<VorbehandlungDialog> {
     );
     return candidates.first;
   }
+
+  /// Whether the form starts from a recorded Vorbehandlung with values.
+  bool get _hatVorbehandlung =>
+      widget.laufzeitBeiUebernahme > Duration.zero ||
+      !widget.vorbehandlung.istLeer;
+
+  /// Saves that the resuscitation started with the Übernahme.
+  void _saveKeine() {
+    Navigator.of(context).pop(
+      VorbehandlungEingabe(
+        uebernahme: _uebernahme,
+        laufzeitBeiUebernahme: Duration.zero,
+      ),
+    );
+  }
+
+  void _goTo(_Schritt schritt) => setState(() => _schritt = schritt);
 
   void _save() {
     final notiz = _notizController.text.trim();
@@ -195,126 +196,206 @@ class _VorbehandlungDialogState extends State<VorbehandlungDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final fehler = _fehler(l10n);
-    final canSave = fehler == null && !_minutenUngueltig;
     final labelStyle = theme.textTheme.titleSmall?.copyWith(
       fontWeight: FontWeight.w700,
     );
 
     return AlertDialog(
       scrollable: true,
-      title: Text(l10n.vorbehandlungTitle),
-      content: Column(
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.vorbehandlungLaufzeitLabel, style: labelStyle),
-          const SizedBox(height: PageLayout.space8),
-          Wrap(
-            spacing: PageLayout.space8,
-            runSpacing: PageLayout.space8,
-            children: [
-              for (final minutes in VorbehandlungDialog.laufzeitPresets)
-                ChoiceChip(
-                  label: Text(l10n.vorbehandlungLaufzeitChip(minutes)),
-                  selected:
-                      _minutenController.text.isEmpty &&
-                      _laufzeit == Duration(minutes: minutes),
-                  onSelected: (_) => _selectPreset(minutes),
-                ),
-            ],
-          ),
-          const SizedBox(height: PageLayout.space12),
-          TextField(
-            key: const ValueKey('vorbehandlung-laufzeit-minuten'),
-            controller: _minutenController,
-            keyboardType: TextInputType.number,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            decoration: InputDecoration(
-              labelText: l10n.vorbehandlungLaufzeitMinuten,
-              errorText: _minutenUngueltig
-                  ? l10n.vorbehandlungLaufzeitInvalid
-                  : null,
+          Text(l10n.vorbehandlungTitle),
+          const SizedBox(height: PageLayout.space4),
+          Text(
+            l10n.vorbehandlungSchritt(
+              _schritt.index + 1,
+              _Schritt.values.length,
             ),
-            onChanged: _onMinutenChanged,
-          ),
-          const SizedBox(height: PageLayout.space12),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.vorbehandlungStartzeitValue(formatWallTime(_startzeit)),
-                  style: theme.textTheme.bodyMedium,
-                ),
-              ),
-              const SizedBox(width: PageLayout.space8),
-              TextButton.icon(
-                onPressed: _pickStartzeit,
-                icon: const Icon(Icons.schedule),
-                label: Text(l10n.vorbehandlungStartzeitWaehlen),
-              ),
-            ],
-          ),
-          const SizedBox(height: PageLayout.space16),
-          Text(l10n.vorbehandlungUebernahmeLabel, style: labelStyle),
-          const SizedBox(height: PageLayout.space8),
-          OutlinedButton.icon(
-            key: const ValueKey('vorbehandlung-uebernahme'),
-            onPressed: _pickUebernahme,
-            icon: const Icon(Icons.schedule),
-            label: Text(l10n.wallTimeValue(formatWallTime(_uebernahme))),
-          ),
-          const SizedBox(height: PageLayout.space16),
-          Text(l10n.vorbehandlungCountsLabel, style: labelStyle),
-          _AnzahlZeile(
-            keyPrefix: 'vorbehandlung-schocks',
-            label: l10n.vorbehandlungSchocksLabel,
-            wert: _schocks,
-            onChanged: (wert) => setState(() => _schocks = wert),
-          ),
-          _AnzahlZeile(
-            keyPrefix: 'vorbehandlung-adrenalin',
-            label: l10n.vorbehandlungAdrenalinLabel,
-            wert: _adrenalin,
-            onChanged: (wert) => setState(() => _adrenalin = wert),
-          ),
-          _AnzahlZeile(
-            keyPrefix: 'vorbehandlung-amiodaron',
-            label: l10n.vorbehandlungAmiodaronLabel,
-            wert: _amiodaron,
-            maximum: VorbehandlungDialog.amiodaronMaximum,
-            onChanged: (wert) => setState(() => _amiodaron = wert),
-          ),
-          const SizedBox(height: PageLayout.space12),
-          TextField(
-            key: const ValueKey('vorbehandlung-notiz'),
-            controller: _notizController,
-            minLines: 1,
-            maxLines: 3,
-            textCapitalization: TextCapitalization.sentences,
-            decoration: InputDecoration(
-              labelText: l10n.vorbehandlungNotizLabel,
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          if (fehler != null) ...[
-            const SizedBox(height: PageLayout.space12),
-            Text(
-              fehler,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.error,
-              ),
-            ),
-          ],
         ],
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.cancelButton),
+      content: switch (_schritt) {
+        _Schritt.frage => _buildFrage(l10n, theme),
+        _Schritt.laufzeit => _buildLaufzeit(l10n, theme, labelStyle),
+        _Schritt.anzahlen => _buildAnzahlen(l10n, labelStyle),
+      },
+      actions: switch (_schritt) {
+        _Schritt.frage => [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.cancelButton),
+          ),
+        ],
+        _Schritt.laufzeit => [
+          TextButton(
+            onPressed: () => _goTo(_Schritt.frage),
+            child: Text(l10n.backButton),
+          ),
+          FilledButton(
+            onPressed: _fehler(l10n) == null && !_minutenUngueltig
+                ? () => _goTo(_Schritt.anzahlen)
+                : null,
+            child: Text(l10n.nextButton),
+          ),
+        ],
+        _Schritt.anzahlen => [
+          TextButton(
+            onPressed: () => _goTo(_Schritt.laufzeit),
+            child: Text(l10n.backButton),
+          ),
+          FilledButton(onPressed: _save, child: Text(l10n.saveButton)),
+        ],
+      },
+    );
+  }
+
+  Widget _buildFrage(AppLocalizations l10n, ThemeData theme) {
+    final buttonSize = Size.fromHeight(PageLayout.touchTargetSize);
+    final ja = Text(l10n.vorbehandlungJa);
+    final nein = Text(l10n.vorbehandlungNein);
+    void onJa() => _goTo(_Schritt.laufzeit);
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.vorbehandlungFrage, style: theme.textTheme.bodyLarge),
+        const SizedBox(height: PageLayout.space16),
+        // A recorded Vorbehandlung keeps "Ja" as the emphasized answer.
+        if (_hatVorbehandlung)
+          FilledButton(
+            key: const ValueKey('vorbehandlung-ja'),
+            style: FilledButton.styleFrom(minimumSize: buttonSize),
+            onPressed: onJa,
+            child: ja,
+          )
+        else
+          OutlinedButton(
+            key: const ValueKey('vorbehandlung-ja'),
+            style: OutlinedButton.styleFrom(minimumSize: buttonSize),
+            onPressed: onJa,
+            child: ja,
+          ),
+        const SizedBox(height: PageLayout.space8),
+        OutlinedButton(
+          key: const ValueKey('vorbehandlung-nein'),
+          style: OutlinedButton.styleFrom(minimumSize: buttonSize),
+          onPressed: _saveKeine,
+          child: nein,
         ),
-        FilledButton(
-          onPressed: canSave ? _save : null,
-          child: Text(l10n.saveButton),
+      ],
+    );
+  }
+
+  Widget _buildLaufzeit(
+    AppLocalizations l10n,
+    ThemeData theme,
+    TextStyle? labelStyle,
+  ) {
+    final fehler = _fehler(l10n);
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.vorbehandlungLaufzeitLabel, style: labelStyle),
+        const SizedBox(height: PageLayout.space8),
+        Wrap(
+          spacing: PageLayout.space8,
+          runSpacing: PageLayout.space8,
+          children: [
+            for (final minutes in VorbehandlungDialog.laufzeitPresets)
+              ChoiceChip(
+                label: Text(l10n.vorbehandlungLaufzeitChip(minutes)),
+                selected:
+                    _minutenController.text.isEmpty &&
+                    _laufzeit == Duration(minutes: minutes),
+                onSelected: (_) => _selectPreset(minutes),
+              ),
+          ],
+        ),
+        const SizedBox(height: PageLayout.space12),
+        TextField(
+          key: const ValueKey('vorbehandlung-laufzeit-minuten'),
+          controller: _minutenController,
+          keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          decoration: InputDecoration(
+            labelText: l10n.vorbehandlungLaufzeitMinuten,
+            errorText: _minutenUngueltig
+                ? l10n.vorbehandlungLaufzeitInvalid
+                : null,
+          ),
+          onChanged: _onMinutenChanged,
+        ),
+        const SizedBox(height: PageLayout.space12),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.vorbehandlungStartzeitValue(formatWallTime(_startzeit)),
+                style: theme.textTheme.bodyMedium,
+              ),
+            ),
+            const SizedBox(width: PageLayout.space8),
+            TextButton.icon(
+              onPressed: _pickStartzeit,
+              icon: const Icon(Icons.schedule),
+              label: Text(l10n.vorbehandlungStartzeitWaehlen),
+            ),
+          ],
+        ),
+        if (fehler != null) ...[
+          const SizedBox(height: PageLayout.space12),
+          Text(
+            fehler,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.error,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildAnzahlen(AppLocalizations l10n, TextStyle? labelStyle) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.vorbehandlungCountsLabel, style: labelStyle),
+        _AnzahlZeile(
+          keyPrefix: 'vorbehandlung-schocks',
+          label: l10n.vorbehandlungSchocksLabel,
+          wert: _schocks,
+          onChanged: (wert) => setState(() => _schocks = wert),
+        ),
+        _AnzahlZeile(
+          keyPrefix: 'vorbehandlung-adrenalin',
+          label: l10n.vorbehandlungAdrenalinLabel,
+          wert: _adrenalin,
+          onChanged: (wert) => setState(() => _adrenalin = wert),
+        ),
+        _AnzahlZeile(
+          keyPrefix: 'vorbehandlung-amiodaron',
+          label: l10n.vorbehandlungAmiodaronLabel,
+          wert: _amiodaron,
+          maximum: VorbehandlungDialog.amiodaronMaximum,
+          onChanged: (wert) => setState(() => _amiodaron = wert),
+        ),
+        const SizedBox(height: PageLayout.space12),
+        TextField(
+          key: const ValueKey('vorbehandlung-notiz'),
+          controller: _notizController,
+          minLines: 1,
+          maxLines: 3,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(labelText: l10n.vorbehandlungNotizLabel),
         ),
       ],
     );
