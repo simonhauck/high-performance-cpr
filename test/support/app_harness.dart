@@ -145,3 +145,26 @@ Future<void> recordSchock(WidgetTester tester) async {
   await tester.tap(find.text('Schock erfassen'));
   await tester.pumpAndSettle();
 }
+
+Future<void> openMesswerte(WidgetTester tester) async {
+  await openActions(tester);
+  await tester.tap(find.text('Messwerte'));
+  await tester.pumpAndSettle();
+}
+
+Future<void> openMesswertDialog(WidgetTester tester, String typ) async {
+  await tester.tap(find.text(typ));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 300));
+}
+
+Future<void> saveMesswert(WidgetTester tester) async {
+  await tester.tap(
+    find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.text('Speichern'),
+    ),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+}
