@@ -40,12 +40,39 @@ Renovate merges minor, patch, pin, and digest updates directly into `main` once 
 
 release-please keeps one release PR open. Merge it when you want to cut a release. Merging it bumps `pubspec.yaml` (including the `+build` number) and `CHANGELOG.md`; the CI/CD workflow then checks the merged commit, creates the `vX.Y.Z` tag and GitHub Release, deploys the release build to Pages, and attaches:
 
-- `high-performance-cpr-<version>-debug-signed.apk`: release-mode, debug-signed, for testing only
+- `high-performance-cpr-<version>.apk`: release-mode, signed with the release key (see [Android signing](#android-signing)), for direct installs
+- `high-performance-cpr-<version>.aab`: Android App Bundle signed with the same key, for manual upload to Google Play internal testing
 - `high-performance-cpr-web-<version>.zip`
 
 The release PR itself does not run CI because release-please uses `GITHUB_TOKEN`. The merged release commit is checked before anything is tagged or deployed.
 
-Google Play publishing is out of scope until a developer account exists.
+Google Play uploads are manual: download the `.aab` from the GitHub Release and upload it to the internal testing track in the Play Console. Play rejects a `versionCode` it has already seen; release-please bumps the `+build` number in `pubspec.yaml` with every release, so each release bundle can be uploaded once. Automated Play publishing is out of scope for now.
+
+## Android signing
+
+Release APKs and app bundles are signed with one long-lived key. It is also the Play upload key, so keep it safe: a lost key cannot be recovered, and a new key forces every user to uninstall before they can update.
+
+Only the release job signs. Its secrets live in the `github-pages` environment, which only `main` can deploy from, so PR and `main` check runs cannot read them; their APK artifacts stay debug-signed. Switching between a debug-signed and a release-signed APK on a device requires uninstalling first.
+
+Generate the key once, inside `nix develop`:
+
+```bash
+tool/android-signing/generate-keystore.sh
+```
+
+This writes `release.jks` and `key.properties` (with random passwords) to `~/.local/share/high-performance-cpr/android-signing/` and prints the certificate's SHA-256 fingerprint. It refuses to overwrite an existing key. Back up both files in the password manager, then upload them:
+
+```bash
+tool/android-signing/upload-secrets.sh
+```
+
+This sets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`, and `ANDROID_KEY_ALIAS` on the `github-pages` environment. To restore from the backup, put both files back in that directory and run the upload script again. `key.properties` may name the keystore with an optional `storeFile`; without it, Gradle uses `release.jks` next to `key.properties`.
+
+The release job writes `android/key.properties` from the secrets, builds the APK and the app bundle, and fails if either is still debug-signed. Gradle uses `android/key.properties` when it exists and falls back to the debug key otherwise. For a signed local build, link the file:
+
+```bash
+ln -s ~/.local/share/high-performance-cpr/android-signing/key.properties android/key.properties
+```
 
 ## Rollback
 
