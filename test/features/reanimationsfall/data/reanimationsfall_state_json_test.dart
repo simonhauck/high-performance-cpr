@@ -8,7 +8,7 @@ import 'package:high_performance_cpr/features/reanimationsfall/domain/messwert.d
 import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
 
-import 'support/fake_clock.dart';
+import '../../../support/fake_clock.dart';
 
 void main() {
   test('round-trips an ended case with events, phases, and ROSC', () {

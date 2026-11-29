@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:high_performance_cpr/app.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
@@ -9,10 +8,11 @@ import 'package:high_performance_cpr/features/settings/domain/app_settings.dart'
 import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart';
 import 'package:high_performance_cpr/features/tutorial/presentation/tutorial_page.dart';
 
-import 'support/fake_clock.dart';
-import 'support/fake_vibrator.dart';
-import 'support/fake_wake_lock.dart';
-import 'support/roboto_font.dart';
+import '../../../support/app_harness.dart' show mockPackageInfo;
+import '../../../support/fake_clock.dart';
+import '../../../support/fake_vibrator.dart';
+import '../../../support/fake_wake_lock.dart';
+import '../../../support/roboto_font.dart';
 
 void main() {
   setUpAll(loadRobotoFont);
@@ -23,13 +23,7 @@ void main() {
   setUp(() {
     store = InMemoryReanimationsfallStore();
     settings = AppSettings();
-    PackageInfo.setMockInitialValues(
-      appName: 'HP-CPR',
-      packageName: 'io.github.simonhauck.highperformancecpr',
-      version: '0.1.0',
-      buildNumber: '1',
-      buildSignature: '',
-    );
+    mockPackageInfo();
   });
 
   tearDown(() => settings.dispose());

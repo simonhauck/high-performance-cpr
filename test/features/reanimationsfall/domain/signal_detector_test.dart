@@ -4,7 +4,7 @@ import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimatio
 import 'package:high_performance_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/domain/signal_detector.dart';
 
-import 'support/fake_clock.dart';
+import '../../../support/fake_clock.dart';
 
 void main() {
   late FakeClock clock;

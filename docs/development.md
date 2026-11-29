@@ -123,12 +123,12 @@ lib/
 │   └── presentation/         # pages, dialogs, and widgets of the feature
 ├── ui/                       # cross-feature UI: layout tokens, navigation, theme, dialogs
 └── l10n/                     # German ARB file and generated localizations
-test/                         # widget and unit tests; fakes under test/support/
+test/                         # mirrors lib/; fakes and helpers under test/support/ (see docs/testing.md)
 android/, web/                # platform targets
 flake.nix                     # Nix dev shell
 ```
 
-Domain nouns keep their German term in code identifiers (see [ADR 0001](adr/0001-german-domain-terms-in-code.md)). Layout geometry lives in `lib/ui/layout/page_layout.dart`. [`AGENTS.md`](../AGENTS.md) has the full set of code conventions.
+Tests follow the same layout; see [`testing.md`](testing.md). Domain nouns keep their German term in code identifiers (see [ADR 0001](adr/0001-german-domain-terms-in-code.md)). Layout geometry lives in `lib/ui/layout/page_layout.dart`. [`AGENTS.md`](../AGENTS.md) has the full set of code conventions.
 
 ### Project metadata
 

@@ -17,6 +17,8 @@ Every pull request runs the same checks in CI:
 - `flutter build apk --release`
 - Conventional PR title and exactly one type label
 
+The tests run in parallel shards (two on the VM, three on Chrome); the `Tests passed` job gates them. See [`testing.md`](testing.md).
+
 The type label follows the PR title:
 
 | Title type | Label |
