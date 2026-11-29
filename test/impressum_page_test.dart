@@ -6,15 +6,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-import 'package:hp_cpr/features/about/presentation/about_page.dart';
-import 'package:hp_cpr/features/impressum/presentation/impressum_page.dart';
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
-import 'package:hp_cpr/features/settings/domain/app_settings.dart';
-import 'package:hp_cpr/features/tutorial/data/tutorial_store.dart';
-import 'package:hp_cpr/features/tutorial/presentation/demo_start_request.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/navigation/app_routes.dart';
+import 'package:high_performance_cpr/features/about/presentation/about_page.dart';
+import 'package:high_performance_cpr/features/impressum/presentation/impressum_page.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
+import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
+import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart';
+import 'package:high_performance_cpr/features/tutorial/presentation/demo_start_request.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
 import 'support/fake_clock.dart';
 import 'support/fake_vibrator.dart';
@@ -58,7 +58,7 @@ void main() {
       );
       PackageInfo.setMockInitialValues(
         appName: 'HP-CPR',
-        packageName: 'de.simonhauck.hp_cpr',
+        packageName: 'io.github.simonhauck.highperformancecpr',
         version: '0.1.0',
         buildNumber: '1',
         buildSignature: '',

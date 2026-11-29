@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
 
 /// A SnackBar-styled notice pinned to the top of the running case.
 ///

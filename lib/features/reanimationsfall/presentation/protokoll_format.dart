@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/features/messwerte/presentation/messwert_format.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/adrenalin.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/amiodaron.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/ereignisse.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/messwert.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/schock.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/end_reanimationsfall_dialog.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/rhythmusanalyse_format.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/features/messwerte/presentation/messwert_format.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/adrenalin.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/amiodaron.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/ereignisse.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/messwert.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/schock.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/end_reanimationsfall_dialog.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/rhythmusanalyse_format.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
 
 /// The icon for one Protokoll entry.
 IconData protokollEintragIcon(Object daten) {

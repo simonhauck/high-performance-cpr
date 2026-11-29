@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
 
 /// Builds a page section from the computed [PageLayout].
 typedef PageLayoutBuilder = Widget Function(

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/theme/due_colors.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/theme/due_colors.dart';
 
 /// The current phase and the next action.
 class PhaseStrip extends StatelessWidget {

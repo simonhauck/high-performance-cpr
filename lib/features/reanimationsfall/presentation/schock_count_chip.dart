@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
 
 /// The read-only Schock count shown in the running case header.
 class SchockCountChip extends StatelessWidget {

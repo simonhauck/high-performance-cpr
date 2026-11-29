@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:hp_cpr/features/messwerte/presentation/messwerte_page.dart';
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/messwert.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
-import 'package:hp_cpr/features/settings/domain/app_settings.dart';
-import 'package:hp_cpr/features/tutorial/data/tutorial_store.dart';
-import 'package:hp_cpr/features/tutorial/presentation/demo_start_request.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/navigation/app_routes.dart';
+import 'package:high_performance_cpr/features/messwerte/presentation/messwerte_page.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/messwert.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
+import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart';
+import 'package:high_performance_cpr/features/tutorial/presentation/demo_start_request.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
 import 'support/fake_clock.dart';
 import 'support/fake_vibrator.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:hp_cpr/core/wake_lock.dart';
+import 'package:high_performance_cpr/core/wake_lock.dart';
 
 class FakeWakeLock implements WakeLock {
   bool enabled = false;

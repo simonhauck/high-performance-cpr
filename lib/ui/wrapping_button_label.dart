@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
 
 /// A button label that wraps onto a second line before it shrinks.
 ///

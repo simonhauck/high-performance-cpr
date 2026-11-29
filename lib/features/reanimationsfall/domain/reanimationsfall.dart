@@ -1,17 +1,17 @@
-import 'package:hp_cpr/core/clock.dart';
-import 'package:hp_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/adrenalin.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/amiodaron.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/ereignisse.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/messwert.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/protokoll.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/protokoll_ereignis.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/schock.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/zeitversatz.dart';
+import 'package:high_performance_cpr/core/clock.dart';
+import 'package:high_performance_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/adrenalin.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/amiodaron.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/ereignisse.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/messwert.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/protokoll.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/protokoll_ereignis.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/rhythmusanalyse.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/schock.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/zeitversatz.dart';
 
-export 'package:hp_cpr/features/reanimationsfall/domain/ereignisse.dart';
-export 'package:hp_cpr/features/reanimationsfall/domain/protokoll.dart';
+export 'package:high_performance_cpr/features/reanimationsfall/domain/ereignisse.dart';
+export 'package:high_performance_cpr/features/reanimationsfall/domain/protokoll.dart';
 
 /// The current part of a Reanimationsfall.
 enum Reanimationsphase { druckphase, analysephase }

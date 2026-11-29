@@ -4,13 +4,13 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-import 'package:hp_cpr/app.dart';
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
-import 'package:hp_cpr/features/settings/data/disclaimer_store.dart';
-import 'package:hp_cpr/features/settings/domain/app_settings.dart';
-import 'package:hp_cpr/features/tutorial/data/tutorial_store.dart';
-import 'package:hp_cpr/features/tutorial/presentation/tutorial_page.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/app.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
+import 'package:high_performance_cpr/features/settings/data/disclaimer_store.dart';
+import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
+import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart';
+import 'package:high_performance_cpr/features/tutorial/presentation/tutorial_page.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
 
 import 'support/fake_clock.dart';
 import 'support/medikament_finders.dart';
@@ -31,7 +31,7 @@ void main() {
     final clock = FakeClock(wallTime: DateTime(2026, 10, 25, 8));
     PackageInfo.setMockInitialValues(
       appName: 'HP-CPR',
-      packageName: 'de.simonhauck.hp_cpr',
+      packageName: 'io.github.simonhauck.highperformancecpr',
       version: '0.1.0',
       buildNumber: '1',
       buildSignature: '',
@@ -137,7 +137,7 @@ void main() {
     tester.view.physicalSize = const Size(360, 640);
     PackageInfo.setMockInitialValues(
       appName: 'HP-CPR',
-      packageName: 'de.simonhauck.hp_cpr',
+      packageName: 'io.github.simonhauck.highperformancecpr',
       version: '0.1.0',
       buildNumber: '1',
       buildSignature: '',
@@ -185,7 +185,7 @@ void main() {
     tester.view.physicalSize = const Size(360, 640);
     PackageInfo.setMockInitialValues(
       appName: 'HP-CPR',
-      packageName: 'de.simonhauck.hp_cpr',
+      packageName: 'io.github.simonhauck.highperformancecpr',
       version: '0.1.0',
       buildNumber: '1',
       buildSignature: '',

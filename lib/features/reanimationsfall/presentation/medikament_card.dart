@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/timer_format.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
-import 'package:hp_cpr/ui/theme/panel_tone.dart';
-import 'package:hp_cpr/ui/wrapping_button_label.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/timer_format.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/theme/panel_tone.dart';
+import 'package:high_performance_cpr/ui/wrapping_button_label.dart';
 
 /// Shared shell of the medication cards: container, title row with status,
 /// the "Gabe erfassen" button and the arrangement for the current layout.

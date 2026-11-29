@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/features/messwerte/presentation/messwert_erfassen_dialog.dart';
-import 'package:hp_cpr/features/messwerte/presentation/messwert_format.dart';
-import 'package:hp_cpr/features/messwerte/presentation/messwert_tile.dart';
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/messwert.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/dialogs/notiz_erfassen_dialog.dart';
-import 'package:hp_cpr/ui/layout/content_page_scaffold.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
-import 'package:hp_cpr/ui/navigation/app_routes.dart';
-import 'package:hp_cpr/ui/zeitstempel_zeile.dart';
+import 'package:high_performance_cpr/features/messwerte/presentation/messwert_erfassen_dialog.dart';
+import 'package:high_performance_cpr/features/messwerte/presentation/messwert_format.dart';
+import 'package:high_performance_cpr/features/messwerte/presentation/messwert_tile.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/messwert.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/dialogs/notiz_erfassen_dialog.dart';
+import 'package:high_performance_cpr/ui/layout/content_page_scaffold.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
+import 'package:high_performance_cpr/ui/zeitstempel_zeile.dart';
 
 /// The Messwerte and free-text notes of a Reanimationsfall.
 ///

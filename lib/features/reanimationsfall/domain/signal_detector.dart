@@ -1,6 +1,6 @@
-import 'package:hp_cpr/features/reanimationsfall/domain/adrenalin.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/amiodaron.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/adrenalin.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/amiodaron.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
 
 /// An action that just became due and is signalled to the Zeitnehmer.
 enum SignalAnlass {

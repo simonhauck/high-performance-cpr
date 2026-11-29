@@ -2,7 +2,7 @@
 
 How changes get from a pull request to the published app. The reasoning behind the release-gated site is recorded in [ADR 0002](adr/0002-release-gated-github-pages.md).
 
-The public web app is available at <https://simonhauck.github.io/hp-cpr/>. It serves the latest GitHub Release, not `main`.
+The public web app is available at <https://simonhauck.github.io/high-performance-cpr/>. It serves the latest GitHub Release, not `main`.
 
 ## Pull requests
 
@@ -38,8 +38,8 @@ Renovate merges minor, patch, pin, and digest updates directly into `main` once 
 
 release-please keeps one release PR open. Merge it when you want to cut a release. Merging it bumps `pubspec.yaml` (including the `+build` number) and `CHANGELOG.md`; the CI/CD workflow then checks the merged commit, creates the `vX.Y.Z` tag and GitHub Release, deploys the release build to Pages, and attaches:
 
-- `hp-cpr-<version>-debug-signed.apk`: release-mode, debug-signed, for testing only
-- `hp-cpr-web-<version>.zip`
+- `high-performance-cpr-<version>-debug-signed.apk`: release-mode, debug-signed, for testing only
+- `high-performance-cpr-web-<version>.zip`
 
 The release PR itself does not run CI because release-please uses `GITHUB_TOKEN`. The merged release commit is checked before anything is tagged or deployed.
 

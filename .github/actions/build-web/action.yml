@@ -13,4 +13,4 @@ runs:
 
     - name: Verify app license is bundled
       shell: bash
-      run: grep -q '^hp_cpr$' build/web/assets/NOTICES
+      run: grep -q '^high_performance_cpr$' build/web/assets/NOTICES

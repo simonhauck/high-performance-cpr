@@ -3,11 +3,11 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:hp_cpr/features/datenschutz/domain/datenschutz_markdown.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/layout/content_page_scaffold.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
-import 'package:hp_cpr/ui/navigation/app_routes.dart';
+import 'package:high_performance_cpr/features/datenschutz/domain/datenschutz_markdown.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/layout/content_page_scaffold.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
 const datenschutzWebAsset = 'assets/legal/datenschutz_web.md';
 const datenschutzAppAsset = 'assets/legal/datenschutz_app.md';

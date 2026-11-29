@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-import 'package:hp_cpr/app.dart';
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
-import 'package:hp_cpr/features/settings/data/disclaimer_store.dart';
-import 'package:hp_cpr/features/settings/domain/app_settings.dart';
-import 'package:hp_cpr/features/tutorial/data/tutorial_store.dart';
-import 'package:hp_cpr/features/tutorial/presentation/tutorial_page.dart';
+import 'package:high_performance_cpr/app.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
+import 'package:high_performance_cpr/features/settings/data/disclaimer_store.dart';
+import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
+import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart';
+import 'package:high_performance_cpr/features/tutorial/presentation/tutorial_page.dart';
 
 import 'support/fake_clock.dart';
 import 'support/fake_vibrator.dart';
@@ -25,7 +25,7 @@ void main() {
     settings = AppSettings();
     PackageInfo.setMockInitialValues(
       appName: 'HP-CPR',
-      packageName: 'de.simonhauck.hp_cpr',
+      packageName: 'io.github.simonhauck.highperformancecpr',
       version: '0.1.0',
       buildNumber: '1',
       buildSignature: '',

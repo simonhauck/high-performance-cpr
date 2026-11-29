@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:hp_cpr/features/reanimationsfall/presentation/timer_format.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/timer_format.dart';
 
 void main() {
   test('a fresh countdown shows its full duration', () {

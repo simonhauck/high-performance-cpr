@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/format/wall_time_format.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/format/wall_time_format.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
 
 /// The values of one save of the Vorbehandlung form.
 ///

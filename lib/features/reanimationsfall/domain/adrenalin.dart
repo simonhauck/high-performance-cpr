@@ -1,4 +1,4 @@
-import 'package:hp_cpr/features/reanimationsfall/domain/protokoll_ereignis.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/protokoll_ereignis.dart';
 
 /// The state of the 3–5 minute Adrenalin Zeitfenster.
 enum AdrenalinZeitfensterZustand { keine, wartet, faellig, ueberfaellig }

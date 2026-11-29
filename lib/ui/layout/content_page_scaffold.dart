@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/ui/layout/page_layout.dart';
-import 'package:hp_cpr/ui/navigation/app_destination.dart';
-import 'package:hp_cpr/ui/navigation/app_drawer.dart';
-import 'package:hp_cpr/ui/navigation/app_routes.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/navigation/app_destination.dart';
+import 'package:high_performance_cpr/ui/navigation/app_drawer.dart';
+import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
 /// The shared frame for the app's non-timer pages.
 ///

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
 
 /// The read-only Leitlinienprofil chip shown before and during a Reanimationsfall.
 class LeitlinienprofilChip extends StatelessWidget {

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
-import 'package:hp_cpr/ui/wrapping_button_label.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/wrapping_button_label.dart';
 
 /// How the tutorial was left.
 enum TutorialOutcome { closed, startDemo }

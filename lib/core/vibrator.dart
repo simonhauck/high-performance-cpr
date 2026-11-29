@@ -18,7 +18,9 @@ abstract interface class Vibrator {
 class HapticVibrator implements Vibrator {
   const HapticVibrator();
 
-  static const _channel = MethodChannel('de.simonhauck.hp_cpr/haptics');
+  static const _channel = MethodChannel(
+    'io.github.simonhauck.highperformancecpr/haptics',
+  );
 
   @override
   Future<void> vibrate() async {

@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:hp_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
 
 void main() {
   PageLayout layout(double width, double height) =>

@@ -1,4 +1,4 @@
-package de.simonhauck.hp_cpr
+package io.github.simonhauck.highperformancecpr
 
 import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
@@ -8,7 +8,7 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "de.simonhauck.hp_cpr/haptics")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "io.github.simonhauck.highperformancecpr/haptics")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     // Haptic feedback only vibrates while this system setting is on.

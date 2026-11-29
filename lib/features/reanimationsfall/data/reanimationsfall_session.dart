@@ -1,6 +1,6 @@
-import 'package:hp_cpr/core/clock.dart';
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/core/clock.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
 
 /// Loads, restores, and persists Reanimationsfälle for the app shell.
 class ReanimationsfallSession {

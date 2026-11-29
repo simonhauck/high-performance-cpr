@@ -132,8 +132,8 @@ Domain nouns keep their German term in code identifiers (see [ADR 0001](adr/0001
 
 ### Project metadata
 
-- Flutter project name: `hp_cpr`
-- Android `applicationId` and namespace: `de.simonhauck.hp_cpr`
+- Flutter project name: `high_performance_cpr`
+- Android `applicationId` and namespace: `io.github.simonhauck.highperformancecpr`
 - Web app title: `HP-CPR`
 
 ## Adding iOS later

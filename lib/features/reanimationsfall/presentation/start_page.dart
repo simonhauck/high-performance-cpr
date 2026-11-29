@@ -2,25 +2,25 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/core/clock.dart';
-import 'package:hp_cpr/core/vibrator.dart';
-import 'package:hp_cpr/core/wake_lock.dart';
-import 'package:hp_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
-import 'package:hp_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/reanimationsfall_page.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/start_card.dart';
-import 'package:hp_cpr/features/reanimationsfall/presentation/timer_format.dart';
-import 'package:hp_cpr/features/leitlinienprofil/presentation/leitlinienprofil_chip.dart';
-import 'package:hp_cpr/features/settings/data/disclaimer_store.dart';
-import 'package:hp_cpr/features/settings/domain/app_settings.dart';
-import 'package:hp_cpr/features/tutorial/presentation/tutorial_page.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/dialogs/rechtlicher_hinweis_dialog.dart';
-import 'package:hp_cpr/ui/layout/page_layout.dart';
-import 'package:hp_cpr/ui/layout/page_scaffold.dart';
-import 'package:hp_cpr/ui/navigation/app_destination.dart';
-import 'package:hp_cpr/ui/navigation/app_drawer.dart';
-import 'package:hp_cpr/ui/navigation/app_routes.dart';
+import 'package:high_performance_cpr/core/clock.dart';
+import 'package:high_performance_cpr/core/vibrator.dart';
+import 'package:high_performance_cpr/core/wake_lock.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/reanimationsfall_page.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/start_card.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/timer_format.dart';
+import 'package:high_performance_cpr/features/leitlinienprofil/presentation/leitlinienprofil_chip.dart';
+import 'package:high_performance_cpr/features/settings/data/disclaimer_store.dart';
+import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
+import 'package:high_performance_cpr/features/tutorial/presentation/tutorial_page.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/dialogs/rechtlicher_hinweis_dialog.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/layout/page_scaffold.dart';
+import 'package:high_performance_cpr/ui/navigation/app_destination.dart';
+import 'package:high_performance_cpr/ui/navigation/app_drawer.dart';
+import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
 /// Starts a new Reanimationsfall or resumes the stored active one.
 class StartPage extends StatefulWidget {

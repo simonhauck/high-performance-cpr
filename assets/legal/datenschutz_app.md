@@ -77,7 +77,7 @@ Tel.: 017664479035
 
 E-Mail: hp-cpr@simonhauck.de
 
-Quellcode: [https://github.com/simonhauck/hp-cpr](https://github.com/simonhauck/hp-cpr)
+Quellcode: [https://github.com/simonhauck/high-performance-cpr](https://github.com/simonhauck/high-performance-cpr)
 
 ## **3. Kontaktmöglichkeit und andere Datenübermittlungen und Ihre Einwilligung**
 

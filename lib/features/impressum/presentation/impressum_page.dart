@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/features/datenschutz/presentation/datenschutz_page.dart';
-import 'package:hp_cpr/l10n/app_localizations.dart';
-import 'package:hp_cpr/ui/layout/content_page_scaffold.dart';
-import 'package:hp_cpr/ui/navigation/app_routes.dart';
+import 'package:high_performance_cpr/features/datenschutz/presentation/datenschutz_page.dart';
+import 'package:high_performance_cpr/l10n/app_localizations.dart';
+import 'package:high_performance_cpr/ui/layout/content_page_scaffold.dart';
+import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
 const impressumAsset = 'assets/legal/impressum.md';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import 'package:hp_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
+import 'package:high_performance_cpr/features/leitlinienprofil/domain/leitlinienprofil.dart';
 
 /// App-wide settings.
 ///

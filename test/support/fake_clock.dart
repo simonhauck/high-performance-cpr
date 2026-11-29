@@ -1,4 +1,4 @@
-import 'package:hp_cpr/core/clock.dart';
+import 'package:high_performance_cpr/core/clock.dart';
 
 /// A controllable clock for tests.
 ///

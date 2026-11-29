@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:hp_cpr/ui/layout/page_layout.dart';
+import 'package:high_performance_cpr/ui/layout/page_layout.dart';
 
 /// The shared shell for the start page cards.
 class StartCard extends StatelessWidget {
