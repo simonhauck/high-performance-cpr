@@ -20,7 +20,7 @@ void main() {
 
     await pumpApp(tester);
 
-    expect(find.text('Aktiver Reanimationsfall'), findsNWidgets(2));
+    expect(find.text('Aktiver Reanimationsfall'), findsOneWidget);
     expect(find.text('Fortsetzen'), findsOneWidget);
     expect(find.text('Jetzt starten'), findsNothing);
 
@@ -47,7 +47,7 @@ void main() {
 
     await pumpApp(tester);
 
-    expect(find.text('Aktiver Reanimationsfall'), findsNWidgets(2));
+    expect(find.text('Aktiver Reanimationsfall'), findsOneWidget);
     await tester.tap(find.text('Fortsetzen'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));

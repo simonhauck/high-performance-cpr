@@ -23,8 +23,8 @@ void main() {
     expect(find.text('Minuten seit Beginn'), findsNothing);
   });
 
-  testWidgets('shows the icon, the app name and an active case subtitle when a '
-      'case is stored', (tester) async {
+  testWidgets('shows the icon, the app name and the active case title once '
+      'when a case is stored', (tester) async {
     await pumpApp(tester);
     await startNow(tester);
     await pumpApp(tester);
@@ -32,8 +32,7 @@ void main() {
     expect(find.byType(Image), findsOneWidget);
     expect(find.text('High-Performance CPR'), findsOneWidget);
     expect(find.text('Neuer Reanimationsfall'), findsNothing);
-    // The subtitle and the resume card title.
-    expect(find.text('Aktiver Reanimationsfall'), findsNWidgets(2));
+    expect(find.text('Aktiver Reanimationsfall'), findsOneWidget);
   });
 
   testWidgets('starting immediately records time zero and starts the '

@@ -26,12 +26,6 @@ void main() {
     expect(large.stacksStartHeader, isTrue);
   });
 
-  test('sizes the start page icon by device class', () {
-    expect(layout(360, 640).startIconSize, PageLayout.startIconPhoneSize);
-    expect(layout(568, 320).startIconSize, PageLayout.startIconCompactSize);
-    expect(layout(768, 1024).startIconSize, PageLayout.startIconWideSize);
-  });
-
   test('keeps landscape phones compact and side by side', () {
     final smallLandscape = layout(568, 320);
     expect(smallLandscape.windowSize, WindowSizeClass.smallPhone);

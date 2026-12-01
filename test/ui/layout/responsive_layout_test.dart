@@ -129,12 +129,24 @@ void main() {
     await pumpStartPage(tester, const Size(360, 640));
 
     expect(find.byType(Image), findsOneWidget);
-    expectNoScale(tester, find.text('High-Performance CPR'));
     expectInsideViewport(tester, find.byType(Image));
-    expectInsideViewport(tester, find.text('High-Performance CPR'));
+    // The name does not fit next to the chip and menu at this width, so the
+    // icon stands alone and carries the name as its semantics label.
+    expect(find.text('High-Performance CPR'), findsNothing);
+    expect(find.bySemanticsLabel('High-Performance CPR'), findsOneWidget);
     expectInsideViewport(tester, find.text('Neuer Reanimationsfall'));
     expectInsideViewport(tester, find.text('ERC 2025'));
     expectInsideViewport(tester, find.byTooltip('Menü öffnen'));
+    expectInsideViewport(tester, find.text('Jetzt starten'));
+    expect(tester.takeException(), isNull);
+  }, skip: kIsWeb);
+
+  testWidgets('shows the full app name on a wide portrait phone', (
+    tester,
+  ) async {
+    await pumpStartPage(tester, const Size(412, 915));
+
+    expectInsideViewport(tester, find.text('High-Performance CPR'));
     expectInsideViewport(tester, find.text('Jetzt starten'));
     expect(tester.takeException(), isNull);
   }, skip: kIsWeb);
@@ -147,7 +159,13 @@ void main() {
         await pumpStartPage(tester, size, activeCase: active);
 
         expect(find.byType(Image), findsOneWidget);
-        expectInsideViewport(tester, find.text('High-Performance CPR'));
+        // Compact layouts show the icon alone, labelled for accessibility.
+        if (size.height > 400) {
+          expectInsideViewport(tester, find.text('High-Performance CPR'));
+        } else {
+          expect(find.text('High-Performance CPR'), findsNothing);
+          expect(find.bySemanticsLabel('High-Performance CPR'), findsOneWidget);
+        }
         expectInsideViewport(
           tester,
           find.text(active ? 'Fortsetzen' : 'Jetzt starten'),

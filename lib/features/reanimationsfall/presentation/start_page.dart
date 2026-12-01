@@ -231,8 +231,6 @@ class _ActiveReanimationsfallCard extends StatelessWidget {
     return StartCard(
       layout: layout,
       children: [
-        StartCardTitle(l10n.activeCaseTitle, layout: layout),
-        SizedBox(height: layout.cardTitleGap),
         Text(
           l10n.activeCaseDescription,
           textAlign: TextAlign.center,
@@ -268,6 +266,62 @@ class _ActiveReanimationsfallCard extends StatelessWidget {
   }
 }
 
+/// The small app icon, followed by the app name when there is room for it.
+///
+/// The name is never ellipsized or scaled: when it does not fit completely
+/// next to the other header controls, the icon is shown alone.
+class _BrandLabel extends StatelessWidget {
+  const _BrandLabel({
+    required this.name,
+    required this.style,
+    required this.showName,
+  });
+
+  final String name;
+  final TextStyle? style;
+  final bool showName;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = Image.asset(
+      'assets/branding/app_icon.png',
+      width: PageLayout.brandIconSize,
+      height: PageLayout.brandIconSize,
+      excludeFromSemantics: true,
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final painter = TextPainter(
+          text: TextSpan(text: name, style: style),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 1,
+        )..layout();
+        final fits =
+            PageLayout.brandIconSize + PageLayout.space8 + painter.width <=
+            constraints.maxWidth;
+        painter.dispose();
+
+        if (!showName || !fits) {
+          return Align(
+            alignment: Alignment.centerLeft,
+            child: Semantics(label: name, child: icon),
+          );
+        }
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            icon,
+            const SizedBox(width: PageLayout.space8),
+            Text(name, style: style),
+          ],
+        );
+      },
+    );
+  }
+}
+
 class _StartHeader extends StatelessWidget {
   const _StartHeader({
     required this.layout,
@@ -285,16 +339,17 @@ class _StartHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final appTitleStyle =
+        (layout.isCompact
+                ? theme.textTheme.labelSmall
+                : theme.textTheme.labelLarge)
+            ?.copyWith(color: theme.colorScheme.primary);
     final titleStyle =
         (layout.isCompact
                 ? theme.textTheme.titleMedium
-                : layout.isPhone
-                ? theme.textTheme.headlineSmall
-                : theme.textTheme.headlineMedium)
+                : theme.textTheme.headlineSmall)
             ?.copyWith(fontWeight: FontWeight.w700);
-    final subtitleStyle = (layout.isCompact
-        ? theme.textTheme.bodySmall
-        : theme.textTheme.titleMedium);
+    final title = hasActiveFall ? l10n.activeCaseTitle : l10n.newCaseTitle;
 
     final chip = AnimatedBuilder(
       animation: settings,
@@ -305,28 +360,10 @@ class _StartHeader extends StatelessWidget {
       ),
     );
 
-    final branding = Row(
-      children: [
-        Image.asset(
-          'assets/branding/app_icon.png',
-          width: layout.startIconSize,
-          height: layout.startIconSize,
-          excludeFromSemantics: true,
-        ),
-        SizedBox(width: layout.startIconGap),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.appLongTitle, style: titleStyle),
-              Text(
-                hasActiveFall ? l10n.activeCaseTitle : l10n.newCaseTitle,
-                style: subtitleStyle,
-              ),
-            ],
-          ),
-        ),
-      ],
+    final branding = _BrandLabel(
+      name: l10n.appLongTitle,
+      style: appTitleStyle,
+      showName: !layout.isCompact,
     );
 
     if (layout.stacksStartHeader) {
@@ -335,20 +372,33 @@ class _StartHeader extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Spacer(),
+              Expanded(child: branding),
               chip,
               const SizedBox(width: PageLayout.space8),
               const AppMenuButton(),
             ],
           ),
-          branding,
+          const SizedBox(height: PageLayout.space4),
+          Text(title, style: titleStyle),
         ],
       );
     }
 
     return Row(
       children: [
-        Expanded(child: branding),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              branding,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(title, style: titleStyle),
+              ),
+            ],
+          ),
+        ),
         chip,
         const SizedBox(width: PageLayout.space8),
         const AppMenuButton(),
