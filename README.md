@@ -4,7 +4,7 @@ A timekeeping app for the **Zeitnehmer** during an adult resuscitation, built ar
 
 HP-CPR is a team approach to resuscitation: every team member has a defined role, chest compressions run with as few interruptions as possible, and rhythm analyses, shocks, and drugs follow a fixed rhythm. One of those roles is the Zeitnehmer, who watches the clock and tells the team when the next action is due. This app replaces the stopwatch and the paper notes of that role. It shows what is due now, what comes next, and records what happened so the case can be reviewed afterwards.
 
-**Try it:** <https://simonhauck.github.io/high-performance-cpr/> (latest release, runs in the browser). An Android APK for testing (and an AAB for Google Play) is attached to each [GitHub Release](https://github.com/simonhauck/high-performance-cpr/releases).
+**Try it:** <https://simonhauck.github.io/high-performance-cpr/> (latest release, runs in the browser). An Android APK for testing (and an AAB for Google Play) is attached to each [GitHub Release](https://github.com/simonhauck/high-performance-cpr/releases). Both are signed with our upload key, but Google Play re-signs the app with its own app signing key, so a GitHub APK install and a Play install cannot update each other: switching requires uninstalling first, which deletes the app's local data.
 
 ## A Reanimationsfall in the app
 

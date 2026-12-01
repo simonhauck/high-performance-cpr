@@ -15,6 +15,7 @@ Every pull request runs the same checks in CI:
 - `flutter gen-l10n` plus a diff check on `lib/l10n`
 - `flutter build web --release`
 - `flutter build apk --release`
+- `flutter build appbundle --release`
 - Conventional PR title and exactly one type label
 
 The tests run in parallel shards (two on the VM, three on Chrome); the `Tests passed` job gates them. See [`testing.md`](testing.md).
@@ -50,7 +51,19 @@ Google Play uploads are manual: download the `.aab` from the GitHub Release and 
 
 ## Android signing
 
-Release APKs and app bundles are signed with one long-lived key. It is also the Play upload key, so keep it safe: a lost key cannot be recovered, and a new key forces every user to uninstall before they can update.
+Release APKs and app bundles are signed with one long-lived key, our **upload key**. Google Play uses [Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756) with two keys:
+
+| Key | Held by | Signs |
+| --- | --- | --- |
+| Upload key (`release.jks`) | us: password manager and `github-pages` secrets | the GitHub Release APK and the AAB we upload; Play checks it and removes it |
+| App signing key | Google only, generated in Play Console | the APKs Play installs on devices |
+
+What a lost or leaked upload key means differs per channel:
+
+- **Google Play:** request an upload key reset in Play Console. Play installs keep updating, because their signature comes from Google's app signing key.
+- **GitHub Release APK:** there is no recovery. A new key forces everyone who installed the GitHub APK to uninstall before they can update.
+
+Because the two channels are signed with different keys, a device cannot switch between the GitHub APK and the Play app without uninstalling first, which deletes the app's local data. Treat the GitHub APK as a test artifact and the Play app as the channel for users.
 
 Only the release job signs. Its secrets live in the `github-pages` environment, which only `main` can deploy from, so PR and `main` check runs cannot read them; their APK artifacts stay debug-signed. Switching between a debug-signed and a release-signed APK on a device requires uninstalling first.
 
@@ -68,7 +81,7 @@ tool/android-signing/upload-secrets.sh
 
 This sets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`, and `ANDROID_KEY_ALIAS` on the `github-pages` environment. To restore from the backup, put both files back in that directory and run the upload script again. `key.properties` may name the keystore with an optional `storeFile`; without it, Gradle uses `release.jks` next to `key.properties`.
 
-The release job writes `android/key.properties` from the secrets, builds the APK and the app bundle, and fails if either is still debug-signed. Gradle uses `android/key.properties` when it exists and falls back to the debug key otherwise. For a signed local build, link the file:
+The release job passes the secrets explicitly to the `build-apk` and `build-aab` actions with `signing: release`. Each action writes `android/key.properties`, builds, and runs `tool/android-signing/verify-signature.sh`, which fails unless the artifact's certificate SHA-256 matches the keystore's. An empty secret fails the build instead of falling back to the debug key. Without inputs, the actions build debug-signed, as the PR and `main` checks do. To check a local build: `tool/android-signing/verify-signature.sh build/app/outputs/bundle/release/app-release.aab`. Gradle uses `android/key.properties` when it exists and falls back to the debug key otherwise. For a signed local build, link the file:
 
 ```bash
 ln -s ~/.local/share/high-performance-cpr/android-signing/key.properties android/key.properties

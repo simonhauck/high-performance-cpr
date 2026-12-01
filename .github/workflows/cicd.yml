@@ -88,60 +88,25 @@ jobs:
       - name: Build web
         uses: ./.github/actions/build-web
 
-      # Secrets live in the github-pages environment, so only this job can read
-      # them. Upload them with tool/android-signing/upload-secrets.sh.
-      - name: Set up release signing
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          set -euo pipefail
-          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
-            if [ -z "${!name}" ]; then
-              echo "::error::Secret $name is missing in the github-pages environment."
-              exit 1
-            fi
-          done
-          umask 077
-          keystore="$RUNNER_TEMP/release.jks"
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode >"$keystore"
-          {
-            echo "storePassword=$ANDROID_KEYSTORE_PASSWORD"
-            echo "keyPassword=$ANDROID_KEY_PASSWORD"
-            echo "keyAlias=$ANDROID_KEY_ALIAS"
-            echo "storeFile=$keystore"
-          } >android/key.properties
-
+      # The signing secrets live in the github-pages environment, so only this
+      # job can read them. Upload them with tool/android-signing/upload-secrets.sh.
       - name: Build APK
         uses: ./.github/actions/build-apk
-
-      - name: Verify APK signature
-        uses: ./.github/actions/nix
         with:
-          flake: .#android
-          command: |
-            apksigner="$(printf '%s\n' "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)"
-            certs="$("$apksigner" verify --print-certs build/app/outputs/flutter-apk/app-release.apk)"
-            echo "$certs"
-            if grep -q 'CN=Android Debug' <<<"$certs"; then
-              echo "::error::The release APK is signed with the debug key."
-              exit 1
-            fi
+          signing: release
+          keystore-base64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          keystore-password: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          key-alias: ${{ secrets.ANDROID_KEY_ALIAS }}
+          key-password: ${{ secrets.ANDROID_KEY_PASSWORD }}
 
-      - name: Build and verify app bundle
-        uses: ./.github/actions/nix
+      - name: Build AAB
+        uses: ./.github/actions/build-aab
         with:
-          flake: .#android
-          command: |
-            flutter build appbundle --release
-            certs="$(keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab)"
-            echo "$certs"
-            if grep -q 'CN=Android Debug' <<<"$certs"; then
-              echo "::error::The release app bundle is signed with the debug key."
-              exit 1
-            fi
+          signing: release
+          keystore-base64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          keystore-password: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          key-alias: ${{ secrets.ANDROID_KEY_ALIAS }}
+          key-password: ${{ secrets.ANDROID_KEY_PASSWORD }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
