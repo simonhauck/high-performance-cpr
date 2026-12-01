@@ -60,7 +60,7 @@ void main() {
 
     await leaveRunningCase(tester);
 
-    expect(find.text('Aktiver Reanimationsfall'), findsOneWidget);
+    expect(find.text('Aktiver Reanimationsfall'), findsNWidgets(2));
     expect(find.text('Fortsetzen'), findsOneWidget);
   });
 

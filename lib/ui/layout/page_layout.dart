@@ -97,6 +97,9 @@ class PageLayout {
   // Icon and control sizes.
   static const double iconSmall = 18;
   static const double iconLarge = 36;
+  static const double startIconCompactSize = 36;
+  static const double startIconPhoneSize = 56;
+  static const double startIconWideSize = 72;
   static const double activeCaseMaxWidth = 520;
   static const double dividerHeight = 1;
   static const double timelineTimeWidth = 64;
@@ -222,6 +225,16 @@ class PageLayout {
   /// The height of the "Gabe erfassen" button on the medication cards. Both
   /// cards always show it, so it stays low to leave room for the phase panel.
   double get medicationActionHeight => 40;
+
+  /// The size of the app icon on the start page header.
+  double get startIconSize => isCompact
+      ? startIconCompactSize
+      : isPhone
+      ? startIconPhoneSize
+      : startIconWideSize;
+
+  /// The gap between the app icon and the title on the start page.
+  double get startIconGap => isCompact ? space8 : space12;
 
   /// The gap between a card title and its subtitle.
   double get cardTitleGap => isCompact ? space2 : space4;

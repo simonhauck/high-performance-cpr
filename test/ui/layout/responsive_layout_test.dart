@@ -123,6 +123,41 @@ void main() {
     expect(tester.takeException(), isNull);
   }, skip: kIsWeb);
 
+  testWidgets('shows Jetzt starten without scrolling at 360x640', (
+    tester,
+  ) async {
+    await pumpStartPage(tester, const Size(360, 640));
+
+    expect(find.byType(Image), findsOneWidget);
+    expectNoScale(tester, find.text('High-Performance CPR'));
+    expectInsideViewport(tester, find.byType(Image));
+    expectInsideViewport(tester, find.text('High-Performance CPR'));
+    expectInsideViewport(tester, find.text('Neuer Reanimationsfall'));
+    expectInsideViewport(tester, find.text('ERC 2025'));
+    expectInsideViewport(tester, find.byTooltip('Menü öffnen'));
+    expectInsideViewport(tester, find.text('Jetzt starten'));
+    expect(tester.takeException(), isNull);
+  }, skip: kIsWeb);
+
+  for (final size in const [Size(800, 1280), Size(1024, 768), Size(568, 320)]) {
+    for (final active in [false, true]) {
+      testWidgets('shows the start page header without overflow at '
+          '${size.width.toInt()}x${size.height.toInt()} '
+          '(${active ? 'active' : 'new'} case)', (tester) async {
+        await pumpStartPage(tester, size, activeCase: active);
+
+        expect(find.byType(Image), findsOneWidget);
+        expectInsideViewport(tester, find.text('High-Performance CPR'));
+        expectInsideViewport(
+          tester,
+          find.text(active ? 'Fortsetzen' : 'Jetzt starten'),
+        );
+        expectInsideViewport(tester, find.byTooltip('Menü öffnen'));
+        expect(tester.takeException(), isNull);
+      }, skip: kIsWeb);
+    }
+  }
+
   testWidgets('wraps the Vorbehandlung button instead of shrinking it in '
       'Demo-Modus at 360x640', (tester) async {
     addTearDown(tester.view.resetPhysicalSize);
@@ -238,6 +273,43 @@ void main() {
       expectInsideViewport(tester, find.text('Später'));
       expect(tester.takeException(), isNull);
     }, skip: kIsWeb);
+  }
+}
+
+/// Pumps the app on the start page at [size], optionally with a stored case.
+Future<void> pumpStartPage(
+  WidgetTester tester,
+  Size size, {
+  bool activeCase = false,
+}) async {
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = size;
+  mockPackageInfo();
+
+  final clock = FakeClock(wallTime: DateTime(2026, 10, 25, 8));
+  final store = InMemoryReanimationsfallStore();
+  Future<void> pump() async {
+    await tester.pumpWidget(
+      HpCprApp(
+        key: UniqueKey(),
+        clock: clock,
+        wakeLock: FakeWakeLock(),
+        store: store,
+        disclaimerStore: InMemoryDisclaimerStore(),
+        tutorialStore: InMemoryTutorialStore(seen: true),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  await pump();
+  if (activeCase) {
+    await tester.tap(find.text('Jetzt starten'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    await pump();
   }
 }
 

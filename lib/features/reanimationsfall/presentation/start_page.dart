@@ -160,6 +160,7 @@ class _StartPageState extends State<StartPage> {
       header: (context, layout) => _StartHeader(
         layout: layout,
         settings: widget.routes.settings,
+        hasActiveFall: _activeFall != null,
         onOpenSettings: () => _openSettings(context),
       ),
       content: (context, layout) {
@@ -271,30 +272,29 @@ class _StartHeader extends StatelessWidget {
   const _StartHeader({
     required this.layout,
     required this.settings,
+    required this.hasActiveFall,
     required this.onOpenSettings,
   });
 
   final PageLayout layout;
   final AppSettings settings;
+  final bool hasActiveFall;
   final VoidCallback onOpenSettings;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final appTitleStyle =
-        (layout.isCompact
-                ? theme.textTheme.labelSmall
-                : theme.textTheme.labelLarge)
-            ?.copyWith(
-              color: theme.colorScheme.primary,
-              letterSpacing: PageLayout.appTitleLetterSpacing,
-            );
     final titleStyle =
         (layout.isCompact
                 ? theme.textTheme.titleMedium
-                : theme.textTheme.headlineSmall)
+                : layout.isPhone
+                ? theme.textTheme.headlineSmall
+                : theme.textTheme.headlineMedium)
             ?.copyWith(fontWeight: FontWeight.w700);
+    final subtitleStyle = (layout.isCompact
+        ? theme.textTheme.bodySmall
+        : theme.textTheme.titleMedium);
 
     final chip = AnimatedBuilder(
       animation: settings,
@@ -305,40 +305,50 @@ class _StartHeader extends StatelessWidget {
       ),
     );
 
+    final branding = Row(
+      children: [
+        Image.asset(
+          'assets/branding/app_icon.png',
+          width: layout.startIconSize,
+          height: layout.startIconSize,
+          excludeFromSemantics: true,
+        ),
+        SizedBox(width: layout.startIconGap),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.appLongTitle, style: titleStyle),
+              Text(
+                hasActiveFall ? l10n.activeCaseTitle : l10n.newCaseTitle,
+                style: subtitleStyle,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+
     if (layout.stacksStartHeader) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Text(l10n.appTitle, style: appTitleStyle),
               const Spacer(),
               chip,
               const SizedBox(width: PageLayout.space8),
               const AppMenuButton(),
             ],
           ),
-          const SizedBox(height: PageLayout.space4),
-          Text(l10n.newCaseTitle, style: titleStyle),
+          branding,
         ],
       );
     }
 
     return Row(
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.appTitle, style: appTitleStyle),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(l10n.newCaseTitle, style: titleStyle),
-              ),
-            ],
-          ),
-        ),
+        Expanded(child: branding),
         chip,
         const SizedBox(width: PageLayout.space8),
         const AppMenuButton(),
@@ -398,14 +408,6 @@ class _StartNowCard extends StatelessWidget {
     return StartCard(
       layout: layout,
       children: [
-        if (!layout.isCompact) ...[
-          Icon(
-            Icons.play_circle_outline,
-            size: PageLayout.iconLarge,
-            color: theme.colorScheme.primary,
-          ),
-          const SizedBox(height: PageLayout.space4),
-        ],
         StartCardTitle(l10n.startNowTitle, layout: layout),
         if (!layout.isCompact) ...[
           const SizedBox(height: PageLayout.space4),
