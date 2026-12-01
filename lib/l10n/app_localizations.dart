@@ -106,12 +106,6 @@ abstract class AppLocalizations {
   /// **'High-Performance CPR'**
   String get appLongTitle;
 
-  /// Überschrift der Startseite
-  ///
-  /// In de, this message translates to:
-  /// **'Neuer Reanimationsfall'**
-  String get newCaseTitle;
-
   /// Beschriftung des Leitlinien-Chips
   ///
   /// In de, this message translates to:

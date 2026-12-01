@@ -16,9 +16,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appLongTitle => 'High-Performance CPR';
 
   @override
-  String get newCaseTitle => 'Neuer Reanimationsfall';
-
-  @override
   String get guidelineLabel => 'Leitlinie';
 
   @override

@@ -8,10 +8,6 @@
   "@appLongTitle": {
     "description": "Ausgeschriebener Name der App für Browser-Tab und App-Umschalter"
   },
-  "newCaseTitle": "Neuer Reanimationsfall",
-  "@newCaseTitle": {
-    "description": "Überschrift der Startseite"
-  },
   "guidelineLabel": "Leitlinie",
   "@guidelineLabel": {
     "description": "Beschriftung des Leitlinien-Chips"

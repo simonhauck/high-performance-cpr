@@ -97,6 +97,10 @@ class PageLayout {
   // Icon and control sizes.
   static const double iconSmall = 18;
   static const double iconLarge = 36;
+  static const double brandIconSize = 40;
+  static const double brandIconRadius = 9;
+  static const double brandIconSizeSmall = 28;
+  static const double brandIconRadiusSmall = 6;
   static const double activeCaseMaxWidth = 520;
   static const double dividerHeight = 1;
   static const double timelineTimeWidth = 64;
@@ -180,8 +184,18 @@ class PageLayout {
   /// for the phase timer.
   bool get placesMedicationBeside => isPhone && isLandscape;
 
-  /// Whether the start page header uses two rows on portrait phones.
-  bool get stacksStartHeader => isPhone && !isLandscape;
+  /// The start page app icon, smaller on small phones so the app name still
+  /// wraps into two lines next to the chip and menu.
+  double get brandIconExtent =>
+      isSmallPhone ? brandIconSizeSmall : brandIconSize;
+
+  /// Whether the start page app name uses the smaller title style, so it
+  /// still wraps into two lines next to the chip and menu.
+  bool get usesSmallBrandName => isSmallPhone;
+
+  /// The corner radius of the start page app icon, about 22% of its size.
+  double get brandIconCorner =>
+      isSmallPhone ? brandIconRadiusSmall : brandIconRadius;
 
   /// Whether the header uses the compact Schock count chip.
   bool get usesCompactHeaderChip => isPhone;

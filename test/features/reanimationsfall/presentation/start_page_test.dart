@@ -9,14 +9,30 @@ void main() {
   testWidgets('offers only Jetzt starten on the start page', (tester) async {
     await pumpApp(tester);
 
-    expect(find.text('HP-CPR'), findsOneWidget);
-    expect(find.text('Neuer Reanimationsfall'), findsOneWidget);
+    expect(find.text('HP-CPR'), findsNothing);
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.text('High-Performance CPR'), findsOneWidget);
+    expect(find.text('Neuer Reanimationsfall'), findsNothing);
+    expect(find.text('Aktiver Reanimationsfall'), findsNothing);
+    expect(find.byIcon(Icons.play_circle_outline), findsNothing);
     expect(find.text('Reanimation startet jetzt'), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'Jetzt starten'), findsOneWidget);
     expect(find.text('ERC 2025'), findsOneWidget);
     expect(find.text('Laufende Reanimation'), findsNothing);
     expect(find.text('Eigene Startzeit'), findsNothing);
     expect(find.text('Minuten seit Beginn'), findsNothing);
+  });
+
+  testWidgets('shows the icon, the app name and the active case title once '
+      'when a case is stored', (tester) async {
+    await pumpApp(tester);
+    await startNow(tester);
+    await pumpApp(tester);
+
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.text('High-Performance CPR'), findsOneWidget);
+    expect(find.text('Neuer Reanimationsfall'), findsNothing);
+    expect(find.text('Aktiver Reanimationsfall'), findsOneWidget);
   });
 
   testWidgets('starting immediately records time zero and starts the '

@@ -282,64 +282,47 @@ class _StartHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final appTitleStyle =
-        (layout.isCompact
-                ? theme.textTheme.labelSmall
-                : theme.textTheme.labelLarge)
+    final nameStyle =
+        (layout.usesSmallBrandName
+                ? theme.textTheme.titleSmall
+                : theme.textTheme.titleMedium)
             ?.copyWith(
-              color: theme.colorScheme.primary,
-              letterSpacing: PageLayout.appTitleLetterSpacing,
+              fontWeight: FontWeight.w700,
+              color: theme.colorScheme.onSurface,
             );
-    final titleStyle =
-        (layout.isCompact
-                ? theme.textTheme.titleMedium
-                : theme.textTheme.headlineSmall)
-            ?.copyWith(fontWeight: FontWeight.w700);
-
-    final chip = AnimatedBuilder(
-      animation: settings,
-      builder: (context, _) => LeitlinienprofilChip(
-        leitlinienprofil: settings.leitlinienprofil,
-        compact: layout.isCompact,
-        onPressed: onOpenSettings,
-      ),
-    );
-
-    if (layout.stacksStartHeader) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Text(l10n.appTitle, style: appTitleStyle),
-              const Spacer(),
-              chip,
-              const SizedBox(width: PageLayout.space8),
-              const AppMenuButton(),
-            ],
-          ),
-          const SizedBox(height: PageLayout.space4),
-          Text(l10n.newCaseTitle, style: titleStyle),
-        ],
-      );
-    }
 
     return Row(
       children: [
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Row(
             children: [
-              Text(l10n.appTitle, style: appTitleStyle),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(l10n.newCaseTitle, style: titleStyle),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(layout.brandIconCorner),
+                child: Image.asset(
+                  'assets/branding/app_icon.png',
+                  width: layout.brandIconExtent,
+                  height: layout.brandIconExtent,
+                  excludeFromSemantics: true,
+                ),
+              ),
+              const SizedBox(width: PageLayout.space8),
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(l10n.appLongTitle, style: nameStyle),
+                ),
               ),
             ],
           ),
         ),
-        chip,
+        AnimatedBuilder(
+          animation: settings,
+          builder: (context, _) => LeitlinienprofilChip(
+            leitlinienprofil: settings.leitlinienprofil,
+            compact: layout.isCompact,
+            onPressed: onOpenSettings,
+          ),
+        ),
         const SizedBox(width: PageLayout.space8),
         const AppMenuButton(),
       ],
@@ -398,14 +381,6 @@ class _StartNowCard extends StatelessWidget {
     return StartCard(
       layout: layout,
       children: [
-        if (!layout.isCompact) ...[
-          Icon(
-            Icons.play_circle_outline,
-            size: PageLayout.iconLarge,
-            color: theme.colorScheme.primary,
-          ),
-          const SizedBox(height: PageLayout.space4),
-        ],
         StartCardTitle(l10n.startNowTitle, layout: layout),
         if (!layout.isCompact) ...[
           const SizedBox(height: PageLayout.space4),
