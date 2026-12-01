@@ -37,7 +37,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Neuer Reanimationsfall'), findsOneWidget);
+    expect(find.text('Reanimation startet jetzt'), findsOneWidget);
   });
 
   testWidgets('shows Fall verwerfen in the end dialog content, not actions', (

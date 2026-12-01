@@ -178,7 +178,7 @@ void main() {
 
     await back();
 
-    expect(find.text('Neuer Reanimationsfall'), findsOneWidget);
+    expect(find.text('Reanimation startet jetzt'), findsOneWidget);
   });
 
   testWidgets('opens the end drawer from the menu button on a content page '

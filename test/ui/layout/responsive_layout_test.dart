@@ -43,7 +43,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expectNoScale(tester, find.text('Neuer Reanimationsfall'));
+    expectNoScale(tester, find.text('Reanimation startet jetzt'));
     expectInsideViewport(tester, find.text('ERC 2025'));
     expectInsideViewport(tester, find.byTooltip('Menü öffnen'));
 
@@ -123,30 +123,16 @@ void main() {
     expect(tester.takeException(), isNull);
   }, skip: kIsWeb);
 
-  testWidgets('shows Jetzt starten without scrolling at 360x640', (
-    tester,
-  ) async {
+  testWidgets('shows the full app name and Jetzt starten without scrolling '
+      'at 360x640', (tester) async {
     await pumpStartPage(tester, const Size(360, 640));
 
     expect(find.byType(Image), findsOneWidget);
     expectInsideViewport(tester, find.byType(Image));
-    // The name does not fit next to the chip and menu at this width, so the
-    // icon stands alone and carries the name as its semantics label.
-    expect(find.text('High-Performance CPR'), findsNothing);
-    expect(find.bySemanticsLabel('High-Performance CPR'), findsOneWidget);
-    expectInsideViewport(tester, find.text('Neuer Reanimationsfall'));
+    expectFullName(tester);
+    expect(find.text('Neuer Reanimationsfall'), findsNothing);
     expectInsideViewport(tester, find.text('ERC 2025'));
     expectInsideViewport(tester, find.byTooltip('Menü öffnen'));
-    expectInsideViewport(tester, find.text('Jetzt starten'));
-    expect(tester.takeException(), isNull);
-  }, skip: kIsWeb);
-
-  testWidgets('shows the full app name on a wide portrait phone', (
-    tester,
-  ) async {
-    await pumpStartPage(tester, const Size(412, 915));
-
-    expectInsideViewport(tester, find.text('High-Performance CPR'));
     expectInsideViewport(tester, find.text('Jetzt starten'));
     expect(tester.takeException(), isNull);
   }, skip: kIsWeb);
@@ -159,13 +145,7 @@ void main() {
         await pumpStartPage(tester, size, activeCase: active);
 
         expect(find.byType(Image), findsOneWidget);
-        // Compact layouts show the icon alone, labelled for accessibility.
-        if (size.height > 400) {
-          expectInsideViewport(tester, find.text('High-Performance CPR'));
-        } else {
-          expect(find.text('High-Performance CPR'), findsNothing);
-          expect(find.bySemanticsLabel('High-Performance CPR'), findsOneWidget);
-        }
+        expectFullName(tester);
         expectInsideViewport(
           tester,
           find.text(active ? 'Fortsetzen' : 'Jetzt starten'),
@@ -292,6 +272,24 @@ void main() {
       expect(tester.takeException(), isNull);
     }, skip: kIsWeb);
   }
+}
+
+/// Expects the app name to be shown completely: not cut off and wrapped
+/// into at most two lines.
+void expectFullName(WidgetTester tester) {
+  final name = find.text('High-Performance CPR');
+  expectInsideViewport(tester, name);
+  final paragraph = tester.renderObject<RenderParagraph>(name);
+  expect(paragraph.didExceedMaxLines, isFalse);
+
+  final singleLine = TextPainter(
+    text: paragraph.text,
+    textDirection: TextDirection.ltr,
+    textScaler: paragraph.textScaler,
+  )..layout();
+  final lineHeight = singleLine.height;
+  singleLine.dispose();
+  expect(paragraph.size.height, lessThanOrEqualTo(lineHeight * 2));
 }
 
 /// Pumps the app on the start page at [size], optionally with a stored case.

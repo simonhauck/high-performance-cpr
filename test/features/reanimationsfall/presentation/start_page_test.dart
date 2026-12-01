@@ -12,7 +12,7 @@ void main() {
     expect(find.text('HP-CPR'), findsNothing);
     expect(find.byType(Image), findsOneWidget);
     expect(find.text('High-Performance CPR'), findsOneWidget);
-    expect(find.text('Neuer Reanimationsfall'), findsOneWidget);
+    expect(find.text('Neuer Reanimationsfall'), findsNothing);
     expect(find.text('Aktiver Reanimationsfall'), findsNothing);
     expect(find.byIcon(Icons.play_circle_outline), findsNothing);
     expect(find.text('Reanimation startet jetzt'), findsOneWidget);

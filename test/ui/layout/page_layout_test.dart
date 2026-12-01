@@ -14,7 +14,6 @@ void main() {
     expect(small.isLandscape, isFalse);
     expect(small.isCompact, isFalse);
     expect(small.stacksMedicationPanel, isTrue);
-    expect(small.stacksStartHeader, isTrue);
     expect(small.usesCompactHeaderChip, isTrue);
     expect(small.druckphaseTimerFontSize, PageLayout.phonePhaseTimerFontSize);
     expect(small.analysephaseTimerFontSize, PageLayout.phonePhaseTimerFontSize);
@@ -23,7 +22,6 @@ void main() {
     expect(large.windowSize, WindowSizeClass.largePhone);
     expect(large.isPhone, isTrue);
     expect(large.stacksMedicationPanel, isTrue);
-    expect(large.stacksStartHeader, isTrue);
   });
 
   test('keeps landscape phones compact and side by side', () {
@@ -32,7 +30,6 @@ void main() {
     expect(smallLandscape.isLandscape, isTrue);
     expect(smallLandscape.isCompact, isTrue);
     expect(smallLandscape.stacksMedicationPanel, isFalse);
-    expect(smallLandscape.stacksStartHeader, isFalse);
 
     final largeLandscape = layout(844, 390);
     expect(largeLandscape.windowSize, WindowSizeClass.largePhone);
@@ -47,7 +44,6 @@ void main() {
     expect(tablet.isPhone, isFalse);
     expect(tablet.isTablet, isTrue);
     expect(tablet.stacksMedicationPanel, isFalse);
-    expect(tablet.stacksStartHeader, isFalse);
     expect(
       tablet.druckphaseTimerFontSize,
       PageLayout.wideDruckphaseTimerFontSize,

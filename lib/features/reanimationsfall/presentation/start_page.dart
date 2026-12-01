@@ -160,7 +160,6 @@ class _StartPageState extends State<StartPage> {
       header: (context, layout) => _StartHeader(
         layout: layout,
         settings: widget.routes.settings,
-        hasActiveFall: _activeFall != null,
         onOpenSettings: () => _openSettings(context),
       ),
       content: (context, layout) {
@@ -231,6 +230,8 @@ class _ActiveReanimationsfallCard extends StatelessWidget {
     return StartCard(
       layout: layout,
       children: [
+        StartCardTitle(l10n.activeCaseTitle, layout: layout),
+        SizedBox(height: layout.cardTitleGap),
         Text(
           l10n.activeCaseDescription,
           textAlign: TextAlign.center,
@@ -266,140 +267,62 @@ class _ActiveReanimationsfallCard extends StatelessWidget {
   }
 }
 
-/// The small app icon, followed by the app name when there is room for it.
-///
-/// The name is never ellipsized or scaled: when it does not fit completely
-/// next to the other header controls, the icon is shown alone.
-class _BrandLabel extends StatelessWidget {
-  const _BrandLabel({
-    required this.name,
-    required this.style,
-    required this.showName,
-  });
-
-  final String name;
-  final TextStyle? style;
-  final bool showName;
-
-  @override
-  Widget build(BuildContext context) {
-    final icon = Image.asset(
-      'assets/branding/app_icon.png',
-      width: PageLayout.brandIconSize,
-      height: PageLayout.brandIconSize,
-      excludeFromSemantics: true,
-    );
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final painter = TextPainter(
-          text: TextSpan(text: name, style: style),
-          textDirection: Directionality.of(context),
-          textScaler: MediaQuery.textScalerOf(context),
-          maxLines: 1,
-        )..layout();
-        final fits =
-            PageLayout.brandIconSize + PageLayout.space8 + painter.width <=
-            constraints.maxWidth;
-        painter.dispose();
-
-        if (!showName || !fits) {
-          return Align(
-            alignment: Alignment.centerLeft,
-            child: Semantics(label: name, child: icon),
-          );
-        }
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            icon,
-            const SizedBox(width: PageLayout.space8),
-            Text(name, style: style),
-          ],
-        );
-      },
-    );
-  }
-}
-
 class _StartHeader extends StatelessWidget {
   const _StartHeader({
     required this.layout,
     required this.settings,
-    required this.hasActiveFall,
     required this.onOpenSettings,
   });
 
   final PageLayout layout;
   final AppSettings settings;
-  final bool hasActiveFall;
   final VoidCallback onOpenSettings;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final appTitleStyle =
-        (layout.isCompact
-                ? theme.textTheme.labelSmall
-                : theme.textTheme.labelLarge)
-            ?.copyWith(color: theme.colorScheme.primary);
-    final titleStyle =
-        (layout.isCompact
-                ? theme.textTheme.titleMedium
-                : theme.textTheme.headlineSmall)
-            ?.copyWith(fontWeight: FontWeight.w700);
-    final title = hasActiveFall ? l10n.activeCaseTitle : l10n.newCaseTitle;
-
-    final chip = AnimatedBuilder(
-      animation: settings,
-      builder: (context, _) => LeitlinienprofilChip(
-        leitlinienprofil: settings.leitlinienprofil,
-        compact: layout.isCompact,
-        onPressed: onOpenSettings,
-      ),
-    );
-
-    final branding = _BrandLabel(
-      name: l10n.appLongTitle,
-      style: appTitleStyle,
-      showName: !layout.isCompact,
-    );
-
-    if (layout.stacksStartHeader) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(child: branding),
-              chip,
-              const SizedBox(width: PageLayout.space8),
-              const AppMenuButton(),
-            ],
-          ),
-          const SizedBox(height: PageLayout.space4),
-          Text(title, style: titleStyle),
-        ],
-      );
-    }
+    final nameStyle =
+        (layout.usesSmallBrandName
+                ? theme.textTheme.titleSmall
+                : theme.textTheme.titleMedium)
+            ?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: theme.colorScheme.onSurface,
+            );
 
     return Row(
       children: [
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Row(
             children: [
-              branding,
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(title, style: titleStyle),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(layout.brandIconCorner),
+                child: Image.asset(
+                  'assets/branding/app_icon.png',
+                  width: layout.brandIconExtent,
+                  height: layout.brandIconExtent,
+                  excludeFromSemantics: true,
+                ),
+              ),
+              const SizedBox(width: PageLayout.space8),
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(l10n.appLongTitle, style: nameStyle),
+                ),
               ),
             ],
           ),
         ),
-        chip,
+        AnimatedBuilder(
+          animation: settings,
+          builder: (context, _) => LeitlinienprofilChip(
+            leitlinienprofil: settings.leitlinienprofil,
+            compact: layout.isCompact,
+            onPressed: onOpenSettings,
+          ),
+        ),
         const SizedBox(width: PageLayout.space8),
         const AppMenuButton(),
       ],
