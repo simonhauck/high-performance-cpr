@@ -1657,6 +1657,96 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Demo-Fall starten'**
   String get tutorialStartDemoButton;
+
+  /// Menüeintrag, der die App im Browser installiert
+  ///
+  /// In de, this message translates to:
+  /// **'App installieren'**
+  String get installMenuEntry;
+
+  /// Schaltfläche der Anleitung, die die Installation startet
+  ///
+  /// In de, this message translates to:
+  /// **'App installieren'**
+  String get installButton;
+
+  /// Schaltfläche, die einen Installationshinweis schließt
+  ///
+  /// In de, this message translates to:
+  /// **'Schließen'**
+  String get installDialogClose;
+
+  /// Titel des Hinweises zur manuellen Installation in Chrome, Edge und ähnlichen Browsern
+  ///
+  /// In de, this message translates to:
+  /// **'App installieren'**
+  String get installChromiumTitle;
+
+  /// Einleitung des Hinweises zur manuellen Installation in Chrome, Edge und ähnlichen Browsern
+  ///
+  /// In de, this message translates to:
+  /// **'Der Browser bietet die Installation gerade nicht automatisch an. Sie lässt sich über den Browser selbst starten:'**
+  String get installChromiumIntro;
+
+  /// Schritt der manuellen Installation am Computer
+  ///
+  /// In de, this message translates to:
+  /// **'Am Computer: Symbol „Installieren“ in der Adressleiste wählen oder im Browsermenü „App installieren“ bzw. „Diese Website als App installieren“.'**
+  String get installChromiumStepComputer;
+
+  /// Schritt der manuellen Installation auf Android
+  ///
+  /// In de, this message translates to:
+  /// **'Auf Android: Browsermenü ⋮ öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.'**
+  String get installChromiumStepAndroid;
+
+  /// Titel der Installationsanleitung für iPhone und iPad
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Home-Bildschirm hinzufügen'**
+  String get installIosTitle;
+
+  /// Einleitung der Installationsanleitung für iPhone und iPad
+  ///
+  /// In de, this message translates to:
+  /// **'iOS bietet keine automatische Installation. So wird die App zum Home-Bildschirm hinzugefügt:'**
+  String get installIosIntro;
+
+  /// Erster Schritt der Installationsanleitung für iPhone und iPad
+  ///
+  /// In de, this message translates to:
+  /// **'Im Browser das Teilen-Menü öffnen (Symbol mit Pfeil nach oben).'**
+  String get installIosStepShare;
+
+  /// Zweiter Schritt der Installationsanleitung für iPhone und iPad
+  ///
+  /// In de, this message translates to:
+  /// **'„Zum Home-Bildschirm“ wählen. Fehlt der Eintrag, in der Liste nach unten scrollen.'**
+  String get installIosStepAdd;
+
+  /// Dritter Schritt der Installationsanleitung für iPhone und iPad
+  ///
+  /// In de, this message translates to:
+  /// **'Mit „Hinzufügen“ bestätigen.'**
+  String get installIosStepConfirm;
+
+  /// Titel der Anleitungsseite zur Installation
+  ///
+  /// In de, this message translates to:
+  /// **'App installieren'**
+  String get tutorialInstallTitle;
+
+  /// Text der Anleitungsseite zur Installation
+  ///
+  /// In de, this message translates to:
+  /// **'Installiert öffnet sich HP-CPR wie eine normale App vom Startbildschirm oder aus dem Programmmenü, in einem eigenen Fenster ohne Browserleiste.'**
+  String get tutorialInstallBody;
+
+  /// Text der Anleitungsseite zur Installation, solange ein Reanimationsfall läuft
+  ///
+  /// In de, this message translates to:
+  /// **'Die Installation ist nach dem laufenden Reanimationsfall über „App installieren“ im Menü möglich.'**
+  String get tutorialInstallActiveCaseBody;
 }
 
 class _AppLocalizationsDelegate

@@ -12,6 +12,7 @@ import 'package:high_performance_cpr/features/tutorial/presentation/demo_start_r
 import 'package:high_performance_cpr/l10n/app_localizations.dart';
 import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
+import '../../../support/fake_app_installer.dart';
 import '../../../support/fake_clock.dart';
 import '../../../support/fake_vibrator.dart';
 
@@ -74,6 +75,7 @@ void main() {
             session: session,
             tutorialStore: InMemoryTutorialStore(seen: true),
             demoStartRequest: DemoStartRequest(),
+            appInstaller: FakeAppInstaller(),
           ),
           reanimationsfall: reanimationsfall,
           session: session,

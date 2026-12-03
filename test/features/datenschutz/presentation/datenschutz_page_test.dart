@@ -14,6 +14,7 @@ import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
 import '../../../support/app_harness.dart' show mockPackageInfo;
 import '../../../support/disk_asset_bundle.dart';
+import '../../../support/fake_app_installer.dart';
 import '../../../support/fake_clock.dart';
 import '../../../support/fake_vibrator.dart';
 import '../../../support/roboto_font.dart';
@@ -38,6 +39,7 @@ void main() {
         ),
         tutorialStore: InMemoryTutorialStore(seen: true),
         demoStartRequest: DemoStartRequest(),
+        appInstaller: FakeAppInstaller(),
       );
       mockPackageInfo();
     });

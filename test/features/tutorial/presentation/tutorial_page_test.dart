@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:high_performance_cpr/app.dart';
+import 'package:high_performance_cpr/features/installation/domain/app_installer.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
 import 'package:high_performance_cpr/features/settings/data/disclaimer_store.dart';
 import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
@@ -9,6 +10,7 @@ import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart'
 import 'package:high_performance_cpr/features/tutorial/presentation/tutorial_page.dart';
 
 import '../../../support/app_harness.dart' show mockPackageInfo;
+import '../../../support/fake_app_installer.dart';
 import '../../../support/fake_clock.dart';
 import '../../../support/fake_vibrator.dart';
 import '../../../support/fake_wake_lock.dart';
@@ -32,9 +34,13 @@ void main() {
     WidgetTester tester,
     TutorialStore tutorialStore, {
     DisclaimerStore? disclaimerStore,
+    AppInstaller? appInstaller,
+    bool showFirstStartDialogs = true,
   }) async {
     await tester.pumpWidget(
       HpCprApp(
+        appInstaller: appInstaller ?? FakeAppInstaller(),
+        showFirstStartDialogs: showFirstStartDialogs,
         key: UniqueKey(),
         clock: FakeClock(wallTime: DateTime(2026, 10, 25, 8)),
         settings: settings,
@@ -83,6 +89,16 @@ void main() {
 
     await pumpApp(tester, tutorialStore);
     expect(find.byType(TutorialPage), findsNothing);
+  });
+
+  testWidgets('skips the tutorial on the first launch when the flag is off', (
+    tester,
+  ) async {
+    final tutorialStore = InMemoryTutorialStore();
+    await pumpApp(tester, tutorialStore, showFirstStartDialogs: false);
+
+    expect(find.byType(TutorialPage), findsNothing);
+    expect(await tutorialStore.hasSeen(), isFalse);
   });
 
   testWidgets('shows the tutorial after the Rechtlicher Hinweis', (
@@ -197,5 +213,79 @@ void main() {
     expect(find.byType(TutorialPage), findsNothing);
     expect(find.text('+30 s'), findsNothing);
     expect(await store.load(), hasLength(1));
+  });
+
+  group('install page', () {
+    Future<void> goToInstallPage(WidgetTester tester) async {
+      await goToLastPage(tester);
+      await tester.fling(find.byType(PageView), const Offset(400, 0), 1000);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('sits before the demo page with a button that installs', (
+      tester,
+    ) async {
+      final installer = FakeAppInstaller(InstallAction.nativePrompt);
+      await pumpApp(tester, InMemoryTutorialStore(), appInstaller: installer);
+
+      await goToInstallPage(tester);
+      expect(find.text('App installieren'), findsNWidgets(2)); // title, button
+
+      await tester.tap(find.widgetWithText(FilledButton, 'App installieren'));
+      await tester.pumpAndSettle();
+      expect(installer.promptCount, 1);
+
+      await tester.fling(find.byType(PageView), const Offset(-400, 0), 1000);
+      await tester.pumpAndSettle();
+      expect(find.text('Demo-Fall starten'), findsOneWidget);
+    });
+
+    testWidgets('opens the manual steps where no prompt is available', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        InMemoryTutorialStore(),
+        appInstaller: FakeAppInstaller(InstallAction.iosSteps),
+      );
+
+      await goToInstallPage(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'App installieren'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Zum Home-Bildschirm hinzufügen'), findsOneWidget);
+    });
+
+    testWidgets('is left out when the app cannot be installed', (tester) async {
+      await pumpApp(tester, InMemoryTutorialStore());
+      await goToLastPage(tester);
+      await tester.fling(find.byType(PageView), const Offset(400, 0), 1000);
+      await tester.pumpAndSettle();
+
+      expect(find.text('App installieren'), findsNothing);
+      expect(find.text('Fertig'), findsNothing);
+      expect(find.text('Weiter'), findsOneWidget);
+      expect(find.text('Gefahrlos ausprobieren'), findsNothing);
+    });
+
+    testWidgets('has no button while a case is active', (tester) async {
+      final installer = FakeAppInstaller(InstallAction.nativePrompt);
+      await pumpApp(
+        tester,
+        InMemoryTutorialStore(seen: true),
+        appInstaller: installer,
+      );
+      await tester.tap(find.text('Jetzt starten'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      await openTutorialFromDrawer(tester);
+      await goToInstallPage(tester);
+
+      expect(find.text('App installieren'), findsOneWidget); // title only
+      expect(find.byType(FilledButton), findsOneWidget); // Weiter
+      expect(find.textContaining('nach dem laufenden'), findsOneWidget);
+      expect(installer.promptCount, 0);
+    });
   });
 }

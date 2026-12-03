@@ -12,6 +12,7 @@ import 'package:high_performance_cpr/features/tutorial/presentation/tutorial_pag
 import 'package:high_performance_cpr/l10n/app_localizations.dart';
 
 import '../../support/app_harness.dart' show mockPackageInfo;
+import '../../support/fake_app_installer.dart';
 import '../../support/fake_clock.dart';
 import '../../support/medikament_finders.dart';
 import '../../support/fake_wake_lock.dart';
@@ -33,6 +34,7 @@ void main() {
 
     await tester.pumpWidget(
       HpCprApp(
+        appInstaller: FakeAppInstaller(),
         key: UniqueKey(),
         clock: clock,
         wakeLock: FakeWakeLock(),
@@ -166,6 +168,7 @@ void main() {
 
     await tester.pumpWidget(
       HpCprApp(
+        appInstaller: FakeAppInstaller(),
         key: UniqueKey(),
         clock: FakeClock(wallTime: DateTime(2026, 10, 25, 8)),
         wakeLock: FakeWakeLock(),
@@ -209,6 +212,7 @@ void main() {
     final clock = FakeClock(wallTime: DateTime(2026, 10, 25, 8));
     await tester.pumpWidget(
       HpCprApp(
+        appInstaller: FakeAppInstaller(),
         key: UniqueKey(),
         clock: clock,
         wakeLock: FakeWakeLock(),
@@ -256,7 +260,10 @@ void main() {
           locale: const Locale('de'),
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
-          home: const TutorialPage(canStartDemo: true),
+          home: TutorialPage(
+            canStartDemo: true,
+            appInstaller: FakeAppInstaller(),
+          ),
         ),
       );
       await tester.pumpAndSettle();
@@ -309,6 +316,7 @@ Future<void> pumpStartPage(
   Future<void> pump() async {
     await tester.pumpWidget(
       HpCprApp(
+        appInstaller: FakeAppInstaller(),
         key: UniqueKey(),
         clock: clock,
         wakeLock: FakeWakeLock(),

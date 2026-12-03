@@ -1249,5 +1249,65 @@
   "tutorialStartDemoButton": "Demo-Fall starten",
   "@tutorialStartDemoButton": {
     "description": "Schaltfläche der Anleitung, die einen Reanimationsfall im Demo-Modus startet"
+  },
+  "installMenuEntry": "App installieren",
+  "@installMenuEntry": {
+    "description": "Menüeintrag, der die App im Browser installiert"
+  },
+  "installButton": "App installieren",
+  "@installButton": {
+    "description": "Schaltfläche der Anleitung, die die Installation startet"
+  },
+  "installDialogClose": "Schließen",
+  "@installDialogClose": {
+    "description": "Schaltfläche, die einen Installationshinweis schließt"
+  },
+  "installChromiumTitle": "App installieren",
+  "@installChromiumTitle": {
+    "description": "Titel des Hinweises zur manuellen Installation in Chrome, Edge und ähnlichen Browsern"
+  },
+  "installChromiumIntro": "Der Browser bietet die Installation gerade nicht automatisch an. Sie lässt sich über den Browser selbst starten:",
+  "@installChromiumIntro": {
+    "description": "Einleitung des Hinweises zur manuellen Installation in Chrome, Edge und ähnlichen Browsern"
+  },
+  "installChromiumStepComputer": "Am Computer: Symbol „Installieren“ in der Adressleiste wählen oder im Browsermenü „App installieren“ bzw. „Diese Website als App installieren“.",
+  "@installChromiumStepComputer": {
+    "description": "Schritt der manuellen Installation am Computer"
+  },
+  "installChromiumStepAndroid": "Auf Android: Browsermenü ⋮ öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.",
+  "@installChromiumStepAndroid": {
+    "description": "Schritt der manuellen Installation auf Android"
+  },
+  "installIosTitle": "Zum Home-Bildschirm hinzufügen",
+  "@installIosTitle": {
+    "description": "Titel der Installationsanleitung für iPhone und iPad"
+  },
+  "installIosIntro": "iOS bietet keine automatische Installation. So wird die App zum Home-Bildschirm hinzugefügt:",
+  "@installIosIntro": {
+    "description": "Einleitung der Installationsanleitung für iPhone und iPad"
+  },
+  "installIosStepShare": "Im Browser das Teilen-Menü öffnen (Symbol mit Pfeil nach oben).",
+  "@installIosStepShare": {
+    "description": "Erster Schritt der Installationsanleitung für iPhone und iPad"
+  },
+  "installIosStepAdd": "„Zum Home-Bildschirm“ wählen. Fehlt der Eintrag, in der Liste nach unten scrollen.",
+  "@installIosStepAdd": {
+    "description": "Zweiter Schritt der Installationsanleitung für iPhone und iPad"
+  },
+  "installIosStepConfirm": "Mit „Hinzufügen“ bestätigen.",
+  "@installIosStepConfirm": {
+    "description": "Dritter Schritt der Installationsanleitung für iPhone und iPad"
+  },
+  "tutorialInstallTitle": "App installieren",
+  "@tutorialInstallTitle": {
+    "description": "Titel der Anleitungsseite zur Installation"
+  },
+  "tutorialInstallBody": "Installiert öffnet sich HP-CPR wie eine normale App vom Startbildschirm oder aus dem Programmmenü, in einem eigenen Fenster ohne Browserleiste.",
+  "@tutorialInstallBody": {
+    "description": "Text der Anleitungsseite zur Installation"
+  },
+  "tutorialInstallActiveCaseBody": "Die Installation ist nach dem laufenden Reanimationsfall über „App installieren“ im Menü möglich.",
+  "@tutorialInstallActiveCaseBody": {
+    "description": "Text der Anleitungsseite zur Installation, solange ein Reanimationsfall läuft"
   }
 }

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:high_performance_cpr/core/clock.dart';
 import 'package:high_performance_cpr/core/vibrator.dart';
 import 'package:high_performance_cpr/core/wake_lock.dart';
+import 'package:high_performance_cpr/features/installation/data/app_installer_factory.dart';
+import 'package:high_performance_cpr/features/installation/domain/app_installer.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/presentation/start_page.dart';
@@ -24,6 +26,8 @@ class HpCprApp extends StatefulWidget {
     this.store,
     this.disclaimerStore,
     this.tutorialStore,
+    this.appInstaller,
+    this.showFirstStartDialogs = true,
   });
 
   /// Injectable for tests; defaults to the monotonic system clock.
@@ -45,6 +49,13 @@ class HpCprApp extends StatefulWidget {
   final DisclaimerStore? disclaimerStore;
   final TutorialStore? tutorialStore;
 
+  /// Injectable for tests; defaults to the browser install prompt on the web.
+  final AppInstaller? appInstaller;
+
+  /// Whether the Rechtlicher Hinweis and the Anleitung open automatically on
+  /// the first start. `main` turns this off in debug builds.
+  final bool showFirstStartDialogs;
+
   @override
   State<HpCprApp> createState() => _HpCprAppState();
 }
@@ -62,6 +73,9 @@ class _HpCprAppState extends State<HpCprApp> {
       widget.disclaimerStore ?? const SharedPreferencesDisclaimerStore();
   late final TutorialStore _tutorialStore =
       widget.tutorialStore ?? const SharedPreferencesTutorialStore();
+  late final AppInstaller _appInstaller =
+      widget.appInstaller ?? createAppInstaller();
+  late final bool _ownsAppInstaller = widget.appInstaller == null;
   final DemoStartRequest _demoStartRequest = DemoStartRequest();
   late final ReanimationsfallSession _session = ReanimationsfallSession(
     store: _store,
@@ -74,12 +88,14 @@ class _HpCprAppState extends State<HpCprApp> {
     session: _session,
     tutorialStore: _tutorialStore,
     demoStartRequest: _demoStartRequest,
+    appInstaller: _appInstaller,
   );
 
   @override
   void dispose() {
     if (_ownsSettings) _settings.dispose();
     _demoStartRequest.dispose();
+    if (_ownsAppInstaller) _appInstaller.dispose();
     super.dispose();
   }
 
@@ -120,6 +136,7 @@ class _HpCprAppState extends State<HpCprApp> {
         vibrator: _vibrator,
         session: _session,
         disclaimerStore: _disclaimerStore,
+        showFirstStartDialogs: widget.showFirstStartDialogs,
       ),
     );
   }

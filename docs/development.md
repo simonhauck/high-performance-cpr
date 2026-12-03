@@ -56,6 +56,11 @@ flutter run -d chrome
 # Alternatively, start only a web server (e.g. under WSL2)
 flutter run -d web-server --web-port 8080
 
+# Debug builds skip the automatic first-start dialogs (Rechtlicher Hinweis and
+# Anleitung), because every web debug run starts with a fresh browser profile.
+# Turn them back on with:
+flutter run -d chrome --dart-define=FIRST_START_DIALOGS=true
+
 # Show available devices
 flutter devices
 
