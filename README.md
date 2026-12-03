@@ -44,6 +44,13 @@ All data stays on the device. There is no account, no server, and no network syn
 - **Pull requests** link the issues they resolve with `Closes #<number>` (one keyword per issue).
 - **Coding agents** and anyone who wants the full rules for issues, commits, PRs, naming, and layout: see [`AGENTS.md`](AGENTS.md).
 
+## Legal
+
+- Datenschutzerklärung: <https://simonhauck.github.io/high-performance-cpr/datenschutz.html> (source: [`assets/legal/datenschutz.md`](assets/legal/datenschutz.md))
+- Impressum: <https://simonhauck.github.io/high-performance-cpr/impressum.html> (source: [`assets/legal/impressum.md`](assets/legal/impressum.md))
+
+Both pages are part of the published web app, so they always match the latest release. The same text is shown in the app under *Über*.
+
 ## License
 
 HP-CPR is released under the [MIT License](LICENSE).
