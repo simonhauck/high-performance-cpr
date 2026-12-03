@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:high_performance_cpr/features/settings/data/disclaimer_store.dart';
 import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
 
@@ -248,5 +249,31 @@ void main() {
       final state = (await storedStates()).single;
       expect(state.zustand, ReanimationsfallZustand.laufend);
     });
+  });
+
+  testWidgets('shows the Rechtlicher Hinweis on the first start', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      disclaimerStore: InMemoryDisclaimerStore(acknowledged: false),
+    );
+
+    expect(find.text('Rechtlicher Hinweis'), findsOneWidget);
+  });
+
+  testWidgets('skips the first-start dialogs when the flag is off', (
+    tester,
+  ) async {
+    final disclaimerStore = InMemoryDisclaimerStore(acknowledged: false);
+    await pumpApp(
+      tester,
+      disclaimerStore: disclaimerStore,
+      showFirstStartDialogs: false,
+    );
+
+    expect(find.text('Rechtlicher Hinweis'), findsNothing);
+    expect(find.widgetWithText(FilledButton, 'Jetzt starten'), findsOneWidget);
+    expect(await disclaimerStore.isAcknowledged(), isFalse);
   });
 }

@@ -918,4 +918,57 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tutorialStartDemoButton => 'Demo-Fall starten';
+
+  @override
+  String get installMenuEntry => 'App installieren';
+
+  @override
+  String get installButton => 'App installieren';
+
+  @override
+  String get installDialogClose => 'Schließen';
+
+  @override
+  String get installChromiumTitle => 'App installieren';
+
+  @override
+  String get installChromiumIntro =>
+      'Der Browser bietet die Installation gerade nicht automatisch an. Sie lässt sich über den Browser selbst starten:';
+
+  @override
+  String get installChromiumStepComputer =>
+      'Am Computer: Symbol „Installieren“ in der Adressleiste wählen oder im Browsermenü „App installieren“ bzw. „Diese Website als App installieren“.';
+
+  @override
+  String get installChromiumStepAndroid =>
+      'Auf Android: Browsermenü ⋮ öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.';
+
+  @override
+  String get installIosTitle => 'Zum Home-Bildschirm hinzufügen';
+
+  @override
+  String get installIosIntro =>
+      'iOS bietet keine automatische Installation. So wird die App zum Home-Bildschirm hinzugefügt:';
+
+  @override
+  String get installIosStepShare =>
+      'Im Browser das Teilen-Menü öffnen (Symbol mit Pfeil nach oben).';
+
+  @override
+  String get installIosStepAdd =>
+      '„Zum Home-Bildschirm“ wählen. Fehlt der Eintrag, in der Liste nach unten scrollen.';
+
+  @override
+  String get installIosStepConfirm => 'Mit „Hinzufügen“ bestätigen.';
+
+  @override
+  String get tutorialInstallTitle => 'App installieren';
+
+  @override
+  String get tutorialInstallBody =>
+      'Installiert öffnet sich HP-CPR wie eine normale App vom Startbildschirm oder aus dem Programmmenü, in einem eigenen Fenster ohne Browserleiste.';
+
+  @override
+  String get tutorialInstallActiveCaseBody =>
+      'Die Installation ist nach dem laufenden Reanimationsfall über „App installieren“ im Menü möglich.';
 }

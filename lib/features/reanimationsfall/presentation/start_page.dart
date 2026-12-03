@@ -33,6 +33,7 @@ class StartPage extends StatefulWidget {
     required this.vibrator,
     required this.session,
     required this.disclaimerStore,
+    required this.showFirstStartDialogs,
   });
 
   final AppClock clock;
@@ -41,6 +42,10 @@ class StartPage extends StatefulWidget {
   final Vibrator vibrator;
   final ReanimationsfallSession session;
   final DisclaimerStore disclaimerStore;
+
+  /// Whether the Rechtlicher Hinweis and the Anleitung open automatically on
+  /// the first start.
+  final bool showFirstStartDialogs;
 
   @override
   State<StartPage> createState() => _StartPageState();
@@ -55,7 +60,9 @@ class _StartPageState extends State<StartPage> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     widget.routes.demoStartRequest.addListener(_startDemoReanimationsfall);
-    _loadActive().then((_) => _showFirstStartDialogs());
+    _loadActive().then((_) {
+      if (widget.showFirstStartDialogs) return _showFirstStartDialogs();
+    });
   }
 
   /// The Rechtlicher Hinweis comes before the Anleitung on the first start.
@@ -90,6 +97,7 @@ class _StartPageState extends State<StartPage> with WidgetsBindingObserver {
     final outcome = await showTutorial(
       context,
       canStartDemo: _activeFall == null,
+      appInstaller: widget.routes.appInstaller,
     );
     if (outcome == TutorialOutcome.startDemo) {
       await _startDemoReanimationsfall();

@@ -3,12 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:high_performance_cpr/app.dart';
+import 'package:high_performance_cpr/features/installation/domain/app_installer.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_store.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/presentation/phase_action_bar.dart';
 import 'package:high_performance_cpr/features/settings/data/disclaimer_store.dart';
 import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
 import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart';
 
+import 'fake_app_installer.dart';
 import 'fake_clock.dart';
 import 'fake_vibrator.dart';
 import 'fake_wake_lock.dart';
@@ -65,9 +67,13 @@ Future<void> pumpApp(
   AppSettings? settings,
   ReanimationsfallStore? appStore,
   DisclaimerStore? disclaimerStore,
+  AppInstaller? appInstaller,
+  bool showFirstStartDialogs = true,
 }) async {
   await tester.pumpWidget(
     HpCprApp(
+      appInstaller: appInstaller ?? FakeAppInstaller(),
+      showFirstStartDialogs: showFirstStartDialogs,
       key: UniqueKey(),
       clock: clock,
       settings: settings,

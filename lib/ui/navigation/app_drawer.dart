@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:high_performance_cpr/features/installation/domain/app_installer.dart';
+import 'package:high_performance_cpr/features/installation/presentation/install_dialogs.dart';
 import 'package:high_performance_cpr/features/tutorial/presentation/tutorial_page.dart';
 import 'package:high_performance_cpr/l10n/app_localizations.dart';
 import 'package:high_performance_cpr/ui/layout/page_layout.dart';
@@ -59,6 +61,19 @@ class AppDrawer extends StatelessWidget {
               title: Text(l10n.tutorialTitle),
               onTap: () => _openTutorial(context),
             ),
+            ListenableBuilder(
+              listenable: routes.appInstaller,
+              builder: (context, _) {
+                if (routes.appInstaller.action == InstallAction.none) {
+                  return const SizedBox.shrink();
+                }
+                return ListTile(
+                  leading: const Icon(Icons.install_mobile_outlined),
+                  title: Text(l10n.installMenuEntry),
+                  onTap: () => _install(context),
+                );
+              },
+            ),
             _destination(
               context,
               AppDestination.ueber,
@@ -94,12 +109,19 @@ class AppDrawer extends StatelessWidget {
     final outcome = await showTutorial(
       navigator.context,
       canStartDemo: canStartDemo,
+      appInstaller: routes.appInstaller,
     );
     if (outcome != TutorialOutcome.startDemo || !navigator.mounted) return;
 
     // Only the start page creates Reanimationsfälle, so return to it first.
     navigator.popUntil((route) => route.isFirst);
     routes.demoStartRequest.request();
+  }
+
+  Future<void> _install(BuildContext context) async {
+    final navigator = Navigator.of(context);
+    navigator.pop();
+    await runInstall(navigator.context, routes.appInstaller);
   }
 
   void _select(BuildContext context, AppDestination destination) {
