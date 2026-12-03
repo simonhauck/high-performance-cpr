@@ -10,6 +10,4 @@ Marktstraße 3B
 
 ## Kontakt
 
-Telefon: 017664479035
-
 E-Mail: hp-cpr@simonhauck.de

@@ -118,6 +118,11 @@ void main() {
         500,
         scrollable: find.byType(Scrollable).last,
       );
+      // Scrolling in fixed steps can leave the link at the viewport edge.
+      await tester.ensureVisible(
+        find.textContaining('Quellcode:', findRichText: true),
+      );
+      await tester.pumpAndSettle();
       await tester.tapOnText(
         find.textRange.ofSubstring(
           'https://github.com/simonhauck/high-performance-cpr',

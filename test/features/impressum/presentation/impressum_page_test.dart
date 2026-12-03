@@ -69,7 +69,7 @@ void main() {
       expect(find.text('Simon Hauck'), findsOneWidget);
       expect(find.text('Marktstraße 3B'), findsOneWidget);
       expect(find.text('25451 Quickborn'), findsOneWidget);
-      expect(find.text('Telefon: 017664479035'), findsOneWidget);
+      expect(find.textContaining('Telefon'), findsNothing);
       expect(find.text('E-Mail: hp-cpr@simonhauck.de'), findsOneWidget);
     });
   }, skip: kIsWeb);

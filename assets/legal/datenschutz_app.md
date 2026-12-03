@@ -73,8 +73,6 @@ Marktstraße 3B
 
 25451 Quickborn
 
-Tel.: 017664479035
-
 E-Mail: hp-cpr@simonhauck.de
 
 Quellcode: [https://github.com/simonhauck/high-performance-cpr](https://github.com/simonhauck/high-performance-cpr)
