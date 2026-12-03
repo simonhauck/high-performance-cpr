@@ -16,6 +16,5 @@ build() {
     "$root/assets/legal/$source"
 }
 
-build datenschutz_web.md datenschutz.html "Datenschutzerklärung – HP-CPR (Web-App)"
-build datenschutz_app.md datenschutz-app.html "Datenschutzerklärung – HP-CPR (App)"
+build datenschutz.md datenschutz.html "Datenschutzerklärung – HP-CPR"
 build impressum.md impressum.html "Impressum – HP-CPR"

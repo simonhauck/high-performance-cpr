@@ -5,14 +5,10 @@ the in-app page and the public pages.
 
 | Source | Used for |
 | --- | --- |
-| `datenschutz_web.md` | Web app (in-app page when `kIsWeb`) and the public page `web/datenschutz.html` |
-| `datenschutz_app.md` | Android app (in-app page) and the public page `web/datenschutz-app.html` |
-| `impressum.md` | Impressum (§ 5 DDG), same for app and web: in-app page and the public page `web/impressum.html`. Contact data must match section 2 of the Datenschutzerklärung |
+| `datenschutz.md` | Datenschutzerklärung for web and Android: in-app page and the public page `web/datenschutz.html` |
+| `impressum.md` | Impressum (§ 5 DDG), same for app and web: in-app page and the public page `web/impressum.html`. Contact data must match section 1 of the Datenschutzerklärung |
 
-The text is based on the WBS privacy policy generator. The app variant omits the
-website-only sections (server logfiles, GitHub, Google Fonts). Both variants
-contain the section "Speicherung von Daten auf Ihrem Gerät", which must stay in
-line with the code (local storage, backup behaviour in
+The text is a short, hand-written policy (no generator text). It describes what the project actually does: hosting of the web app on GitHub Pages, device storage, contact by e-mail (Cloudflare Email Routing to GMX), Google Play, and external links. The section "Daten auf Ihrem Gerät" must stay in line with the code (local storage, backup behaviour in
 `android/app/src/main/AndroidManifest.xml`).
 
 The in-app renderer supports only the Markdown subset used here: `#`/`##`
@@ -32,8 +28,8 @@ The script needs Nix (it runs pandoc via `nix shell nixpkgs#pandoc`) and uses
 
 ## Public URLs
 
-- Web variant: <https://simonhauck.github.io/high-performance-cpr/datenschutz.html>
-- App variant (for the Google Play listing): <https://simonhauck.github.io/high-performance-cpr/datenschutz-app.html>
+- Datenschutzerklärung: <https://simonhauck.github.io/high-performance-cpr/datenschutz.html>
+- `datenschutz-app.html` is a hand-written redirect to `datenschutz.html`, kept because the Google Play listing links to it. `build_pages.sh` does not generate it
 - Impressum: <https://simonhauck.github.io/high-performance-cpr/impressum.html>
 
 GitHub Pages serves the latest GitHub Release, so the pages are live after the

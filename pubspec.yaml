@@ -36,8 +36,7 @@ flutter:
   assets:
     - assets/branding/app_icon.png
     - assets/branding/app_icon_foreground.png
-    - assets/legal/datenschutz_web.md
-    - assets/legal/datenschutz_app.md
+    - assets/legal/datenschutz.md
     - assets/legal/impressum.md
     - assets/fonts/Roboto_LICENSE.txt
   fonts:

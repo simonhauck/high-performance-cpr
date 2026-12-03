@@ -17,5 +17,6 @@ void main() {
       roboto.first.paragraphs.map((p) => p.text).join(' '),
       contains('Apache License'),
     );
-  });
+    // The web test runner cannot read the bundled asset.
+  }, skip: kIsWeb);
 }
