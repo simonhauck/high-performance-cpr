@@ -92,6 +92,10 @@ _Avoid_: Audit log, history
 The persistent list of completed or discarded resuscitation cases; the only place where a case can be deleted. It is not the per-case Protokoll.
 _Avoid_: History, archive, mission list
 
+**Nicht abgeschlossen**:
+The reason recorded for a case that was never ended deliberately, because a new case was started over it or it was left inactive too long; its end is the time of its last Protokolleintrag.
+_Avoid_: Abgebrochen, auto-ended, stale
+
 **Verworfen**:
 A case status for a mis-started or abandoned case; the case remains in the Einsatzlog until deliberately deleted.
 _Avoid_: Deleted, cancelled

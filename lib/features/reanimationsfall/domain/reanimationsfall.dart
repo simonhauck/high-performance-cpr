@@ -557,12 +557,79 @@ class Reanimationsfall {
     _resetCompressionCycle();
   }
 
-  /// Ends the Reanimationsfall with a reason.
-  void endReanimationsfall(Beendigungsgrund grund) {
+  /// How long an open Reanimationsfall may go without a Protokolleintrag
+  /// before it counts as inactive.
+  static const Duration inaktivitaetsGrenze = Duration(hours: 2);
+
+  /// The wall-clock time of the latest effective Protokolleintrag.
+  ///
+  /// Removed entries are ignored and corrected entries count at their
+  /// corrected time, like in the Protokoll. A case without any recorded entry
+  /// counts from its Übernahme. In Demo-Modus this is the time on the
+  /// simulated timeline of the case.
+  DateTime get letzterEintragZeitpunkt =>
+      erfassteUebernahme.add(_letzterEintragOffset);
+
+  /// Whether the open Reanimationsfall has had no Protokolleintrag for more
+  /// than [inaktivitaetsGrenze] in real time.
+  ///
+  /// The idle time is measured on the wall clock, so simulated Demo-Modus
+  /// time neither prolongs nor shortens it. A closed case is never inactive.
+  bool get istInaktiv {
+    if (!_istOffen) return false;
+    final letzterEintragEchtzeit = erfassteUebernahmeUtc.add(
+      _letzterEintragOffset - _demoOffset,
+    );
+    final untaetig = _clock.now().toUtc().difference(letzterEintragEchtzeit);
+    return untaetig > inaktivitaetsGrenze;
+  }
+
+  /// The latest effective Protokolleintrag on the internal timeline.
+  Duration get _letzterEintragOffset {
+    final versatz = _versatz;
+    var letzter = _uebernahmeOffset > Duration.zero
+        ? _uebernahmeOffset
+        : Duration.zero;
+    for (final eintrag in _buildProtokoll(_korrekturZustaende()).eintraege) {
+      if (eintrag.typ.istLebenszyklus) continue;
+      final offset = eintrag.zeitpunkt - versatz;
+      if (offset > letzter) letzter = offset;
+    }
+    return letzter;
+  }
+
+  /// Ends the Reanimationsfall as Nicht abgeschlossen at the time of its
+  /// latest effective Protokolleintrag, not at the current time.
+  ///
+  /// The Reanimationsdauer and the Reanimationsabschnitte then stop where the
+  /// case was last touched instead of counting the time it was left open.
+  void endReanimationsfallNichtAbgeschlossen() {
+    _requireOffen();
+    _ende = ReanimationsfallEnde(
+      zeitpunkt: _letzterEintragOffset,
+      grund: Beendigungsgrund.nichtAbgeschlossen,
+    );
+    _zustand = ReanimationsfallZustand.beendet;
+    _resetAfterArrest();
+  }
+
+  void _requireOffen() {
     if (_zustand == ReanimationsfallZustand.beendet ||
         _zustand == ReanimationsfallZustand.verworfen) {
       throw StateError('the Reanimationsfall has already ended');
     }
+  }
+
+  /// Ends the Reanimationsfall with a reason.
+  ///
+  /// [Beendigungsgrund.nichtAbgeschlossen] ends the case at its latest
+  /// Protokolleintrag, see [endReanimationsfallNichtAbgeschlossen].
+  void endReanimationsfall(Beendigungsgrund grund) {
+    if (grund == Beendigungsgrund.nichtAbgeschlossen) {
+      endReanimationsfallNichtAbgeschlossen();
+      return;
+    }
+    _requireOffen();
 
     final offset = _elapsedOffset;
     _ende = ReanimationsfallEnde(zeitpunkt: offset, grund: grund);
@@ -1606,7 +1673,9 @@ class Reanimationsfall {
     final now = _monotonicNow();
     // The Reanimationsdauer counts from the corrected Startzeit; every timer
     // below runs on the internal monotonic timeline and ignores corrections.
-    final elapsed = now - _monotonicStartOffset + versatz;
+    // An ended or Verworfener case stops counting at its end.
+    final elapsed =
+        verworfenAm ?? ende?.zeitpunkt ?? now - _monotonicStartOffset + versatz;
     final cycle = leitlinienprofil.compressionCycle;
     final isLaufend = _zustand == ReanimationsfallZustand.laufend;
     final isDruckphase = isLaufend && _phase == Reanimationsphase.druckphase;

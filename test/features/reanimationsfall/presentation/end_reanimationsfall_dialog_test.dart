@@ -6,6 +6,18 @@ import '../../../support/app_harness.dart';
 void main() {
   setUpAppHarness();
 
+  testWidgets('does not offer Nicht abgeschlossen as a reason', (tester) async {
+    await pumpApp(tester);
+    await startNow(tester);
+
+    await openEndCaseDialog(tester);
+
+    expect(find.text('Übergabe'), findsOneWidget);
+    expect(find.text('Abbruch'), findsOneWidget);
+    expect(find.text('Sonstiges'), findsOneWidget);
+    expect(find.text('Nicht abgeschlossen'), findsNothing);
+  });
+
   testWidgets('cancels or confirms ending a running case', (tester) async {
     await pumpApp(tester);
     await startNow(tester);

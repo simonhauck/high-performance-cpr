@@ -94,6 +94,22 @@ void expectInsideViewport(WidgetTester tester, Finder finder) {
   expect(rect.bottom, lessThanOrEqualTo(bottom));
 }
 
+/// Sends the app to the background and brings it back.
+Future<void> resumeApp(WidgetTester tester) async {
+  const states = [
+    AppLifecycleState.inactive,
+    AppLifecycleState.hidden,
+    AppLifecycleState.paused,
+    AppLifecycleState.hidden,
+    AppLifecycleState.inactive,
+    AppLifecycleState.resumed,
+  ];
+  for (final state in states) {
+    tester.binding.handleAppLifecycleStateChanged(state);
+  }
+  await tester.pumpAndSettle();
+}
+
 Future<void> startNow(WidgetTester tester) async {
   await tester.tap(find.text('Jetzt starten'));
   await tester.pump();
