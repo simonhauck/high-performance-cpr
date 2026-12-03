@@ -66,39 +66,22 @@ void main() {
 
       expect(find.byType(DatenschutzPage), findsOneWidget);
       expect(find.text('Datenschutzerklärung'), findsOneWidget);
-      expect(find.text('Simon Hauck'), findsNothing);
+      expect(find.text('1. Verantwortlicher'), findsOneWidget);
     });
 
-    testWidgets('shows the app variant without the web-only sections', (
+    testWidgets('shows the single Datenschutzerklärung on every platform', (
       tester,
     ) async {
-      await pump(tester, DatenschutzPage(routes: routes, isWeb: false));
+      await pump(tester, DatenschutzPage(routes: routes));
       await tester.pumpAndSettle();
 
       expect(find.text('Datenschutzerklärung'), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.textContaining('Speicherung von Daten auf Ihrem Gerät'),
+        find.text('4. Daten auf Ihrem Gerät'),
         500,
         scrollable: find.byType(Scrollable).last,
       );
       expect(find.textContaining('Google Fonts'), findsNothing);
-    });
-
-    testWidgets('shows the web variant with the web-only sections', (
-      tester,
-    ) async {
-      await pump(tester, DatenschutzPage(routes: routes, isWeb: true));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Datenschutzerklärung'), findsOneWidget);
-      final position = tester
-          .state<ScrollableState>(find.byType(Scrollable).last)
-          .position;
-      for (var i = 0; i < 3; i++) {
-        position.jumpTo(position.maxScrollExtent);
-        await tester.pump();
-      }
-      expect(find.textContaining('Google Fonts'), findsWidgets);
     });
 
     testWidgets('opens links with the link opener', (tester) async {
@@ -107,7 +90,6 @@ void main() {
         tester,
         DatenschutzPage(
           routes: routes,
-          isWeb: false,
           linkOpener: (uri) async => opened.add(uri),
         ),
       );

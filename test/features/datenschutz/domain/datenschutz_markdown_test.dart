@@ -74,42 +74,53 @@ void main() {
     List<DatenschutzBlock> load(String name) =>
         parseDatenschutzMarkdown(File('assets/legal/$name').readAsStringSync());
 
-    test('both variants start with the title and have the storage section', () {
-      for (final name in ['datenschutz_web.md', 'datenschutz_app.md']) {
-        final blocks = load(name);
-        final headings = blocks.where((b) => b.isHeading).toList();
+    test('starts with the title and has the storage section', () {
+      final blocks = load('datenschutz.md');
+      final headings = blocks.where((b) => b.isHeading).toList();
 
-        expect(headings.first.plainText, 'Datenschutzerklärung', reason: name);
-        expect(
-          headings.map((b) => b.plainText),
-          contains(endsWith('Speicherung von Daten auf Ihrem Gerät')),
-          reason: name,
-        );
-        expect(blocks.last.plainText, isNotEmpty);
-      }
+      expect(headings.first.plainText, 'Datenschutzerklärung');
+      expect(
+        headings.map((b) => b.plainText),
+        contains(endsWith('Daten auf Ihrem Gerät')),
+      );
+      expect(blocks.last.plainText, startsWith('Stand:'));
     });
 
-    test('only the web variant covers server logfiles, GitHub and fonts', () {
-      final web = load('datenschutz_web.md').map((b) => b.plainText).join('\n');
-      final app = load('datenschutz_app.md').map((b) => b.plainText).join('\n');
+    test('covers GitHub Pages, e-mail contact and Google Play', () {
+      final text = load('datenschutz.md').map((b) => b.plainText).join('\n');
 
-      expect(web, contains('Google Fonts'));
-      expect(web, contains('Logfiles'));
-      expect(app, isNot(contains('Google Fonts')));
-      expect(app, isNot(contains('Logfiles')));
-      expect(app, isNot(contains('GitHub, Inc.')));
+      expect(text, contains('GitHub Pages'));
+      expect(text, contains('Cloudflare Email Routing'));
+      expect(text, contains('GMX'));
+      expect(text, contains('Google Play'));
+    });
+
+    test('contains no generator boilerplate and no private data', () {
+      final text = load('datenschutz.md').map((b) => b.plainText).join('\n');
+
+      for (final removed in [
+        'Google Fonts',
+        'Logfiles',
+        'Newsletter',
+        'Cookie-Banner',
+        'Geschäftsleitung',
+        'Art. 49',
+        'Telefon',
+      ]) {
+        expect(text, isNot(contains(removed)), reason: removed);
+      }
+      expect(text, contains('hp-cpr@simonhauck.de'));
+      expect(text, isNot(contains('@gmx')));
     });
 
     test('headings are numbered consecutively', () {
-      for (final name in ['datenschutz_web.md', 'datenschutz_app.md']) {
-        final numbers = [
-          for (final block in load(name))
-            if (block.headingLevel == 2)
-              int.parse(block.plainText.split('.').first),
-        ];
+      final numbers = [
+        for (final block in load('datenschutz.md'))
+          if (block.headingLevel == 2)
+            int.parse(block.plainText.split('.').first),
+      ];
 
-        expect(numbers, [for (var i = 1; i <= numbers.length; i++) i]);
-      }
+      expect(numbers, [for (var i = 1; i <= numbers.length; i++) i]);
     });
   }, skip: kIsWeb);
 }

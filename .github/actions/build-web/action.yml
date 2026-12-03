@@ -9,7 +9,11 @@ runs:
       with:
         command: |
           base_href="/${GITHUB_REPOSITORY#*/}/"
-          flutter build web --release --base-href "$base_href"
+          flutter build web --release --no-web-resources-cdn --base-href "$base_href"
+
+    - name: Verify CanvasKit is self-hosted
+      shell: bash
+      run: grep -q '"useLocalCanvasKit":true' build/web/flutter_bootstrap.js
 
     - name: Verify app license is bundled
       shell: bash

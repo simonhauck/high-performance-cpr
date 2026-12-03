@@ -13,7 +13,7 @@ Every pull request runs the same checks in CI:
 - `flutter test`
 - `flutter test --platform chrome`
 - `flutter gen-l10n` plus a diff check on `lib/l10n`
-- `flutter build web --release`
+- `flutter build web --release --no-web-resources-cdn` (CanvasKit is self-hosted; the web app must not load resources from Google hosts)
 - `flutter build apk --release`
 - `flutter build appbundle --release`
 - Conventional PR title and exactly one type label

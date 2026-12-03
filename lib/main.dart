@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:high_performance_cpr/app.dart';
+import 'package:high_performance_cpr/ui/theme/app_font.dart';
 
 /// Debug builds skip the automatic first-start dialogs, because on the web
 /// every debug run starts a fresh browser profile. Pass
@@ -11,6 +12,7 @@ const bool _firstStartDialogsInDebug = bool.fromEnvironment(
 );
 
 void main() {
+  registerAppFontLicense();
   runApp(
     const HpCprApp(
       showFirstStartDialogs: !kDebugMode || _firstStartDialogsInDebug,

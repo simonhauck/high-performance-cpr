@@ -1733,7 +1733,7 @@ abstract class AppLocalizations {
   /// Schritt der manuellen Installation auf Android
   ///
   /// In de, this message translates to:
-  /// **'Auf Android: Browsermenü ⋮ öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.'**
+  /// **'Auf Android: Browsermenü (drei Punkte) öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.'**
   String get installChromiumStepAndroid;
 
   /// Titel der Installationsanleitung für iPhone und iPad
