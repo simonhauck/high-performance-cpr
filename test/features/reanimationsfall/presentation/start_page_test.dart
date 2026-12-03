@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:high_performance_cpr/features/settings/data/disclaimer_store.dart';
+
 import '../../../support/app_harness.dart';
 
 void main() {
@@ -48,5 +50,31 @@ void main() {
     expect(find.text('02:00'), findsOneWidget);
     expect(find.byIcon(Icons.bolt), findsOneWidget);
     expect(wakeLock.enabled, isTrue);
+  });
+
+  testWidgets('shows the Rechtlicher Hinweis on the first start', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      disclaimerStore: InMemoryDisclaimerStore(acknowledged: false),
+    );
+
+    expect(find.text('Rechtlicher Hinweis'), findsOneWidget);
+  });
+
+  testWidgets('skips the first-start dialogs when the flag is off', (
+    tester,
+  ) async {
+    final disclaimerStore = InMemoryDisclaimerStore(acknowledged: false);
+    await pumpApp(
+      tester,
+      disclaimerStore: disclaimerStore,
+      showFirstStartDialogs: false,
+    );
+
+    expect(find.text('Rechtlicher Hinweis'), findsNothing);
+    expect(find.widgetWithText(FilledButton, 'Jetzt starten'), findsOneWidget);
+    expect(await disclaimerStore.isAcknowledged(), isFalse);
   });
 }

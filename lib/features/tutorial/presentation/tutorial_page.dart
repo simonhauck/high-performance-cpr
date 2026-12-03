@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:high_performance_cpr/features/installation/domain/app_installer.dart';
+import 'package:high_performance_cpr/features/installation/presentation/install_dialogs.dart';
 import 'package:high_performance_cpr/l10n/app_localizations.dart';
 import 'package:high_performance_cpr/ui/layout/page_layout.dart';
 import 'package:high_performance_cpr/ui/wrapping_button_label.dart';
@@ -11,11 +13,13 @@ enum TutorialOutcome { closed, startDemo }
 Future<TutorialOutcome> showTutorial(
   BuildContext context, {
   required bool canStartDemo,
+  required AppInstaller appInstaller,
 }) async {
   final outcome = await Navigator.of(context).push<TutorialOutcome>(
     MaterialPageRoute(
       fullscreenDialog: true,
-      builder: (_) => TutorialPage(canStartDemo: canStartDemo),
+      builder: (_) =>
+          TutorialPage(canStartDemo: canStartDemo, appInstaller: appInstaller),
     ),
   );
   return outcome ?? TutorialOutcome.closed;
@@ -23,11 +27,18 @@ Future<TutorialOutcome> showTutorial(
 
 /// A short swipeable introduction to the app.
 class TutorialPage extends StatefulWidget {
-  const TutorialPage({super.key, required this.canStartDemo});
+  const TutorialPage({
+    super.key,
+    required this.canStartDemo,
+    required this.appInstaller,
+  });
 
   /// Whether the last page offers to start a Reanimationsfall in Demo-Modus.
   /// It is false while another Reanimationsfall is active.
   final bool canStartDemo;
+
+  /// Decides whether the install page is part of the tutorial.
+  final AppInstaller appInstaller;
 
   @override
   State<TutorialPage> createState() => _TutorialPageState();
@@ -36,6 +47,10 @@ class TutorialPage extends StatefulWidget {
 class _TutorialPageState extends State<TutorialPage> {
   final PageController _controller = PageController();
   int _page = 0;
+
+  /// Fixed when the tutorial opens, so pages do not shift under the reader.
+  late final bool _offersInstall =
+      widget.appInstaller.action != InstallAction.none;
 
   @override
   void dispose() {
@@ -86,6 +101,7 @@ class _TutorialPageState extends State<TutorialPage> {
       l10n.tutorialAktionenBody,
     ),
     _Slide(Icons.flag_outlined, l10n.tutorialEndTitle, l10n.tutorialEndBody),
+    if (_offersInstall) _installSlide(l10n),
     _Slide(
       Icons.science_outlined,
       l10n.tutorialDemoTitle,
@@ -94,6 +110,34 @@ class _TutorialPageState extends State<TutorialPage> {
           : l10n.tutorialDemoActiveCaseBody,
     ),
   ];
+
+  /// The install button is left out while a Reanimationsfall is active, like
+  /// the Demo-Fall button.
+  _Slide _installSlide(AppLocalizations l10n) => _Slide(
+    Icons.install_mobile_outlined,
+    l10n.tutorialInstallTitle,
+    widget.canStartDemo
+        ? l10n.tutorialInstallBody
+        : l10n.tutorialInstallActiveCaseBody,
+    action: widget.canStartDemo ? _installButton : null,
+  );
+
+  Widget _installButton(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return ListenableBuilder(
+      listenable: widget.appInstaller,
+      builder: (context, _) {
+        if (widget.appInstaller.action == InstallAction.none) {
+          return const SizedBox.shrink();
+        }
+        return FilledButton.tonalIcon(
+          onPressed: () => runInstall(context, widget.appInstaller),
+          icon: const Icon(Icons.install_mobile_outlined),
+          label: Text(l10n.installButton),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -220,11 +264,14 @@ class _TutorialPageState extends State<TutorialPage> {
 }
 
 class _Slide {
-  const _Slide(this.icon, this.title, this.body);
+  const _Slide(this.icon, this.title, this.body, {this.action});
 
   final IconData icon;
   final String title;
   final String body;
+
+  /// An optional button below the text.
+  final WidgetBuilder? action;
 }
 
 class _TutorialSlide extends StatelessWidget {
@@ -267,6 +314,10 @@ class _TutorialSlide extends StatelessWidget {
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
+            if (slide.action case final action?) ...[
+              SizedBox(height: layout.sectionGap),
+              action(context),
+            ],
           ],
         ),
       ),

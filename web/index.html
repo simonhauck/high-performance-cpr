@@ -62,6 +62,24 @@
     <span>High-Performance CPR</span>
   </div>
   <script>
+    // Chromium fires beforeinstallprompt early, possibly before Flutter boots.
+    // Keep the event for the app and tell it when something changed.
+    (function () {
+      var state = window.__hpInstall = { prompt: null, installed: false };
+      function notify() { window.dispatchEvent(new Event('hp-install-change')); }
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        state.prompt = event;
+        notify();
+      });
+      window.addEventListener('appinstalled', function () {
+        state.prompt = null;
+        state.installed = true;
+        notify();
+      });
+    })();
+  </script>
+  <script>
     (function () {
       var splash = document.getElementById('splash');
       var done = false;

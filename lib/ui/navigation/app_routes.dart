@@ -4,6 +4,7 @@ import 'package:high_performance_cpr/core/clock.dart';
 import 'package:high_performance_cpr/core/vibrator.dart';
 import 'package:high_performance_cpr/features/about/presentation/about_page.dart';
 import 'package:high_performance_cpr/features/einsatzlog/presentation/einsatzlog_page.dart';
+import 'package:high_performance_cpr/features/installation/domain/app_installer.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/data/reanimationsfall_session.dart';
 import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
 import 'package:high_performance_cpr/features/settings/presentation/settings_page.dart';
@@ -22,6 +23,7 @@ class AppRoutes {
     required this.session,
     required this.tutorialStore,
     required this.demoStartRequest,
+    required this.appInstaller,
   });
 
   final AppSettings settings;
@@ -32,6 +34,9 @@ class AppRoutes {
 
   /// Lets the tutorial ask the start page for a demo Reanimationsfall.
   final DemoStartRequest demoStartRequest;
+
+  /// Installs the web app; the menu and the Anleitung offer it.
+  final AppInstaller appInstaller;
 
   Widget page(AppDestination destination) => switch (destination) {
     AppDestination.einsatzlog => EinsatzlogPage(session: session, routes: this),
