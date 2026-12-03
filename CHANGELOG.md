@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.6.0](https://github.com/simonhauck/high-performance-cpr/compare/v0.5.0...v0.6.0) (2026-12-03)
+
+
+### Features
+
+* **start:** let users start a new case over an unfinished one ([#135](https://github.com/simonhauck/high-performance-cpr/issues/135)) ([48c3e98](https://github.com/simonhauck/high-performance-cpr/commit/48c3e98bd766b091627070f2a21b448cce769159))
+* **start:** show the app icon and High-Performance CPR ([#128](https://github.com/simonhauck/high-performance-cpr/issues/128)) ([da7847e](https://github.com/simonhauck/high-performance-cpr/commit/da7847e5cb86f1e661bdafab776d2177cd6b9999))
+* **web:** add an install prompt for the web app ([#133](https://github.com/simonhauck/high-performance-cpr/issues/133)) ([f415c40](https://github.com/simonhauck/high-performance-cpr/commit/f415c40afc5f79cd5b514eb29a8d3028a0839744))
+
 ## [0.5.0](https://github.com/simonhauck/high-performance-cpr/compare/v0.4.0...v0.5.0) (2026-11-29)
 
 
