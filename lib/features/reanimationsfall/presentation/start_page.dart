@@ -9,6 +9,7 @@ import 'package:high_performance_cpr/features/reanimationsfall/data/reanimations
 import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/presentation/reanimationsfall_page.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/presentation/start_card.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/presentation/start_new_reanimationsfall_dialog.dart';
 import 'package:high_performance_cpr/features/reanimationsfall/presentation/timer_format.dart';
 import 'package:high_performance_cpr/features/leitlinienprofil/presentation/leitlinienprofil_chip.dart';
 import 'package:high_performance_cpr/features/settings/data/disclaimer_store.dart';
@@ -50,13 +51,14 @@ class StartPage extends StatefulWidget {
   State<StartPage> createState() => _StartPageState();
 }
 
-class _StartPageState extends State<StartPage> {
+class _StartPageState extends State<StartPage> with WidgetsBindingObserver {
   Reanimationsfall? _activeFall;
   bool _loading = true;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     widget.routes.demoStartRequest.addListener(_startDemoReanimationsfall);
     _loadActive().then((_) {
       if (widget.showFirstStartDialogs) return _showFirstStartDialogs();
@@ -71,6 +73,7 @@ class _StartPageState extends State<StartPage> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     widget.routes.demoStartRequest.removeListener(_startDemoReanimationsfall);
     super.dispose();
   }
@@ -107,8 +110,20 @@ class _StartPageState extends State<StartPage> {
     await _startReanimationsfall(demoMode: true);
   }
 
+  /// Reloads the active case when the app returns while the start page is
+  /// the visible route; never while a case screen or a dialog is on top.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    if (!mounted || _loading) return;
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    _loadActive();
+  }
+
+  /// Loads the active case; a case left inactive for too long is ended as
+  /// Nicht abgeschlossen first, without a notice.
   Future<void> _loadActive() async {
-    final fall = await widget.session.loadActive();
+    final fall = await widget.session.loadActiveForStart();
     if (!mounted) return;
     setState(() {
       _activeFall = fall;
@@ -148,6 +163,24 @@ class _StartPageState extends State<StartPage> {
     await _openReanimationsfall(reanimationsfall);
   }
 
+  /// Ends the open case as Nicht abgeschlossen after confirmation and starts
+  /// a new one.
+  Future<void> _startNewOverActive() async {
+    final fall = _activeFall;
+    if (fall == null) return;
+    final confirmed = await showStartNewReanimationsfallDialog(
+      context,
+      startzeit: fall.startzeit,
+      letzterEintrag: fall.letzterEintragZeitpunkt,
+    );
+    if (!confirmed || !mounted) return;
+
+    await widget.session.endNichtAbgeschlossen(fall);
+    if (!mounted) return;
+    setState(() => _activeFall = null);
+    await _startReanimationsfall();
+  }
+
   Future<void> _resumeActive() async {
     final fall = _activeFall;
     if (fall == null) return;
@@ -178,14 +211,17 @@ class _StartPageState extends State<StartPage> {
         final activeFall = _activeFall;
         if (activeFall != null) {
           return Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: PageLayout.activeCaseMaxWidth,
-              ),
-              child: _ActiveReanimationsfallCard(
-                layout: layout,
-                reanimationsfall: activeFall,
-                onResume: _resumeActive,
+            child: SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: PageLayout.activeCaseMaxWidth,
+                ),
+                child: _ActiveReanimationsfallCard(
+                  layout: layout,
+                  reanimationsfall: activeFall,
+                  onResume: _resumeActive,
+                  onStartNew: _startNewOverActive,
+                ),
               ),
             ),
           );
@@ -224,11 +260,13 @@ class _ActiveReanimationsfallCard extends StatelessWidget {
     required this.layout,
     required this.reanimationsfall,
     required this.onResume,
+    required this.onStartNew,
   });
 
   final PageLayout layout;
   final Reanimationsfall reanimationsfall;
   final VoidCallback onResume;
+  final VoidCallback onStartNew;
 
   @override
   Widget build(BuildContext context) {
@@ -269,6 +307,14 @@ class _ActiveReanimationsfallCard extends StatelessWidget {
             minimumSize: Size.fromHeight(layout.primaryActionHeight),
             textStyle: theme.textTheme.titleMedium,
           ),
+        ),
+        const SizedBox(height: PageLayout.space8),
+        OutlinedButton(
+          onPressed: onStartNew,
+          style: OutlinedButton.styleFrom(
+            minimumSize: Size.fromHeight(layout.secondaryActionHeight),
+          ),
+          child: Text(l10n.startNewCaseButton),
         ),
       ],
     );

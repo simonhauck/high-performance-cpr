@@ -898,6 +898,12 @@ abstract class AppLocalizations {
   /// **'Sonstiges'**
   String get endReasonOther;
 
+  /// Grund für das Beenden: der Fall wurde nie bewusst beendet
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht abgeschlossen'**
+  String get endReasonIncomplete;
+
   /// Titel der Zusammenfassung eines beendeten Reanimationsfalls
   ///
   /// In de, this message translates to:
@@ -1089,6 +1095,36 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Fortsetzen'**
   String get resumeCaseButton;
+
+  /// Schaltfläche der Fortsetzen-Karte, um den offenen Fall zu beenden und einen neuen zu starten
+  ///
+  /// In de, this message translates to:
+  /// **'Neuen Fall starten'**
+  String get startNewCaseButton;
+
+  /// Titel der Bestätigung vor dem Beenden des offenen Falls
+  ///
+  /// In de, this message translates to:
+  /// **'Laufenden Fall beenden und neuen Fall starten?'**
+  String get startNewCaseTitle;
+
+  /// Startzeit des offenen Falls in der Bestätigung
+  ///
+  /// In de, this message translates to:
+  /// **'Startzeit {time} Uhr'**
+  String startNewCaseStartzeit(String time);
+
+  /// Zeit des letzten Protokolleintrags des offenen Falls in der Bestätigung
+  ///
+  /// In de, this message translates to:
+  /// **'Letzter Protokolleintrag {time} Uhr'**
+  String startNewCaseLastEntry(String time);
+
+  /// Bestätigungsschaltfläche: offenen Fall beenden und neuen starten
+  ///
+  /// In de, this message translates to:
+  /// **'Beenden und neu starten'**
+  String get startNewCaseConfirm;
 
   /// Schaltfläche zum Verwerfen des Reanimationsfalls
   ///

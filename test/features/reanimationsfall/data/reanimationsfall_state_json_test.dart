@@ -132,6 +132,25 @@ void main() {
     expect(snapshot.abschnitte.last.ende, isNotNull);
   });
 
+  test('round-trips a Nicht abgeschlossen case', () {
+    final clock = FakeClock(wallTime: DateTime(2026, 10, 25, 8));
+    final reanimationsfall = Reanimationsfall.start(clock: clock);
+    clock.advance(const Duration(seconds: 20));
+    reanimationsfall.recordSchock();
+    clock.advance(const Duration(hours: 3));
+    reanimationsfall.endReanimationsfallNichtAbgeschlossen();
+
+    final decoded = reanimationsfallStateFromJson(
+      jsonDecode(
+        jsonEncode(reanimationsfallStateToJson(reanimationsfall.exportState())),
+      ) as Map<String, dynamic>,
+    );
+
+    expect(decoded.zustand, ReanimationsfallZustand.beendet);
+    expect(decoded.ende!.grund, Beendigungsgrund.nichtAbgeschlossen);
+    expect(decoded.ende!.zeitpunkt, const Duration(seconds: 20));
+  });
+
   test('round-trips a Verworfen case', () {
     final clock = FakeClock(wallTime: DateTime(2026, 10, 25, 8));
     final reanimationsfall = Reanimationsfall.start(clock: clock);

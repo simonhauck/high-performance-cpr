@@ -10,6 +10,7 @@ String beendigungsgrundLabel(AppLocalizations l10n, Beendigungsgrund grund) {
     Beendigungsgrund.uebergabe => l10n.endReasonHandover,
     Beendigungsgrund.abbruch => l10n.endReasonAbort,
     Beendigungsgrund.sonstiges => l10n.endReasonOther,
+    Beendigungsgrund.nichtAbgeschlossen => l10n.endReasonIncomplete,
   };
 }
 
@@ -38,6 +39,7 @@ class EndReanimationsfallDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final gruende = Beendigungsgrund.values.where((g) => g.istWaehlbar);
 
     return AlertDialog(
       scrollable: true,
@@ -53,7 +55,7 @@ class EndReanimationsfallDialog extends StatelessWidget {
             ),
           ),
           const SizedBox(height: PageLayout.space8),
-          for (final grund in Beendigungsgrund.values) ...[
+          for (final grund in gruende) ...[
             SizedBox(
               width: double.infinity,
               child: OutlinedButton(
@@ -67,7 +69,7 @@ class EndReanimationsfallDialog extends StatelessWidget {
                 child: Text(beendigungsgrundLabel(l10n, grund)),
               ),
             ),
-            if (grund != Beendigungsgrund.values.last)
+            if (grund != gruende.last)
               const SizedBox(height: PageLayout.space8),
           ],
           const SizedBox(height: PageLayout.space8),

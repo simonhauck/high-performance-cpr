@@ -589,6 +589,10 @@
   "@endReasonOther": {
     "description": "Sonstiger Grund für das Beenden"
   },
+  "endReasonIncomplete": "Nicht abgeschlossen",
+  "@endReasonIncomplete": {
+    "description": "Grund für das Beenden: der Fall wurde nie bewusst beendet"
+  },
   "summaryTitle": "Zusammenfassung",
   "@summaryTitle": {
     "description": "Titel der Zusammenfassung eines beendeten Reanimationsfalls"
@@ -764,6 +768,36 @@
   "resumeCaseButton": "Fortsetzen",
   "@resumeCaseButton": {
     "description": "Schaltfläche zum Fortsetzen des gespeicherten aktiven Falls"
+  },
+  "startNewCaseButton": "Neuen Fall starten",
+  "@startNewCaseButton": {
+    "description": "Schaltfläche der Fortsetzen-Karte, um den offenen Fall zu beenden und einen neuen zu starten"
+  },
+  "startNewCaseTitle": "Laufenden Fall beenden und neuen Fall starten?",
+  "@startNewCaseTitle": {
+    "description": "Titel der Bestätigung vor dem Beenden des offenen Falls"
+  },
+  "startNewCaseStartzeit": "Startzeit {time} Uhr",
+  "@startNewCaseStartzeit": {
+    "description": "Startzeit des offenen Falls in der Bestätigung",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "startNewCaseLastEntry": "Letzter Protokolleintrag {time} Uhr",
+  "@startNewCaseLastEntry": {
+    "description": "Zeit des letzten Protokolleintrags des offenen Falls in der Bestätigung",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "startNewCaseConfirm": "Beenden und neu starten",
+  "@startNewCaseConfirm": {
+    "description": "Bestätigungsschaltfläche: offenen Fall beenden und neuen starten"
   },
   "discardCaseButton": "Fall verwerfen",
   "@discardCaseButton": {

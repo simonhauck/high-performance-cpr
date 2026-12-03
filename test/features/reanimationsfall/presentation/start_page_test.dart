@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:high_performance_cpr/features/settings/data/disclaimer_store.dart';
+import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
+import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
 
 import '../../../support/app_harness.dart';
 
@@ -50,6 +52,203 @@ void main() {
     expect(find.text('02:00'), findsOneWidget);
     expect(find.byIcon(Icons.bolt), findsOneWidget);
     expect(wakeLock.enabled, isTrue);
+  });
+
+  /// Leaves a case with one Schock after 7 minutes on the start page of a
+  /// freshly started app, 08:00 Startzeit.
+  Future<void> storeCaseWithSchock(WidgetTester tester) async {
+    await pumpApp(tester);
+    await startNow(tester);
+    clock.advance(const Duration(minutes: 7));
+    await recordSchock(tester);
+    await waitForUndoToHide(tester);
+    await pumpApp(tester);
+  }
+
+  Future<List<ReanimationsfallState>> storedStates() => store.load();
+
+  group('Neuen Fall starten', () {
+    testWidgets('offers the secondary button below Fortsetzen', (tester) async {
+      await storeCaseWithSchock(tester);
+
+      expect(find.widgetWithText(FilledButton, 'Fortsetzen'), findsOneWidget);
+      expect(
+        find.widgetWithText(OutlinedButton, 'Neuen Fall starten'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('shows Startzeit and last Protokolleintrag in the dialog and '
+        'keeps the case on Abbrechen', (tester) async {
+      await storeCaseWithSchock(tester);
+
+      await tester.tap(find.text('Neuen Fall starten'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Laufenden Fall beenden und neuen Fall starten?'),
+        findsOneWidget,
+      );
+      expect(find.text('Startzeit 08:00:00 Uhr'), findsWidgets);
+      expect(
+        find.text('Letzter Protokolleintrag 08:07:00 Uhr'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('Abbrechen'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Aktiver Reanimationsfall'), findsOneWidget);
+      final states = await storedStates();
+      expect(states.single.zustand, ReanimationsfallZustand.laufend);
+    });
+
+    testWidgets('ends the old case as Nicht abgeschlossen at its last entry '
+        'and opens a new case', (tester) async {
+      await storeCaseWithSchock(tester);
+      clock.advance(const Duration(minutes: 30));
+
+      await tester.tap(find.text('Neuen Fall starten'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Beenden und neu starten'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.textContaining('Druckphase ·'), findsOneWidget);
+      final states = await storedStates();
+      expect(states, hasLength(2));
+      final old = states.firstWhere(
+        (s) => s.zustand == ReanimationsfallZustand.beendet,
+      );
+      expect(old.ende!.grund, Beendigungsgrund.nichtAbgeschlossen);
+      expect(old.ende!.zeitpunkt, const Duration(minutes: 7));
+      expect(
+        states.where((s) => s.zustand == ReanimationsfallZustand.laufend),
+        hasLength(1),
+      );
+    });
+
+    testWidgets('starts the new case in Demo-Modus when the setting is on', (
+      tester,
+    ) async {
+      await storeCaseWithSchock(tester);
+      await pumpApp(tester, settings: AppSettings()..demoMode = true);
+      await tester.tap(find.text('Neuen Fall starten'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Beenden und neu starten'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      final states = await storedStates();
+      final neu = states.firstWhere(
+        (s) => s.zustand == ReanimationsfallZustand.laufend,
+      );
+      expect(neu.demoMode, isTrue);
+    });
+
+    testWidgets('shows the reason in the Einsatzlog summary', (tester) async {
+      await storeCaseWithSchock(tester);
+      await tester.tap(find.text('Neuen Fall starten'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Beenden und neu starten'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      await leaveRunningCase(tester);
+
+      await openDrawer(tester);
+      await selectFromDrawer(tester, 'Einsatzlog');
+      await tester.tap(find.text('Reanimationsfall 25.10.2026, 08:00'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Nicht abgeschlossen'), findsWidgets);
+    });
+  });
+
+  group('Automatisches Beenden nach Inaktivität', () {
+    testWidgets('ends a case idle for more than two hours on app start '
+        'without a notice', (tester) async {
+      await storeCaseWithSchock(tester);
+      clock.advance(const Duration(hours: 2, seconds: 1));
+
+      await pumpApp(tester);
+
+      expect(find.text('Jetzt starten'), findsOneWidget);
+      expect(find.text('Aktiver Reanimationsfall'), findsNothing);
+      expect(find.byType(SnackBar), findsNothing);
+      final state = (await storedStates()).single;
+      expect(state.zustand, ReanimationsfallZustand.beendet);
+      expect(state.ende!.grund, Beendigungsgrund.nichtAbgeschlossen);
+      expect(state.ende!.zeitpunkt, const Duration(minutes: 7));
+    });
+
+    testWidgets('keeps a case idle for exactly two hours', (tester) async {
+      await storeCaseWithSchock(tester);
+      clock.advance(const Duration(hours: 2));
+
+      await pumpApp(tester);
+
+      expect(find.text('Aktiver Reanimationsfall'), findsOneWidget);
+    });
+
+    testWidgets('ends a case in ROSC', (tester) async {
+      await pumpApp(tester);
+      await startNow(tester);
+      clock.advance(const Duration(minutes: 3));
+      await tester.tap(find.text('Analyse starten'));
+      await tester.pump();
+      await tester.tap(find.text('ROSC'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('ROSC bestätigen'));
+      await tester.pumpAndSettle();
+      await pumpApp(tester);
+      clock.advance(const Duration(hours: 3));
+
+      await pumpApp(tester);
+
+      expect(find.text('Jetzt starten'), findsOneWidget);
+      final state = (await storedStates()).single;
+      expect(state.ende!.grund, Beendigungsgrund.nichtAbgeschlossen);
+    });
+
+    testWidgets('checks when returning from the case screen', (tester) async {
+      await pumpApp(tester);
+      await startNow(tester);
+      clock.advance(const Duration(minutes: 1));
+      await recordSchock(tester);
+      clock.advance(const Duration(hours: 2, seconds: 1));
+
+      await leaveRunningCase(tester);
+
+      expect(find.text('Jetzt starten'), findsOneWidget);
+      final state = (await storedStates()).single;
+      expect(state.ende!.grund, Beendigungsgrund.nichtAbgeschlossen);
+      expect(state.ende!.zeitpunkt, const Duration(minutes: 1));
+    });
+
+    testWidgets('checks when the app resumes on the start page', (
+      tester,
+    ) async {
+      await storeCaseWithSchock(tester);
+      expect(find.text('Aktiver Reanimationsfall'), findsOneWidget);
+
+      clock.advance(const Duration(hours: 2, seconds: 1));
+      await resumeApp(tester);
+
+      expect(find.text('Jetzt starten'), findsOneWidget);
+      expect(find.text('Aktiver Reanimationsfall'), findsNothing);
+    });
+
+    testWidgets('does not check while the case screen is open', (tester) async {
+      await pumpApp(tester);
+      await startNow(tester);
+      clock.advance(const Duration(hours: 3));
+
+      await resumeApp(tester);
+
+      expect(find.textContaining('Druckphase ·'), findsOneWidget);
+      final state = (await storedStates()).single;
+      expect(state.zustand, ReanimationsfallZustand.laufend);
+    });
   });
 
   testWidgets('shows the Rechtlicher Hinweis on the first start', (

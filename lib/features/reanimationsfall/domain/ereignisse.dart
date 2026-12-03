@@ -1,7 +1,18 @@
 import 'package:high_performance_cpr/features/reanimationsfall/domain/protokoll_ereignis.dart';
 
-/// Why the Zeitnehmer ended the Reanimationsfall.
-enum Beendigungsgrund { uebergabe, abbruch, sonstiges }
+/// Why the Reanimationsfall ended.
+///
+/// [nichtAbgeschlossen] is never chosen by the Zeitnehmer: the app records it
+/// for a case that was left open and then started over or timed out.
+enum Beendigungsgrund {
+  uebergabe,
+  abbruch,
+  sonstiges,
+  nichtAbgeschlossen;
+
+  /// Whether the Zeitnehmer can pick this reason in the end dialog.
+  bool get istWaehlbar => this != nichtAbgeschlossen;
+}
 
 /// A recorded ROSC event.
 class RoscEreignis implements ProtokollEreignis {

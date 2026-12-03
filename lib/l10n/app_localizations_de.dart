@@ -446,6 +446,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get endReasonOther => 'Sonstiges';
 
   @override
+  String get endReasonIncomplete => 'Nicht abgeschlossen';
+
+  @override
   String get summaryTitle => 'Zusammenfassung';
 
   @override
@@ -559,6 +562,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get resumeCaseButton => 'Fortsetzen';
+
+  @override
+  String get startNewCaseButton => 'Neuen Fall starten';
+
+  @override
+  String get startNewCaseTitle =>
+      'Laufenden Fall beenden und neuen Fall starten?';
+
+  @override
+  String startNewCaseStartzeit(String time) {
+    return 'Startzeit $time Uhr';
+  }
+
+  @override
+  String startNewCaseLastEntry(String time) {
+    return 'Letzter Protokolleintrag $time Uhr';
+  }
+
+  @override
+  String get startNewCaseConfirm => 'Beenden und neu starten';
 
   @override
   String get discardCaseButton => 'Fall verwerfen';

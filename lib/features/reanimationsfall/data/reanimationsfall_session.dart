@@ -23,6 +23,25 @@ class ReanimationsfallSession {
     return Reanimationsfall.restore(clock: clock, state: active.first);
   }
 
+  /// Ends a stored case as Nicht abgeschlossen and persists it.
+  Future<void> endNichtAbgeschlossen(Reanimationsfall reanimationsfall) {
+    reanimationsfall.endReanimationsfallNichtAbgeschlossen();
+    return persist(reanimationsfall);
+  }
+
+  /// Restores the active case for the start page.
+  ///
+  /// Every open case without a Protokolleintrag for more than two hours is
+  /// ended as Nicht abgeschlossen first, so the start page offers a new case
+  /// instead.
+  Future<Reanimationsfall?> loadActiveForStart() async {
+    while (true) {
+      final active = await loadActive();
+      if (active == null || !active.istInaktiv) return active;
+      await endNichtAbgeschlossen(active);
+    }
+  }
+
   /// Saves the current state, replacing the previous state of the same case.
   Future<void> persist(Reanimationsfall reanimationsfall) {
     return store.save(reanimationsfall.exportState());
