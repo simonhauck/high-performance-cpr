@@ -14,6 +14,7 @@ import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart'
 import 'package:high_performance_cpr/features/tutorial/presentation/demo_start_request.dart';
 import 'package:high_performance_cpr/l10n/app_localizations.dart';
 import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
+import 'package:high_performance_cpr/ui/theme/app_font.dart';
 import 'package:high_performance_cpr/ui/theme/due_colors.dart';
 
 class HpCprApp extends StatefulWidget {
@@ -115,6 +116,7 @@ class _HpCprAppState extends State<HpCprApp> {
         colorScheme: ColorScheme.fromSeed(seedColor: seedColor),
         extensions: const [DueColors.light],
         useMaterial3: true,
+        fontFamily: appFontFamily,
         inputDecorationTheme: inputDecorationTheme,
       ),
       darkTheme: ThemeData(
@@ -124,6 +126,7 @@ class _HpCprAppState extends State<HpCprApp> {
         ),
         extensions: const [DueColors.dark],
         useMaterial3: true,
+        fontFamily: appFontFamily,
         inputDecorationTheme: inputDecorationTheme,
       ),
       locale: const Locale('de'),

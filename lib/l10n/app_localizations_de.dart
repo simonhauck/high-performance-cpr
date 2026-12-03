@@ -941,7 +941,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get installChromiumStepAndroid =>
-      'Auf Android: Browsermenü ⋮ öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.';
+      'Auf Android: Browsermenü (drei Punkte) öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.';
 
   @override
   String get installIosTitle => 'Zum Home-Bildschirm hinzufügen';
