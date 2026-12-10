@@ -67,19 +67,7 @@ Because the two channels are signed with different keys, a device cannot switch 
 
 Only the release job signs. Its secrets live in the `github-pages` environment, which only `main` can deploy from, so PR and `main` check runs cannot read them; their APK artifacts stay debug-signed. Switching between a debug-signed and a release-signed APK on a device requires uninstalling first.
 
-Generate the key once, inside `nix develop`:
-
-```bash
-tool/android-signing/generate-keystore.sh
-```
-
-This writes `release.jks` and `key.properties` (with random passwords) to `~/.local/share/high-performance-cpr/android-signing/` and prints the certificate's SHA-256 fingerprint. It refuses to overwrite an existing key. Back up both files in the password manager, then upload them:
-
-```bash
-tool/android-signing/upload-secrets.sh
-```
-
-This sets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`, and `ANDROID_KEY_ALIAS` on the `github-pages` environment. To restore from the backup, put both files back in that directory and run the upload script again. `key.properties` may name the keystore with an optional `storeFile`; without it, Gradle uses `release.jks` next to `key.properties`.
+The upload key (`release.jks` and `key.properties`) is backed up in the password manager and kept locally in `~/.local/share/high-performance-cpr/android-signing/`. It is stored as the secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`, and `ANDROID_KEY_ALIAS` on the `github-pages` environment. `key.properties` may name the keystore with an optional `storeFile`; without it, Gradle uses `release.jks` next to `key.properties`.
 
 The release job passes the secrets explicitly to the `build-apk` and `build-aab` actions with `signing: release`. Each action writes `android/key.properties`, builds, and runs `tool/android-signing/verify-signature.sh`, which fails unless the artifact's certificate SHA-256 matches the keystore's. An empty secret fails the build instead of falling back to the debug key. Without inputs, the actions build debug-signed, as the PR and `main` checks do. To check a local build: `tool/android-signing/verify-signature.sh build/app/outputs/bundle/release/app-release.aab`. Gradle uses `android/key.properties` when it exists and falls back to the debug key otherwise. For a signed local build, link the file:
 
