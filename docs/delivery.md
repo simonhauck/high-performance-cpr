@@ -80,3 +80,9 @@ ln -s ~/.local/share/high-performance-cpr/android-signing/key.properties android
 ## Rollback
 
 Revert the bad commit on `main` and merge a new release PR. The live page stays on the previous release until the new release is published. For the APK, use the previous GitHub Release asset. Play Store rollback will be documented with the Play workflow.
+
+Installed web apps keep running the bad release from their cache after the fix is published. Each one picks up the fix through the normal update flow: at its next start with internet, the browser finds the new service worker, downloads the whole build, and the app offers "Jetzt neu starten" on the start page; without the tap, the fix takes over at the next start after all app windows were closed. Devices that stay offline keep the bad release until they are online again.
+
+The browser checks `service_worker.js` for updates on its own, independent of the app code, so this also works when the bad release breaks the Dart side. Keep the worker's file name and path stable: a renamed worker is never found by clients that still have the old one registered.
+
+If the worker itself is broken (for example it never installs a new version), release a worker that deletes the `hp-cpr-*` caches and unregisters itself. Clients fetch it at their next online start and load the app from the network again; restore the normal worker with the following release.
