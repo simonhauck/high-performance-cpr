@@ -9,8 +9,10 @@ import 'package:high_performance_cpr/features/reanimationsfall/presentation/phas
 import 'package:high_performance_cpr/features/settings/data/disclaimer_store.dart';
 import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
 import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart';
+import 'package:high_performance_cpr/features/update/domain/app_updater.dart';
 
 import 'fake_app_installer.dart';
+import 'fake_app_updater.dart';
 import 'fake_clock.dart';
 import 'fake_vibrator.dart';
 import 'fake_wake_lock.dart';
@@ -68,11 +70,13 @@ Future<void> pumpApp(
   ReanimationsfallStore? appStore,
   DisclaimerStore? disclaimerStore,
   AppInstaller? appInstaller,
+  AppUpdater? appUpdater,
   bool showFirstStartDialogs = true,
 }) async {
   await tester.pumpWidget(
     HpCprApp(
       appInstaller: appInstaller ?? FakeAppInstaller(),
+      appUpdater: appUpdater ?? FakeAppUpdater(),
       showFirstStartDialogs: showFirstStartDialogs,
       key: UniqueKey(),
       clock: clock,

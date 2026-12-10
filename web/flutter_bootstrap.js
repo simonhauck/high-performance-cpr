@@ -8,7 +8,6 @@ _flutter.loader.load({
     // never contacts Google servers; such glyphs then show as placeholders.
     fontFallbackBaseUrl: new URL('font-fallback/', document.baseURI).href,
   },
-  serviceWorkerSettings: {
-    serviceWorkerVersion: {{flutter_service_worker_version}},
-  },
+  // No serviceWorkerSettings: Flutter's worker caches nothing. index.html
+  // registers our own service_worker.js instead.
 });

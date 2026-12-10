@@ -23,13 +23,25 @@ jobs:
         with:
           command: |
             flutter pub get
-            dart format --output=none --set-exit-if-changed lib test
+            dart format --output=none --set-exit-if-changed lib test tool e2e
             flutter analyze
             flutter gen-l10n
             git diff --exit-code -- lib/l10n
 
+      # Runs outside the test shards: the Chrome runner cannot load tool/.
+      - name: Test the build tools
+        uses: ./.github/actions/nix
+        with:
+          command: flutter test tool/test
+
       - name: Build web
         uses: ./.github/actions/build-web
+
+      # Needs the release build, so it runs here instead of in the test shards.
+      - name: Test the offline web app end to end
+        uses: ./.github/actions/nix
+        with:
+          command: flutter test e2e
 
       - name: Upload web build
         uses: actions/upload-artifact@v7

@@ -1775,7 +1775,7 @@ abstract class AppLocalizations {
   /// Text der Anleitungsseite zur Installation
   ///
   /// In de, this message translates to:
-  /// **'Installiert öffnet sich HP-CPR wie eine normale App vom Startbildschirm oder aus dem Programmmenü, in einem eigenen Fenster ohne Browserleiste.'**
+  /// **'Installiert öffnet sich HP-CPR wie eine normale App vom Startbildschirm oder aus dem Programmmenü, in einem eigenen Fenster ohne Browserleiste. Nach dem ersten Öffnen funktioniert sie auch ohne Internetverbindung.'**
   String get tutorialInstallBody;
 
   /// Text der Anleitungsseite zur Installation, solange ein Reanimationsfall läuft
@@ -1783,6 +1783,18 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Die Installation ist nach dem laufenden Reanimationsfall über „App installieren“ im Menü möglich.'**
   String get tutorialInstallActiveCaseBody;
+
+  /// Hinweis, dass eine neue Version der Web-App heruntergeladen ist
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Version verfügbar'**
+  String get updateNoticeMessage;
+
+  /// Aktion des Update-Hinweises, die die App mit der neuen Version neu startet
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt neu starten'**
+  String get updateNoticeAction;
 }
 
 class _AppLocalizationsDelegate

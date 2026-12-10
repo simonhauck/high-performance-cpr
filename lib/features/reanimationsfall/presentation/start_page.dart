@@ -15,6 +15,8 @@ import 'package:high_performance_cpr/features/leitlinienprofil/presentation/leit
 import 'package:high_performance_cpr/features/settings/data/disclaimer_store.dart';
 import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
 import 'package:high_performance_cpr/features/tutorial/presentation/tutorial_page.dart';
+import 'package:high_performance_cpr/features/update/domain/app_updater.dart';
+import 'package:high_performance_cpr/features/update/presentation/update_notice.dart';
 import 'package:high_performance_cpr/l10n/app_localizations.dart';
 import 'package:high_performance_cpr/ui/dialogs/rechtlicher_hinweis_dialog.dart';
 import 'package:high_performance_cpr/ui/layout/page_layout.dart';
@@ -33,6 +35,7 @@ class StartPage extends StatefulWidget {
     required this.vibrator,
     required this.session,
     required this.disclaimerStore,
+    required this.appUpdater,
     required this.showFirstStartDialogs,
   });
 
@@ -42,6 +45,9 @@ class StartPage extends StatefulWidget {
   final Vibrator vibrator;
   final ReanimationsfallSession session;
   final DisclaimerStore disclaimerStore;
+
+  /// Reports a waiting new version of the web app.
+  final AppUpdater appUpdater;
 
   /// Whether the Rechtlicher Hinweis and the Anleitung open automatically on
   /// the first start.
@@ -54,15 +60,27 @@ class StartPage extends StatefulWidget {
 class _StartPageState extends State<StartPage> with WidgetsBindingObserver {
   Reanimationsfall? _activeFall;
   bool _loading = true;
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _updateNotice;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     widget.routes.demoStartRequest.addListener(_startDemoReanimationsfall);
+    widget.appUpdater.addListener(_syncUpdateNotice);
     _loadActive().then((_) {
       if (widget.showFirstStartDialogs) return _showFirstStartDialogs();
     });
+  }
+
+  /// Runs again whenever the start page becomes the visible route, e.g. after
+  /// a case ended on its summary page.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (ModalRoute.isCurrentOf(context) ?? false) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _syncUpdateNotice());
+    }
   }
 
   /// The Rechtlicher Hinweis comes before the Anleitung on the first start.
@@ -75,6 +93,7 @@ class _StartPageState extends State<StartPage> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     widget.routes.demoStartRequest.removeListener(_startDemoReanimationsfall);
+    widget.appUpdater.removeListener(_syncUpdateNotice);
     super.dispose();
   }
 
@@ -129,9 +148,36 @@ class _StartPageState extends State<StartPage> with WidgetsBindingObserver {
       _activeFall = fall;
       _loading = false;
     });
+    _syncUpdateNotice();
+  }
+
+  /// Offers a waiting new version on the visible start page. Restarting would
+  /// interrupt a Reanimationsfall, so the notice never shows while one is
+  /// active; it comes back on every start and resume until the update.
+  void _syncUpdateNotice() {
+    if (!mounted) return;
+    final allowed =
+        !_loading && _activeFall == null && widget.appUpdater.isUpdateReady;
+    if (!allowed) return _hideUpdateNotice();
+    if (_updateNotice != null) return;
+    if (!(ModalRoute.isCurrentOf(context) ?? true)) return;
+
+    final notice = showUpdateNotice(context, widget.appUpdater);
+    _updateNotice = notice;
+    notice.closed.then((_) {
+      if (identical(_updateNotice, notice)) _updateNotice = null;
+    });
+  }
+
+  void _hideUpdateNotice() {
+    if (_updateNotice == null) return;
+    _updateNotice = null;
+    // Clears queued SnackBars too; closing a queued one directly would fail.
+    ScaffoldMessenger.of(context).clearSnackBars();
   }
 
   Future<void> _openReanimationsfall(Reanimationsfall reanimationsfall) async {
+    _hideUpdateNotice();
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => ReanimationsfallPage(

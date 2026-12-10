@@ -1,5 +1,5 @@
 name: Build web release
-description: Build the Flutter web release for GitHub Pages and verify the app license is bundled. Requires Nix to be installed.
+description: Build the Flutter web release for GitHub Pages, generate its offline service worker, and verify the app license is bundled. Requires Nix to be installed.
 
 runs:
   using: composite
@@ -10,10 +10,7 @@ runs:
         command: |
           base_href="/${GITHUB_REPOSITORY#*/}/"
           flutter build web --release --no-web-resources-cdn --base-href "$base_href"
-
-    - name: Verify CanvasKit is self-hosted
-      shell: bash
-      run: grep -q '"useLocalCanvasKit":true' build/web/flutter_bootstrap.js
+          dart run tool/web/generate_service_worker.dart build/web
 
     - name: Verify app license is bundled
       shell: bash

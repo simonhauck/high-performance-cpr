@@ -1336,12 +1336,20 @@
   "@tutorialInstallTitle": {
     "description": "Titel der Anleitungsseite zur Installation"
   },
-  "tutorialInstallBody": "Installiert öffnet sich HP-CPR wie eine normale App vom Startbildschirm oder aus dem Programmmenü, in einem eigenen Fenster ohne Browserleiste.",
+  "tutorialInstallBody": "Installiert öffnet sich HP-CPR wie eine normale App vom Startbildschirm oder aus dem Programmmenü, in einem eigenen Fenster ohne Browserleiste. Nach dem ersten Öffnen funktioniert sie auch ohne Internetverbindung.",
   "@tutorialInstallBody": {
     "description": "Text der Anleitungsseite zur Installation"
   },
   "tutorialInstallActiveCaseBody": "Die Installation ist nach dem laufenden Reanimationsfall über „App installieren“ im Menü möglich.",
   "@tutorialInstallActiveCaseBody": {
     "description": "Text der Anleitungsseite zur Installation, solange ein Reanimationsfall läuft"
+  },
+  "updateNoticeMessage": "Neue Version verfügbar",
+  "@updateNoticeMessage": {
+    "description": "Hinweis, dass eine neue Version der Web-App heruntergeladen ist"
+  },
+  "updateNoticeAction": "Jetzt neu starten",
+  "@updateNoticeAction": {
+    "description": "Aktion des Update-Hinweises, die die App mit der neuen Version neu startet"
   }
 }

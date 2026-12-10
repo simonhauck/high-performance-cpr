@@ -6,6 +6,7 @@ import 'package:high_performance_cpr/features/settings/domain/app_settings.dart'
 import 'package:high_performance_cpr/features/reanimationsfall/domain/reanimationsfall.dart';
 
 import '../../../support/app_harness.dart';
+import '../../../support/fake_app_updater.dart';
 
 void main() {
   setUpAppHarness();
@@ -275,5 +276,104 @@ void main() {
     expect(find.text('Rechtlicher Hinweis'), findsNothing);
     expect(find.widgetWithText(FilledButton, 'Jetzt starten'), findsOneWidget);
     expect(await disclaimerStore.isAcknowledged(), isFalse);
+  });
+
+  group('Update-Hinweis', () {
+    const notice = 'Neue Version verfügbar';
+    const action = 'Jetzt neu starten';
+
+    testWidgets('shows on the start page when a new version is waiting', (
+      tester,
+    ) async {
+      await pumpApp(tester, appUpdater: FakeAppUpdater(isUpdateReady: true));
+
+      expect(find.text(notice), findsOneWidget);
+      expect(find.widgetWithText(SnackBarAction, action), findsOneWidget);
+    });
+
+    testWidgets('shows when a new version arrives on the start page', (
+      tester,
+    ) async {
+      final updater = FakeAppUpdater();
+      await pumpApp(tester, appUpdater: updater);
+      expect(find.text(notice), findsNothing);
+
+      updater.isUpdateReady = true;
+      await tester.pumpAndSettle();
+
+      expect(find.text(notice), findsOneWidget);
+    });
+
+    testWidgets('the action applies the update', (tester) async {
+      final updater = FakeAppUpdater(isUpdateReady: true);
+      await pumpApp(tester, appUpdater: updater);
+
+      await tester.tap(find.text(action));
+      await tester.pumpAndSettle();
+
+      expect(updater.applyCount, 1);
+    });
+
+    testWidgets('hides when a Reanimationsfall starts', (tester) async {
+      await pumpApp(tester, appUpdater: FakeAppUpdater(isUpdateReady: true));
+      expect(find.text(notice), findsOneWidget);
+
+      await startNow(tester);
+
+      expect(find.text(notice), findsNothing);
+    });
+
+    testWidgets('waits during a running Reanimationsfall until it is over', (
+      tester,
+    ) async {
+      final updater = FakeAppUpdater();
+      await pumpApp(tester, appUpdater: updater);
+      await startNow(tester);
+
+      updater.isUpdateReady = true;
+      await tester.pumpAndSettle();
+      expect(find.text(notice), findsNothing);
+
+      await openEndCaseDialog(tester);
+      await tester.tap(find.text('Abbruch'));
+      await tester.pumpAndSettle();
+      expect(find.text('Zusammenfassung'), findsOneWidget);
+      expect(find.text(notice), findsNothing);
+
+      await tester.tap(
+        find
+            .descendant(
+              of: find.byType(AppBar),
+              matching: find.byType(BackButton),
+            )
+            .hitTestable(),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text(notice), findsOneWidget);
+    });
+
+    testWidgets('does not show while a Reanimationsfall is active', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await startNow(tester);
+      await pumpApp(tester, appUpdater: FakeAppUpdater(isUpdateReady: true));
+
+      expect(find.text('Aktiver Reanimationsfall'), findsOneWidget);
+      expect(find.text(notice), findsNothing);
+    });
+
+    testWidgets('comes back on resume after it was closed', (tester) async {
+      await pumpApp(tester, appUpdater: FakeAppUpdater(isUpdateReady: true));
+
+      await tester.tap(find.byIcon(Icons.close));
+      await tester.pumpAndSettle();
+      expect(find.text(notice), findsNothing);
+
+      await resumeApp(tester);
+
+      expect(find.text(notice), findsOneWidget);
+    });
   });
 }
