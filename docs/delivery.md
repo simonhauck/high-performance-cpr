@@ -8,12 +8,13 @@ The public web app is available at <https://simonhauck.github.io/high-performanc
 
 Every pull request runs the same checks in CI:
 
-- `dart format --output=none --set-exit-if-changed lib test tool`
+- `dart format --output=none --set-exit-if-changed lib test tool e2e`
 - `flutter analyze`
 - `flutter test`
 - `flutter test --platform chrome`
 - `flutter gen-l10n` plus a diff check on `lib/l10n`
 - `flutter build web --release --no-web-resources-cdn` (CanvasKit is self-hosted; the web app must not load resources from Google hosts), followed by `dart run tool/web/generate_service_worker.dart`, which fails if a core file is missing (see [Offline web app](development.md#offline-web-app))
+- `flutter test e2e` on that build: the end-to-end test of the offline web app in headless Chromium (see [`testing.md`](testing.md#end-to-end-test-of-the-web-app))
 - `flutter build apk --release`
 - `flutter build appbundle --release`
 - Conventional PR title and exactly one type label

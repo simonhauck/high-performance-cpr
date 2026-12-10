@@ -89,7 +89,7 @@ Under WSL2, the USB device may first need to be passed through to the distributi
 Run these before opening a pull request; CI runs the same checks:
 
 ```bash
-dart format --output=none --set-exit-if-changed lib test tool
+dart format --output=none --set-exit-if-changed lib test tool e2e
 flutter analyze
 flutter test
 flutter test --platform chrome
@@ -132,6 +132,15 @@ nix shell nixpkgs#python3 --command python3 -m http.server 8080 --directory /tmp
 # open http://localhost:8080/high-performance-cpr/, reload once, then go offline in DevTools
 ```
 
+The end-to-end test in `e2e/` checks the offline promise in a real headless Chromium. It needs a release build with the Pages base path and `CHROME_EXECUTABLE` from the dev shell, so plain `flutter test` does not run it:
+
+```bash
+flutter build web --release --no-web-resources-cdn --base-href /high-performance-cpr/
+flutter test e2e   # HP_WEB_BUILD=<dir> tests another build directory
+```
+
+See [`testing.md`](testing.md#end-to-end-test-of-the-web-app) for what it covers.
+
 ## Localization
 
 The interface is pinned to German (`Locale('de')` in `lib/app.dart`). All visible text lives in `lib/l10n/app_de.arb`; new text belongs there as well. Regenerate the Dart files after changing it:
@@ -155,6 +164,7 @@ lib/
 ├── ui/                       # cross-feature UI: layout tokens, navigation, theme, dialogs
 └── l10n/                     # German ARB file and generated localizations
 test/                         # mirrors lib/; fakes and helpers under test/support/ (see docs/testing.md)
+e2e/                          # end-to-end test of the web release build in headless Chromium
 tool/                         # build tools (service worker generator, legal pages, signing checks)
 android/, web/                # platform targets
 flake.nix                     # Nix dev shell
