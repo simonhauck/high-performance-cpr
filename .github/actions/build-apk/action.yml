@@ -51,7 +51,7 @@ runs:
       uses: ./.github/actions/nix
       with:
         flake: .#android
-        command: flutter build apk --release
+        command: just apk-release
 
     - name: Verify APK signature
       if: inputs.signing == 'release'

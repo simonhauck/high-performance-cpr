@@ -23,25 +23,21 @@ jobs:
         with:
           command: |
             flutter pub get
-            dart format --output=none --set-exit-if-changed lib test tool e2e
-            flutter analyze
-            flutter gen-l10n
+            just format-check analyze l10n
             git diff --exit-code -- lib/l10n
 
       # Runs outside the test shards: the Chrome runner cannot load tool/.
       - name: Test the build tools
         uses: ./.github/actions/nix
         with:
-          command: flutter test tool/test
+          command: just test-tool
 
-      - name: Build web
+      # The end-to-end test needs the release build, so it runs here instead
+      # of in the test shards.
+      - name: Build web and test it end to end
         uses: ./.github/actions/build-web
-
-      # Needs the release build, so it runs here instead of in the test shards.
-      - name: Test the offline web app end to end
-        uses: ./.github/actions/nix
         with:
-          command: flutter test e2e
+          test-e2e: true
 
       - name: Upload web build
         uses: actions/upload-artifact@v7
@@ -91,7 +87,7 @@ jobs:
         uses: ./.github/actions/nix
         with:
           command: |
-            flutter test ${{ matrix.platform == 'chrome' && '--platform chrome' || '' }} --total-shards ${{ matrix.total-shards }} --shard-index ${{ matrix.shard-index }}
+            just ${{ matrix.platform == 'chrome' && 'test-web' || 'test' }} --total-shards ${{ matrix.total-shards }} --shard-index ${{ matrix.shard-index }}
 
   tests-passed:
     name: Tests passed

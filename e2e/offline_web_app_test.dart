@@ -1,9 +1,8 @@
 // End-to-end tests of the offline web app in a real Chromium.
 //
-// They need a release web build, so `flutter test` does not run them. Run:
-//
-//   flutter build web --release --no-web-resources-cdn --base-href /high-performance-cpr/
-//   flutter test e2e
+// They need a release web build, so `flutter test` does not run them. Run
+// `just e2e-web`, which builds the web release and then runs
+// `flutter test e2e`.
 //
 // HP_WEB_BUILD points at another build directory (default: build/web).
 @Timeout(Duration(minutes: 2))
@@ -15,8 +14,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:puppeteer/puppeteer.dart';
 
 import '../tool/web/generate_service_worker.dart';
+import '../tool/web/pages_server.dart';
 import 'support/app_browser.dart';
-import 'support/pages_server.dart';
 
 /// Appended to main.dart.js to publish a second version of the build.
 const _secondReleaseMarker = '// e2e: second release';
@@ -35,11 +34,7 @@ void main() {
     );
     final index = File('${build.path}/index.html');
     if (!index.existsSync()) {
-      fail(
-        'No web build in ${build.path}. Run '
-        "'flutter build web --release --no-web-resources-cdn "
-        "--base-href /high-performance-cpr/' first.",
-      );
+      fail("No web build in ${build.path}. Run 'just web' first.");
     }
     _basePath = RegExp(r'<base href="([^"]+)"')
         .firstMatch(index.readAsStringSync())![1]!;
