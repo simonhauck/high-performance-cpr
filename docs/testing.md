@@ -21,6 +21,7 @@ Beside the mirrored tests there are:
 
 - `test/app_test.dart`: a few flows through the whole app (first start, navigation, one case from start to summary).
 - `test/support/`: shared helpers and fakes.
+- `test/tool/`: unit tests of the Dart build tools under `tool/`, such as the service worker generator. They run on the VM only. The Chrome test runner compiles every file under `test/` but cannot load files outside it, so such a test file is marked `@TestOn('vm')` and imports its cases conditionally, with `test/support/no_tests.dart` as the web stand-in.
 
 ## Layers
 

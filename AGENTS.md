@@ -17,7 +17,7 @@ nix develop --command flutter <command>
 Quality checks before wrapping up:
 
 ```bash
-dart format --output=none --set-exit-if-changed lib test
+dart format --output=none --set-exit-if-changed lib test tool
 flutter analyze
 flutter test
 flutter test --platform chrome

@@ -23,6 +23,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  crypto: ^3.0.8
 
 dependency_overrides:
   # shared_preferences_android 2.5.x pulls jni, whose Android CMake build needs

@@ -1,4 +1,4 @@
-// Service worker of the HP-CPR web app. tool/web/generate_service_worker.sh
+// Service worker of the HP-CPR web app. tool/web/generate_service_worker.dart
 // fills in the cache version and the precache list after `flutter build web`
 // and writes the result to build/web/service_worker.js.
 //
