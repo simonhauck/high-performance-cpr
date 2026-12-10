@@ -35,7 +35,7 @@ Many existing presentation tests still drive the whole app through `pumpApp`, be
 ## Fakes and helpers in `test/support/`
 
 - `FakeClock`: controllable wall-clock and monotonic time. `advance` moves both; `advanceWallClockOnly` models a device clock jump.
-- `FakeVibrator`: counts `vibrate` calls and reports a configurable system haptics setting.
+- `FakeVibrator`: counts `vibrate` calls and reports a configurable `supported` flag.
 - `FakeWakeLock`: records whether the wake lock is enabled and how often it was toggled.
 - `app_harness.dart`: `setUpAppHarness` creates fresh fakes and an in-memory store before every test; `pumpApp`, `openDrawer`, `selectFromDrawer`, `startNow`, `openActions`, and the other flow helpers drive the app.
 - `medikament_finders.dart`: finders for the two medication cards.

@@ -31,6 +31,7 @@
             platformToolsVersion = "latest";
             buildToolsVersions = [ "36.0.0" ];
             platformVersions = [
+              "34"
               "35"
               "36"
             ];

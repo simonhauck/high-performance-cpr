@@ -694,11 +694,11 @@ abstract class AppLocalizations {
   /// **'Vibration bei fälligen Aktionen'**
   String get settingsVibrationDescription;
 
-  /// Hinweis, wenn die Vibration in der App an, das haptische Feedback des Geräts aber aus ist
+  /// Hinweis, wenn die Vibration in der App an ist, das Gerät oder der Browser sie aber nicht unterstützt
   ///
   /// In de, this message translates to:
-  /// **'Das haptische Feedback ist in den Systemeinstellungen des Geräts ausgeschaltet. Solange es aus ist, vibriert die App nicht.'**
-  String get settingsVibrationSystemHapticsOff;
+  /// **'Dieses Gerät oder dieser Browser unterstützt keine Vibration.'**
+  String get settingsVibrationUnsupported;
 
   /// Tooltip der Menü-Schaltfläche
   ///

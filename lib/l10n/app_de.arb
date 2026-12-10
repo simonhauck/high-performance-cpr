@@ -443,9 +443,9 @@
   "@settingsVibrationDescription": {
     "description": "Erklärung der Vibrationseinstellung"
   },
-  "settingsVibrationSystemHapticsOff": "Das haptische Feedback ist in den Systemeinstellungen des Geräts ausgeschaltet. Solange es aus ist, vibriert die App nicht.",
-  "@settingsVibrationSystemHapticsOff": {
-    "description": "Hinweis, wenn die Vibration in der App an, das haptische Feedback des Geräts aber aus ist"
+  "settingsVibrationUnsupported": "Dieses Gerät oder dieser Browser unterstützt keine Vibration.",
+  "@settingsVibrationUnsupported": {
+    "description": "Hinweis, wenn die Vibration in der App an ist, das Gerät oder der Browser sie aber nicht unterstützt"
   },
   "menuOpenTooltip": "Menü öffnen",
   "@menuOpenTooltip": {

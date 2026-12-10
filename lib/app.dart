@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:high_performance_cpr/core/clock.dart';
 import 'package:high_performance_cpr/core/vibrator.dart';
+import 'package:high_performance_cpr/core/vibrator_factory.dart';
 import 'package:high_performance_cpr/core/wake_lock.dart';
 import 'package:high_performance_cpr/features/installation/data/app_installer_factory.dart';
 import 'package:high_performance_cpr/features/installation/domain/app_installer.dart';
@@ -40,7 +41,7 @@ class HpCprApp extends StatefulWidget {
   /// Injectable for tests; defaults to the platform wake lock.
   final WakeLock? wakeLock;
 
-  /// Injectable for tests; defaults to the platform haptic feedback.
+  /// Injectable for tests; defaults to the platform vibrator.
   final Vibrator? vibrator;
 
   /// Injectable for tests; defaults to the local preferences store.
@@ -65,7 +66,7 @@ class _HpCprAppState extends State<HpCprApp> {
   late final AppClock _clock = widget.clock ?? SystemClock();
   late final WakeLock _wakeLock =
       widget.wakeLock ?? const WakelockPlusWakeLock();
-  late final Vibrator _vibrator = widget.vibrator ?? const HapticVibrator();
+  late final Vibrator _vibrator = widget.vibrator ?? createVibrator();
   late final AppSettings _settings = widget.settings ?? AppSettings();
   late final bool _ownsSettings = widget.settings == null;
   late final ReanimationsfallStore _store =

@@ -28,33 +28,19 @@ class SettingsPage extends StatefulWidget {
   State<SettingsPage> createState() => _SettingsPageState();
 }
 
-class _SettingsPageState extends State<SettingsPage>
-    with WidgetsBindingObserver {
-  /// Null while unknown or on platforms that cannot report it.
-  bool? _systemHapticsEnabled;
+class _SettingsPageState extends State<SettingsPage> {
+  /// Null while unknown.
+  bool? _vibrationSupported;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    unawaited(_checkSystemHaptics());
+    unawaited(_checkVibrationSupport());
   }
 
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    // The Zeitnehmer may have changed the system setting in the meantime.
-    if (state == AppLifecycleState.resumed) unawaited(_checkSystemHaptics());
-  }
-
-  Future<void> _checkSystemHaptics() async {
-    final enabled = await widget.vibrator.isSystemHapticsEnabled();
-    if (mounted) setState(() => _systemHapticsEnabled = enabled);
+  Future<void> _checkVibrationSupport() async {
+    final supported = await widget.vibrator.isSupported();
+    if (mounted) setState(() => _vibrationSupported = supported);
   }
 
   @override
@@ -116,7 +102,7 @@ class _SettingsPageState extends State<SettingsPage>
               value: settings.vibrationEnabled,
               onChanged: (value) => settings.vibrationEnabled = value,
             ),
-            if (settings.vibrationEnabled && _systemHapticsEnabled == false)
+            if (settings.vibrationEnabled && _vibrationSupported == false)
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -128,7 +114,7 @@ class _SettingsPageState extends State<SettingsPage>
                   const SizedBox(width: PageLayout.space8),
                   Expanded(
                     child: Text(
-                      l10n.settingsVibrationSystemHapticsOff,
+                      l10n.settingsVibrationUnsupported,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.colorScheme.error,
                       ),

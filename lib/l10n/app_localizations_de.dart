@@ -335,8 +335,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsVibrationDescription => 'Vibration bei fälligen Aktionen';
 
   @override
-  String get settingsVibrationSystemHapticsOff =>
-      'Das haptische Feedback ist in den Systemeinstellungen des Geräts ausgeschaltet. Solange es aus ist, vibriert die App nicht.';
+  String get settingsVibrationUnsupported =>
+      'Dieses Gerät oder dieser Browser unterstützt keine Vibration.';
 
   @override
   String get menuOpenTooltip => 'Menü öffnen';
