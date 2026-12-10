@@ -29,7 +29,6 @@ The script needs Nix (it runs pandoc via `nix shell nixpkgs#pandoc`) and uses
 ## Public URLs
 
 - Datenschutzerklärung: <https://simonhauck.github.io/high-performance-cpr/datenschutz.html>
-- `datenschutz-app.html` is a hand-written redirect to `datenschutz.html`, kept because the Google Play listing links to it. `build_pages.sh` does not generate it
 - Impressum: <https://simonhauck.github.io/high-performance-cpr/impressum.html>
 
 GitHub Pages serves the latest GitHub Release, so the pages are live after the
