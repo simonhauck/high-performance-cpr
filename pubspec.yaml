@@ -36,6 +36,15 @@ flutter:
   assets:
     - assets/branding/app_icon.png
     - assets/branding/app_icon_foreground.png
-    - assets/legal/datenschutz_web.md
-    - assets/legal/datenschutz_app.md
+    - assets/legal/datenschutz.md
     - assets/legal/impressum.md
+    - assets/fonts/Roboto_LICENSE.txt
+  fonts:
+    # Bundled so the web app needs no font download from Google servers.
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700

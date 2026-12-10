@@ -1308,7 +1308,7 @@
   "@installChromiumStepComputer": {
     "description": "Schritt der manuellen Installation am Computer"
   },
-  "installChromiumStepAndroid": "Auf Android: Browsermenü ⋮ öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.",
+  "installChromiumStepAndroid": "Auf Android: Browsermenü (drei Punkte) öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.",
   "@installChromiumStepAndroid": {
     "description": "Schritt der manuellen Installation auf Android"
   },

@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -9,8 +8,7 @@ import 'package:high_performance_cpr/ui/layout/content_page_scaffold.dart';
 import 'package:high_performance_cpr/ui/layout/page_layout.dart';
 import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 
-const datenschutzWebAsset = 'assets/legal/datenschutz_web.md';
-const datenschutzAppAsset = 'assets/legal/datenschutz_app.md';
+const datenschutzAsset = 'assets/legal/datenschutz.md';
 
 /// Opens an external link of the Datenschutzerklärung.
 typedef DatenschutzLinkOpener = Future<void> Function(Uri uri);
@@ -20,32 +18,26 @@ Future<void> openLegalLinkExternally(Uri uri) =>
 
 /// The Datenschutzerklärung, loaded from the bundled asset so it works offline.
 ///
-/// The web app and the Android app show different variants.
+/// The web app and the Android app show the same text.
 class DatenschutzPage extends StatelessWidget {
   const DatenschutzPage({
     super.key,
     required this.routes,
-    bool? isWeb,
     this.linkOpener = openLegalLinkExternally,
-  }) : isWeb = isWeb ?? kIsWeb;
+  });
 
   final AppRoutes routes;
-
-  /// Whether to show the web variant. Defaults to the running platform.
-  final bool isWeb;
   final DatenschutzLinkOpener linkOpener;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final asset = isWeb ? datenschutzWebAsset : datenschutzAppAsset;
 
     return ContentPageScaffold.builder(
       title: l10n.datenschutzTitle,
       routes: routes,
       bodyBuilder: (context) => LegalDocumentBody(
-        key: ValueKey(asset),
-        asset: asset,
+        asset: datenschutzAsset,
         loadErrorText: l10n.datenschutzLoadError,
         bundle: DefaultAssetBundle.of(context),
         linkOpener: linkOpener,

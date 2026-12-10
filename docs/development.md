@@ -98,8 +98,9 @@ flutter test --platform chrome
 ## Builds
 
 ```bash
-# Web release, output under build/web
-flutter build web --release
+# Web release, output under build/web. CanvasKit is served from the build and the
+# UI font (Roboto) is bundled, so the web app never contacts Google servers.
+flutter build web --release --no-web-resources-cdn
 
 # Android APKs, output under build/app/outputs/flutter-apk/
 flutter build apk --debug

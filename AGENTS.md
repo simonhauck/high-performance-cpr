@@ -26,7 +26,7 @@ flutter test --platform chrome
 Builds:
 
 ```bash
-flutter build web --release
+flutter build web --release --no-web-resources-cdn
 flutter build apk --debug
 flutter build apk --release
 flutter build appbundle --release
