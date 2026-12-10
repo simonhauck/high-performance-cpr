@@ -27,8 +27,16 @@ runs:
           assets/assets/fonts/Roboto-Regular.ttf; do
           grep -qF "\"$file\"" "$worker" || { echo "$worker does not precache $file" >&2; exit 1; }
         done
-        ! grep -q '__HP_' "$worker"
-        ! grep -q 'serviceWorkerSettings' build/web/flutter_bootstrap.js
+        if grep -q '__HP_' "$worker"; then
+          echo "$worker still contains template placeholders" >&2
+          exit 1
+        fi
+        # Check the template, not the build: the build inlines Flutter's loader,
+        # which names serviceWorkerSettings itself. Comment lines may mention it.
+        if grep -v '^[[:space:]]*//' web/flutter_bootstrap.js | grep -q 'serviceWorkerSettings'; then
+          echo "web/flutter_bootstrap.js passes serviceWorkerSettings to Flutter's loader" >&2
+          exit 1
+        fi
 
     - name: Verify app license is bundled
       shell: bash
