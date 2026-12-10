@@ -6,7 +6,7 @@
 //   flutter test e2e
 //
 // HP_WEB_BUILD points at another build directory (default: build/web).
-@Timeout(Duration(minutes: 5))
+@Timeout(Duration(minutes: 2))
 library;
 
 import 'dart:io';

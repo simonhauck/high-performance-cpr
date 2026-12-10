@@ -3,8 +3,9 @@ import 'dart:io';
 import 'package:puppeteer/puppeteer.dart';
 
 /// How long the browser may take for one step, such as a load or an update.
-/// Generous, because a cold CI runner downloads and compiles about 22 MB.
-const stepTimeout = Duration(seconds: 90);
+/// A whole test, including the first load on a cold CI runner, took under
+/// 10 s in CI; this leaves at least three times that for a single step.
+const stepTimeout = Duration(seconds: 30);
 
 final _polling = Polling.interval(const Duration(milliseconds: 100));
 
