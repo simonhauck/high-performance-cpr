@@ -8,12 +8,13 @@ class PagesServer {
   }
 
   /// Starts serving [root] under [basePath], for example
-  /// `/high-performance-cpr/`, on a free local port.
+  /// `/high-performance-cpr/`, on [port] (by default a free local port).
   static Future<PagesServer> start({
     required Directory root,
     required String basePath,
+    int port = 0,
   }) async {
-    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, port);
     return PagesServer._(server, basePath, root);
   }
 

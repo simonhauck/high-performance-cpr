@@ -61,6 +61,7 @@
             git
             curl
             jq
+            just
             ripgrep
             unzip
             zip

@@ -13,6 +13,7 @@ How to set up the development environment, run the app, and check your changes. 
 All required tools are provided by the Nix flake:
 
 - Flutter and Dart (see `flake.lock` for the exact version)
+- [`just`](https://github.com/casey/just), the entry point for builds and checks
 - JDK 21
 - Android SDK 35 and 36, Build-Tools 36.0.0, NDK 28.2, and CMake
 - Chromium for web development
@@ -30,7 +31,7 @@ flutter doctor -v
 
 With direnv, a one-time `direnv allow` is enough; the dev shell is then activated automatically.
 
-`nix develop` also points git at the hooks in `.githooks`. The pre-push hook runs format, analyze, the VM tests, and the tool tests. Bypass it only deliberately with `git push --no-verify`. Without the dev shell, enable the hooks once with:
+`nix develop` also points git at the hooks in `.githooks`. The pre-push hook runs `just check`: format check, analyze, the VM tests, and the tool tests. Bypass it only deliberately with `git push --no-verify`. Without the dev shell, enable the hooks once with:
 
 ```bash
 git config core.hooksPath .githooks
@@ -84,70 +85,48 @@ adb devices
 
 Under WSL2, the USB device may first need to be passed through to the distribution with `usbipd-win`.
 
-## Quality checks
+## Builds and checks
 
-Run these before opening a pull request; CI runs the same checks:
-
-```bash
-dart format --output=none --set-exit-if-changed lib test tool e2e
-flutter analyze
-flutter test
-flutter test --platform chrome
-flutter test tool/test   # unit tests of the build tools under tool/
-```
-
-## Builds
+Every build and check is a recipe in the `justfile` at the repo root. CI and the pre-push hook call the same recipes, so a local build matches the published one. `just --list` shows every recipe with a one-line description:
 
 ```bash
-# Web release, output under build/web. CanvasKit is served from the build and the
-# UI font (Roboto) is bundled, so the web app never contacts Google servers.
-flutter build web --release --no-web-resources-cdn
-# Then generate the offline service worker (build/web/service_worker.js):
-dart run tool/web/generate_service_worker.dart
-
-# Android APKs, output under build/app/outputs/flutter-apk/
-flutter build apk --debug
-flutter build apk --release # debug-signed unless android/key.properties exists (see delivery.md)
-
-# Android App Bundle for Google Play, output under build/app/outputs/bundle/release/
-flutter build appbundle --release # same signing rule as the release APK
+just --list
 ```
+
+Before opening a pull request, run `just check` and `just test-web`; CI runs the same recipes (see [`delivery.md`](delivery.md#pull-requests)). `just test` and `just test-web` pass extra arguments to `flutter test`, so one file, one folder, or one test by name can run:
+
+```bash
+just test test/ui/layout/page_layout_test.dart
+just test --name "keeps landscape phones compact and side by side"
+just test-web test/features
+```
+
+Where the builds end up:
+
+- `just web`: `build/web`, built exactly as for GitHub Pages. CanvasKit is served from the build and the UI font (Roboto) is bundled, so the web app never contacts Google servers; the offline service worker is generated into `build/web/service_worker.js`. `just web /` builds for the server root instead of the Pages base path.
+- `just apk-debug`, `just apk-release`: `build/app/outputs/flutter-apk/`. The release APK is debug-signed unless `android/key.properties` exists (see [Android signing](delivery.md#android-signing)).
+- `just aab`: `build/app/outputs/bundle/release/`, with the same signing rule as the release APK.
 
 ### Offline web app
 
 The web app caches itself through its own service worker, so it starts without the network after the first load. `web/index.html` registers `service_worker.js`; `web/flutter_bootstrap.js` deliberately passes no `serviceWorkerSettings`, because Flutter's own `flutter_service_worker.js` caches nothing.
 
-`tool/web/generate_service_worker.dart` turns the template `tool/web/service_worker.js` into `build/web/service_worker.js`. It lists the build files as the precache list (without debug symbols and the renderers of a `--wasm` build) and derives the cache name `hp-cpr-<content hash>` from them, so every changed build gets a new cache. It fails if a core file is missing. The rules live as pure functions in `tool/web/service_worker_generator.dart` and are unit-tested in `tool/test/web/` (`flutter test tool/test`).
+`tool/web/generate_service_worker.dart` turns the template `tool/web/service_worker.js` into `build/web/service_worker.js`. It lists the build files as the precache list (without debug symbols and the renderers of a `--wasm` build) and derives the cache name `hp-cpr-<content hash>` from them, so every changed build gets a new cache. It fails if a core file is missing. The rules live as pure functions in `tool/web/service_worker_generator.dart` and are unit-tested in `tool/test/web/` (`just test-tool`).
 
 - The worker serves the app shell and all build files cache-first; `font-fallback/…` requests get an immediate 404 and are never cached.
 - A new version downloads completely into its own cache in the background (bypassing the HTTP cache) and waits. The start page then shows "Neue Version verfügbar" with "Jetzt neu starten", but never while a Reanimationsfall is active. Without the tap, the new version takes over once all app windows are closed. Old caches are deleted when it activates.
 - `flutter run` has no service worker; the registration fails silently and the app works online only.
 
-To try it locally, serve the release build under the Pages base path, for example:
+To try it locally, `just serve-web` builds the release and serves it the way GitHub Pages does (`tool/web/serve_web.dart`). Open <http://localhost:8080/high-performance-cpr/>, reload once, then go offline in DevTools. `just serve-web 9000` uses another port.
 
-```bash
-flutter build web --release --no-web-resources-cdn --base-href /high-performance-cpr/
-dart run tool/web/generate_service_worker.dart
-mkdir -p /tmp/hp-cpr-pages && ln -sfn "$PWD/build/web" /tmp/hp-cpr-pages/high-performance-cpr
-nix shell nixpkgs#python3 --command python3 -m http.server 8080 --directory /tmp/hp-cpr-pages
-# open http://localhost:8080/high-performance-cpr/, reload once, then go offline in DevTools
-```
-
-The end-to-end test in `e2e/` checks the offline promise in a real headless Chromium. It needs a release build with the Pages base path and `CHROME_EXECUTABLE` from the dev shell, so plain `flutter test` does not run it:
-
-```bash
-flutter build web --release --no-web-resources-cdn --base-href /high-performance-cpr/
-flutter test e2e   # HP_WEB_BUILD=<dir> tests another build directory
-```
-
-See [`testing.md`](testing.md#end-to-end-test-of-the-web-app) for what it covers.
+The end-to-end test in `e2e/` checks the offline promise in a real headless Chromium. It needs a release build and `CHROME_EXECUTABLE` from the dev shell, so `just test` does not run it; `just e2e-web` builds the web release and then runs it. See [`testing.md`](testing.md#end-to-end-test-of-the-web-app) for what it covers.
 
 ## Localization
 
 The interface is pinned to German (`Locale('de')` in `lib/app.dart`). All visible text lives in `lib/l10n/app_de.arb`; new text belongs there as well. Regenerate the Dart files after changing it:
 
 ```bash
-flutter gen-l10n
+just l10n
 ```
 
 The generated files under `lib/l10n/` are versioned. If more languages are added later, add a corresponding ARB file and remove the fixed locale in `lib/app.dart`.
@@ -169,6 +148,7 @@ e2e/                          # end-to-end test of the web release build in head
 tool/                         # build tools (service worker generator, legal pages, signing checks); their tests under tool/test/
 android/, web/                # platform targets
 flake.nix                     # Nix dev shell
+justfile                      # recipes for every build and check (just --list)
 ```
 
 Tests follow the same layout; see [`testing.md`](testing.md). Domain nouns keep their German term in code identifiers (see [ADR 0001](adr/0001-german-domain-terms-in-code.md)). Layout geometry lives in `lib/ui/layout/page_layout.dart`. [`AGENTS.md`](../AGENTS.md) has the full set of code conventions.

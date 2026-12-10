@@ -6,32 +6,25 @@ Flutter companion app for the High-Performance CPR standard. The app supports th
 
 ## Commands
 
-Human-facing setup and delivery docs live in `docs/development.md` (dev shell, running, builds, project structure, MCP) and `docs/delivery.md` (CI checks, releases, rollback). Keep them in sync when commands or workflows change.
+Every build and check is a recipe in the `justfile` at the repo root; `just --list` is the reference. CI (composite actions in `.github/actions/`, `.github/workflows/checks.yml`) and the pre-push hook call the same recipes. Add or change a command in the `justfile`, not in CI or the docs. Keep recipes plain command lists; logic belongs in Dart under `tool/`.
+
+Human-facing setup and delivery docs live in `docs/development.md` (dev shell, running, builds, project structure, MCP) and `docs/delivery.md` (CI checks, releases, rollback). Keep them in sync when recipes or workflows change.
 
 If the environment is not already active via `nix develop` or direnv:
 
 ```bash
-nix develop --command flutter <command>
+nix develop --command just <recipe>
 ```
 
 Quality checks before wrapping up:
 
 ```bash
-dart format --output=none --set-exit-if-changed lib test tool e2e
-flutter analyze
-flutter test
-flutter test --platform chrome
-flutter test tool/test
+just check      # format check, analyze, VM tests, tool tests
+just test-web   # tests on Chrome
+just e2e-web    # when the web build or the offline behaviour changed
 ```
 
-Builds:
-
-```bash
-flutter build web --release --no-web-resources-cdn
-flutter build apk --debug
-flutter build apk --release
-flutter build appbundle --release
-```
+`just test` and `just test-web` pass extra arguments to `flutter test`: `just test test/app_test.dart`, `just test --name "starts a case"`.
 
 ## Issues
 
@@ -73,12 +66,12 @@ All commits follow [Conventional Commits](https://www.conventionalcommits.org/):
 - Renovate merges minor, patch, pin, and digest updates directly into `main` without a PR (`automergeType: branch`) once CI passes on its `renovate/**` branch; it may bypass the PR ruleset for this. Major updates and failed automerges arrive as PRs labeled `dependencies` and `maintenance`.
 - The APK and AAB attached to a release are signed with the release (upload) key from the `github-pages` environment secrets; see `tool/android-signing/`. APKs built by PR and `main` checks stay debug-signed. Never read, print, or commit the keystore or `key.properties`.
 - The AAB is uploaded to Google Play internal testing by hand. Automated Play publishing is out of scope for now.
-- `nix develop` points the local git hooks at `.githooks`; the pre-push hook runs format, analyze, VM tests, and tool tests. Bypass it only deliberately with `git push --no-verify`.
+- `nix develop` points the local git hooks at `.githooks`; the pre-push hook runs `just check` (format, analyze, VM tests, and tool tests). Bypass it only deliberately with `git push --no-verify`.
 
 ## UI language
 
 - The entire visible interface is German.
-- No hardcoded UI text: add new strings to `lib/l10n/app_de.arb` and run `flutter gen-l10n`.
+- No hardcoded UI text: add new strings to `lib/l10n/app_de.arb` and run `just l10n`.
 - The generated `app_localizations*.dart` files are versioned.
 - The app is currently pinned to `Locale('de')` in `lib/app.dart`.
 
@@ -114,10 +107,10 @@ All commits follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 - Test files mirror `lib/`: `lib/features/x/domain/y.dart` has its tests in `test/features/x/domain/y_test.dart`; `lib/ui/` and `lib/core/` mirror to `test/ui/` and `test/core/`.
 - Test a rule at the lowest layer that can observe it: a domain test first, then a widget test that pumps a single page or dialog with fakes. Only a few full-app flows live in `test/app_test.dart`.
-- Tests of the build tools in `tool/` live in `tool/test/`, mirroring `tool/`, and run with `flutter test tool/test`. The end-to-end test of the web build lives in `e2e/`.
+- Tests of the build tools in `tool/` live in `tool/test/`, mirroring `tool/`, and run with `just test-tool`. The end-to-end test of the web build lives in `e2e/`.
 - Shared helpers and fakes live in `test/support/`. Do not copy `pumpApp` and similar helpers into individual files.
 - Tests must not depend on order or shard: no state shared between tests, and every test sets up what it needs.
-- CI splits the tests into shards. Run one locally with `flutter test --total-shards N --shard-index i` (add `--platform chrome` for the web shards).
+- CI splits the tests into shards. Run one locally with `just test --total-shards N --shard-index i` (`just test-web ...` for the web shards).
 - See [`docs/testing.md`](docs/testing.md) for layout, layers, fakes, naming, and sharding.
 
 ## MCP

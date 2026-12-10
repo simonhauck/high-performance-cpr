@@ -1,5 +1,11 @@
 name: Build web release
-description: Build the Flutter web release for GitHub Pages, generate its offline service worker, and verify the app license is bundled. Requires Nix to be installed.
+description: Build the Flutter web release for GitHub Pages with `just web` (or `just e2e-web`, which also runs the end-to-end test) and verify the app license is bundled. Requires Nix to be installed.
+
+inputs:
+  test-e2e:
+    description: "'true' also runs the end-to-end test of the offline web app on the build."
+    required: false
+    default: "false"
 
 runs:
   using: composite
@@ -9,8 +15,7 @@ runs:
       with:
         command: |
           base_href="/${GITHUB_REPOSITORY#*/}/"
-          flutter build web --release --no-web-resources-cdn --base-href "$base_href"
-          dart run tool/web/generate_service_worker.dart build/web
+          just ${{ inputs.test-e2e == 'true' && 'e2e-web' || 'web' }} "$base_href"
 
     - name: Verify app license is bundled
       shell: bash

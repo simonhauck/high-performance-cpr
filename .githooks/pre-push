@@ -2,12 +2,9 @@
 # Fast local guardrail. Bypass with `git push --no-verify`.
 set -euo pipefail
 
-if ! command -v flutter >/dev/null 2>&1; then
-  echo "pre-push: flutter not found; run this inside 'nix develop'." >&2
+if ! command -v just >/dev/null 2>&1 || ! command -v flutter >/dev/null 2>&1; then
+  echo "pre-push: just or flutter not found; run this inside 'nix develop'." >&2
   exit 1
 fi
 
-dart format --output=none --set-exit-if-changed lib test tool e2e
-flutter analyze
-flutter test
-flutter test tool/test
+just check

@@ -51,7 +51,7 @@ runs:
       uses: ./.github/actions/nix
       with:
         flake: .#android
-        command: flutter build appbundle --release
+        command: just aab
 
     - name: Verify app bundle signature
       if: inputs.signing == 'release'

@@ -6,18 +6,14 @@ The public web app is available at <https://simonhauck.github.io/high-performanc
 
 ## Pull requests
 
-Every pull request runs the same checks in CI:
+Every pull request runs the same checks in CI. CI calls the recipes from the `justfile` (`just --list` describes each), so they run locally the same way:
 
-- `dart format --output=none --set-exit-if-changed lib test tool e2e`
-- `flutter analyze`
-- `flutter test`
-- `flutter test --platform chrome`
-- `flutter test tool/test`: unit tests of the build tools, such as the service worker generator
-- `flutter gen-l10n` plus a diff check on `lib/l10n`
-- `flutter build web --release --no-web-resources-cdn` (CanvasKit is self-hosted; the web app must not load resources from Google hosts), followed by `dart run tool/web/generate_service_worker.dart`, which fails if a core file is missing (see [Offline web app](development.md#offline-web-app))
-- `flutter test e2e` on that build: the end-to-end test of the offline web app in headless Chromium (see [`testing.md`](testing.md#end-to-end-test-of-the-web-app))
-- `flutter build apk --release`
-- `flutter build appbundle --release`
+- `just format-check analyze l10n`, plus a diff check that the generated files in `lib/l10n` are up to date
+- `just test` and `just test-web`, in shards
+- `just test-tool`: unit tests of the build tools, such as the service worker generator
+- `just e2e-web`: the release web build exactly as for GitHub Pages (see [Offline web app](development.md#offline-web-app)), then the end-to-end test of the offline web app in headless Chromium on it (see [`testing.md`](testing.md#end-to-end-test-of-the-web-app)); CI passes the base path derived from the repository name
+- `just apk-release` and `just aab`, debug-signed
+- `actionlint` and `nixfmt --check flake.nix`
 - Conventional PR title and exactly one type label
 
 The tests run in parallel shards (two on the VM, three on Chrome); the `Tests passed` job gates them. See [`testing.md`](testing.md).
@@ -73,7 +69,7 @@ Only the release job signs. Its secrets live in the `github-pages` environment, 
 
 The upload key (`release.jks` and `key.properties`) is backed up in the password manager and kept locally in `~/.local/share/high-performance-cpr/android-signing/`. It is stored as the secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`, and `ANDROID_KEY_ALIAS` on the `github-pages` environment. `key.properties` may name the keystore with an optional `storeFile`; without it, Gradle uses `release.jks` next to `key.properties`.
 
-The release job passes the secrets explicitly to the `build-apk` and `build-aab` actions with `signing: release`. Each action writes `android/key.properties`, builds, and runs `tool/android-signing/verify-signature.sh`, which fails unless the artifact's certificate SHA-256 matches the keystore's. An empty secret fails the build instead of falling back to the debug key. Without inputs, the actions build debug-signed, as the PR and `main` checks do. To check a local build: `tool/android-signing/verify-signature.sh build/app/outputs/bundle/release/app-release.aab`. Gradle uses `android/key.properties` when it exists and falls back to the debug key otherwise. For a signed local build, link the file:
+The release job passes the secrets explicitly to the `build-apk` and `build-aab` actions with `signing: release`. Each action writes `android/key.properties`, builds with `just apk-release` or `just aab`, and runs `tool/android-signing/verify-signature.sh`, which fails unless the artifact's certificate SHA-256 matches the keystore's. An empty secret fails the build instead of falling back to the debug key. Without inputs, the actions build debug-signed, as the PR and `main` checks do. To check a local build: `tool/android-signing/verify-signature.sh build/app/outputs/bundle/release/app-release.aab`. Gradle uses `android/key.properties` when it exists and falls back to the debug key otherwise. For a signed local build, link the file:
 
 ```bash
 ln -s ~/.local/share/high-performance-cpr/android-signing/key.properties android/key.properties
