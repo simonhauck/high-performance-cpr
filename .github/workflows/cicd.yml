@@ -89,7 +89,7 @@ jobs:
         uses: ./.github/actions/build-web
 
       # The signing secrets live in the github-pages environment, so only this
-      # job can read them. Upload them with tool/android-signing/upload-secrets.sh.
+      # job can read them.
       - name: Build APK
         uses: ./.github/actions/build-apk
         with:
