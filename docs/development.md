@@ -30,7 +30,7 @@ flutter doctor -v
 
 With direnv, a one-time `direnv allow` is enough; the dev shell is then activated automatically.
 
-`nix develop` also points git at the hooks in `.githooks`. The pre-push hook runs format, analyze, and the VM tests. Bypass it only deliberately with `git push --no-verify`. Without the dev shell, enable the hooks once with:
+`nix develop` also points git at the hooks in `.githooks`. The pre-push hook runs format, analyze, the VM tests, and the tool tests. Bypass it only deliberately with `git push --no-verify`. Without the dev shell, enable the hooks once with:
 
 ```bash
 git config core.hooksPath .githooks
@@ -93,6 +93,7 @@ dart format --output=none --set-exit-if-changed lib test tool e2e
 flutter analyze
 flutter test
 flutter test --platform chrome
+flutter test tool/test   # unit tests of the build tools under tool/
 ```
 
 ## Builds
@@ -116,7 +117,7 @@ flutter build appbundle --release # same signing rule as the release APK
 
 The web app caches itself through its own service worker, so it starts without the network after the first load. `web/index.html` registers `service_worker.js`; `web/flutter_bootstrap.js` deliberately passes no `serviceWorkerSettings`, because Flutter's own `flutter_service_worker.js` caches nothing.
 
-`tool/web/generate_service_worker.dart` turns the template `tool/web/service_worker.js` into `build/web/service_worker.js`. It lists the build files as the precache list (without debug symbols and the renderers of a `--wasm` build) and derives the cache name `hp-cpr-<content hash>` from them, so every changed build gets a new cache. It fails if a core file is missing. The rules live as pure functions in `tool/web/service_worker_generator.dart` and are unit-tested in `test/tool/web/`.
+`tool/web/generate_service_worker.dart` turns the template `tool/web/service_worker.js` into `build/web/service_worker.js`. It lists the build files as the precache list (without debug symbols and the renderers of a `--wasm` build) and derives the cache name `hp-cpr-<content hash>` from them, so every changed build gets a new cache. It fails if a core file is missing. The rules live as pure functions in `tool/web/service_worker_generator.dart` and are unit-tested in `tool/test/web/` (`flutter test tool/test`).
 
 - The worker serves the app shell and all build files cache-first; `font-fallback/…` requests get an immediate 404 and are never cached.
 - A new version downloads completely into its own cache in the background (bypassing the HTTP cache) and waits. The start page then shows "Neue Version verfügbar" with "Jetzt neu starten", but never while a Reanimationsfall is active. Without the tap, the new version takes over once all app windows are closed. Old caches are deleted when it activates.
@@ -165,7 +166,7 @@ lib/
 └── l10n/                     # German ARB file and generated localizations
 test/                         # mirrors lib/; fakes and helpers under test/support/ (see docs/testing.md)
 e2e/                          # end-to-end test of the web release build in headless Chromium
-tool/                         # build tools (service worker generator, legal pages, signing checks)
+tool/                         # build tools (service worker generator, legal pages, signing checks); their tests under tool/test/
 android/, web/                # platform targets
 flake.nix                     # Nix dev shell
 ```

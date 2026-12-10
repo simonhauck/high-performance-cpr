@@ -28,6 +28,12 @@ jobs:
             flutter gen-l10n
             git diff --exit-code -- lib/l10n
 
+      # Runs outside the test shards: the Chrome runner cannot load tool/.
+      - name: Test the build tools
+        uses: ./.github/actions/nix
+        with:
+          command: flutter test tool/test
+
       - name: Build web
         uses: ./.github/actions/build-web
 

@@ -10,3 +10,4 @@ fi
 dart format --output=none --set-exit-if-changed lib test tool e2e
 flutter analyze
 flutter test
+flutter test tool/test

@@ -21,7 +21,7 @@ Beside the mirrored tests there are:
 
 - `test/app_test.dart`: a few flows through the whole app (first start, navigation, one case from start to summary).
 - `test/support/`: shared helpers and fakes.
-- `test/tool/`: unit tests of the Dart build tools under `tool/`, such as the service worker generator. They run on the VM only. The Chrome test runner compiles every file under `test/` but cannot load files outside it, so such a test file is marked `@TestOn('vm')` and imports its cases conditionally, with `test/support/no_tests.dart` as the web stand-in.
+- `tool/test/` (outside `test/`): unit tests of the Dart build tools under `tool/`, such as the service worker generator. `tool/test/<path>/<name>_test.dart` tests `tool/<path>/<name>.dart`. They are plain VM tests; they live outside `test/` because the Chrome test runner cannot load files under `tool/`. Run them with `flutter test tool/test`.
 - `e2e/` (outside `test/`): the end-to-end test of the web app; see [below](#end-to-end-test-of-the-web-app).
 
 ## Layers
@@ -63,7 +63,7 @@ The `test` job in `.github/workflows/checks.yml` is a matrix. Each entry runs `f
 
 On Chrome every test file is compiled and loaded separately, so many tiny files cost time there; group tests into a file per topic rather than one file per test. Locally, the unsharded Chrome run takes about 150 s; each of the three shards takes about 105 s.
 
-The pre-push hook stays unsharded and runs `flutter test`.
+The tool tests in `tool/test/` take a few seconds and are not sharded; CI runs them in the `Analyze and build web` job before the web build. The pre-push hook stays unsharded and runs `flutter test` and `flutter test tool/test`.
 
 ### Reproducing a failing shard
 

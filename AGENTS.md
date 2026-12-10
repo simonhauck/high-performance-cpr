@@ -21,6 +21,7 @@ dart format --output=none --set-exit-if-changed lib test tool e2e
 flutter analyze
 flutter test
 flutter test --platform chrome
+flutter test tool/test
 ```
 
 Builds:
@@ -72,7 +73,7 @@ All commits follow [Conventional Commits](https://www.conventionalcommits.org/):
 - Renovate merges minor, patch, pin, and digest updates directly into `main` without a PR (`automergeType: branch`) once CI passes on its `renovate/**` branch; it may bypass the PR ruleset for this. Major updates and failed automerges arrive as PRs labeled `dependencies` and `maintenance`.
 - The APK and AAB attached to a release are signed with the release (upload) key from the `github-pages` environment secrets; see `tool/android-signing/`. APKs built by PR and `main` checks stay debug-signed. Never read, print, or commit the keystore or `key.properties`.
 - The AAB is uploaded to Google Play internal testing by hand. Automated Play publishing is out of scope for now.
-- `nix develop` points the local git hooks at `.githooks`; the pre-push hook runs format, analyze, and VM tests. Bypass it only deliberately with `git push --no-verify`.
+- `nix develop` points the local git hooks at `.githooks`; the pre-push hook runs format, analyze, VM tests, and tool tests. Bypass it only deliberately with `git push --no-verify`.
 
 ## UI language
 
@@ -113,6 +114,7 @@ All commits follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 - Test files mirror `lib/`: `lib/features/x/domain/y.dart` has its tests in `test/features/x/domain/y_test.dart`; `lib/ui/` and `lib/core/` mirror to `test/ui/` and `test/core/`.
 - Test a rule at the lowest layer that can observe it: a domain test first, then a widget test that pumps a single page or dialog with fakes. Only a few full-app flows live in `test/app_test.dart`.
+- Tests of the build tools in `tool/` live in `tool/test/`, mirroring `tool/`, and run with `flutter test tool/test`. The end-to-end test of the web build lives in `e2e/`.
 - Shared helpers and fakes live in `test/support/`. Do not copy `pumpApp` and similar helpers into individual files.
 - Tests must not depend on order or shard: no state shared between tests, and every test sets up what it needs.
 - CI splits the tests into shards. Run one locally with `flutter test --total-shards N --shard-index i` (add `--platform chrome` for the web shards).

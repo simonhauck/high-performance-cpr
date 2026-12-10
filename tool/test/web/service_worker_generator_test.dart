@@ -1,12 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../../tool/web/service_worker_generator.dart';
+import '../../web/service_worker_generator.dart';
 
 /// A minimal build that contains every core file.
 const _coreBuild = coreFiles;
 
-/// Defines the tests; see service_worker_generator_test.dart.
-void defineTests() {
+void main() {
   group('precacheList', () {
     test('lists every app file, sorted', () {
       expect(
