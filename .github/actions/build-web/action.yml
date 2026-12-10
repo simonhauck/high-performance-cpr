@@ -10,10 +10,25 @@ runs:
         command: |
           base_href="/${GITHUB_REPOSITORY#*/}/"
           flutter build web --release --no-web-resources-cdn --base-href "$base_href"
+          tool/web/generate_service_worker.sh build/web
 
     - name: Verify CanvasKit is self-hosted
       shell: bash
       run: grep -q '"useLocalCanvasKit":true' build/web/flutter_bootstrap.js
+
+    - name: Verify the offline service worker
+      shell: bash
+      run: |
+        worker=build/web/service_worker.js
+        test -f "$worker"
+        for file in index.html main.dart.js flutter_bootstrap.js manifest.json \
+          canvaskit/canvaskit.js canvaskit/canvaskit.wasm \
+          canvaskit/chromium/canvaskit.js canvaskit/chromium/canvaskit.wasm \
+          assets/assets/fonts/Roboto-Regular.ttf; do
+          grep -qF "\"$file\"" "$worker" || { echo "$worker does not precache $file" >&2; exit 1; }
+        done
+        ! grep -q '__HP_' "$worker"
+        ! grep -q 'serviceWorkerSettings' build/web/flutter_bootstrap.js
 
     - name: Verify app license is bundled
       shell: bash

@@ -966,9 +966,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tutorialInstallBody =>
-      'Installiert öffnet sich HP-CPR wie eine normale App vom Startbildschirm oder aus dem Programmmenü, in einem eigenen Fenster ohne Browserleiste.';
+      'Installiert öffnet sich HP-CPR wie eine normale App vom Startbildschirm oder aus dem Programmmenü, in einem eigenen Fenster ohne Browserleiste. Nach dem ersten Öffnen funktioniert sie auch ohne Internetverbindung.';
 
   @override
   String get tutorialInstallActiveCaseBody =>
       'Die Installation ist nach dem laufenden Reanimationsfall über „App installieren“ im Menü möglich.';
+
+  @override
+  String get updateNoticeMessage => 'Neue Version verfügbar';
+
+  @override
+  String get updateNoticeAction => 'Jetzt neu starten';
 }

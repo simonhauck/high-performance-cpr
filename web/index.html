@@ -80,6 +80,62 @@
     })();
   </script>
   <script>
+    // Offline support and background updates (service_worker.js is generated
+    // by tool/web/generate_service_worker.sh). A new version may already be
+    // waiting before Flutter boots, so keep the state for the app and tell it
+    // when something changed.
+    (function () {
+      var state = window.__hpUpdate = { waiting: false, activate: function () {} };
+      if (!('serviceWorker' in navigator)) return;
+      var registration = null;
+      var activating = false;
+      function notify() { window.dispatchEvent(new Event('hp-update-change')); }
+      function check() {
+        var waiting = !!(registration && registration.waiting);
+        if (waiting === state.waiting) return;
+        state.waiting = waiting;
+        notify();
+      }
+      function track(worker) {
+        if (worker) worker.addEventListener('statechange', check);
+      }
+      state.activate = function () {
+        var waiting = registration && registration.waiting;
+        if (!waiting) return;
+        activating = true;
+        waiting.postMessage({ type: 'skip-waiting' });
+      };
+      // Reload only when the app asked for the new version; the first install
+      // also takes control, without a reload.
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (activating) window.location.reload();
+      });
+      window.addEventListener('load', function () {
+        navigator.serviceWorker
+          .register(new URL('service_worker.js', document.baseURI).href, {
+            updateViaCache: 'none',
+          })
+          .then(function (reg) {
+            registration = reg;
+            track(reg.installing);
+            track(reg.waiting);
+            reg.addEventListener('updatefound', function () {
+              track(reg.installing);
+            });
+            check();
+          })
+          .catch(function () {
+            // No worker (e.g. `flutter run`): the app works online only.
+          });
+      });
+      // Look for a new version whenever the app returns to the foreground.
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState !== 'visible' || !registration) return;
+        registration.update().catch(function () {});
+      });
+    })();
+  </script>
+  <script>
     (function () {
       var splash = document.getElementById('splash');
       var done = false;

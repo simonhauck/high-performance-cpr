@@ -13,7 +13,7 @@ Every pull request runs the same checks in CI:
 - `flutter test`
 - `flutter test --platform chrome`
 - `flutter gen-l10n` plus a diff check on `lib/l10n`
-- `flutter build web --release --no-web-resources-cdn` (CanvasKit is self-hosted; the web app must not load resources from Google hosts)
+- `flutter build web --release --no-web-resources-cdn` (CanvasKit is self-hosted; the web app must not load resources from Google hosts), followed by `tool/web/generate_service_worker.sh`; CI checks that the generated `service_worker.js` precaches the core files (see [Offline web app](development.md#offline-web-app))
 - `flutter build apk --release`
 - `flutter build appbundle --release`
 - Conventional PR title and exactly one type label
@@ -44,6 +44,8 @@ release-please keeps one release PR open. Merge it when you want to cut a releas
 - `high-performance-cpr-<version>.apk`: release-mode, signed with the release key (see [Android signing](#android-signing)), for direct installs
 - `high-performance-cpr-<version>.aab`: Android App Bundle signed with the same key, for manual upload to Google Play internal testing
 - `high-performance-cpr-web-<version>.zip`
+
+Installed web apps pick up a new release in the background: the browser finds the new service worker within about ten minutes (GitHub Pages caches for 600 s), downloads the whole build, and the app offers "Jetzt neu starten" on the start page. Users who never tap it get the new version at the next start after all app windows were closed.
 
 The release PR itself does not run CI because release-please uses `GITHUB_TOKEN`. The merged release commit is checked before anything is tagged or deployed.
 

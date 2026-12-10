@@ -230,6 +230,10 @@ void main() {
 
       await goToInstallPage(tester);
       expect(find.text('App installieren'), findsNWidgets(2)); // title, button
+      expect(
+        find.textContaining('auch ohne Internetverbindung'),
+        findsOneWidget,
+      );
 
       await tester.tap(find.widgetWithText(FilledButton, 'App installieren'));
       await tester.pumpAndSettle();

@@ -12,6 +12,8 @@ import 'package:high_performance_cpr/features/settings/data/disclaimer_store.dar
 import 'package:high_performance_cpr/features/settings/domain/app_settings.dart';
 import 'package:high_performance_cpr/features/tutorial/data/tutorial_store.dart';
 import 'package:high_performance_cpr/features/tutorial/presentation/demo_start_request.dart';
+import 'package:high_performance_cpr/features/update/data/app_updater_factory.dart';
+import 'package:high_performance_cpr/features/update/domain/app_updater.dart';
 import 'package:high_performance_cpr/l10n/app_localizations.dart';
 import 'package:high_performance_cpr/ui/navigation/app_routes.dart';
 import 'package:high_performance_cpr/ui/theme/app_font.dart';
@@ -28,6 +30,7 @@ class HpCprApp extends StatefulWidget {
     this.disclaimerStore,
     this.tutorialStore,
     this.appInstaller,
+    this.appUpdater,
     this.showFirstStartDialogs = true,
   });
 
@@ -53,6 +56,9 @@ class HpCprApp extends StatefulWidget {
   /// Injectable for tests; defaults to the browser install prompt on the web.
   final AppInstaller? appInstaller;
 
+  /// Injectable for tests; defaults to the service worker update on the web.
+  final AppUpdater? appUpdater;
+
   /// Whether the Rechtlicher Hinweis and the Anleitung open automatically on
   /// the first start. `main` turns this off in debug builds.
   final bool showFirstStartDialogs;
@@ -77,6 +83,8 @@ class _HpCprAppState extends State<HpCprApp> {
   late final AppInstaller _appInstaller =
       widget.appInstaller ?? createAppInstaller();
   late final bool _ownsAppInstaller = widget.appInstaller == null;
+  late final AppUpdater _appUpdater = widget.appUpdater ?? createAppUpdater();
+  late final bool _ownsAppUpdater = widget.appUpdater == null;
   final DemoStartRequest _demoStartRequest = DemoStartRequest();
   late final ReanimationsfallSession _session = ReanimationsfallSession(
     store: _store,
@@ -97,6 +105,7 @@ class _HpCprAppState extends State<HpCprApp> {
     if (_ownsSettings) _settings.dispose();
     _demoStartRequest.dispose();
     if (_ownsAppInstaller) _appInstaller.dispose();
+    if (_ownsAppUpdater) _appUpdater.dispose();
     super.dispose();
   }
 
@@ -139,6 +148,7 @@ class _HpCprAppState extends State<HpCprApp> {
         vibrator: _vibrator,
         session: _session,
         disclaimerStore: _disclaimerStore,
+        appUpdater: _appUpdater,
         showFirstStartDialogs: widget.showFirstStartDialogs,
       ),
     );

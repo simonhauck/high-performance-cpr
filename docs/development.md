@@ -101,6 +101,8 @@ flutter test --platform chrome
 # Web release, output under build/web. CanvasKit is served from the build and the
 # UI font (Roboto) is bundled, so the web app never contacts Google servers.
 flutter build web --release --no-web-resources-cdn
+# Then generate the offline service worker (build/web/service_worker.js):
+tool/web/generate_service_worker.sh
 
 # Android APKs, output under build/app/outputs/flutter-apk/
 flutter build apk --debug
@@ -108,6 +110,26 @@ flutter build apk --release # debug-signed unless android/key.properties exists 
 
 # Android App Bundle for Google Play, output under build/app/outputs/bundle/release/
 flutter build appbundle --release # same signing rule as the release APK
+```
+
+### Offline web app
+
+The web app caches itself through its own service worker, so it starts without the network after the first load. `web/index.html` registers `service_worker.js`; `web/flutter_bootstrap.js` deliberately passes no `serviceWorkerSettings`, because Flutter's own `flutter_service_worker.js` caches nothing.
+
+`tool/web/generate_service_worker.sh` turns the template `tool/web/service_worker.js` into `build/web/service_worker.js`. It lists the build files as the precache list (without debug symbols and the renderers of a `--wasm` build) and derives the cache name `hp-cpr-<content hash>` from them, so every changed build gets a new cache. It fails if a core file is missing.
+
+- The worker serves the app shell and all build files cache-first; `font-fallback/…` requests get an immediate 404 and are never cached.
+- A new version downloads completely into its own cache in the background (bypassing the HTTP cache) and waits. The start page then shows "Neue Version verfügbar" with "Jetzt neu starten", but never while a Reanimationsfall is active. Without the tap, the new version takes over once all app windows are closed. Old caches are deleted when it activates.
+- `flutter run` has no service worker; the registration fails silently and the app works online only.
+
+To try it locally, serve the release build under the Pages base path, for example:
+
+```bash
+flutter build web --release --no-web-resources-cdn --base-href /high-performance-cpr/
+tool/web/generate_service_worker.sh
+mkdir -p /tmp/hp-cpr-pages && ln -sfn "$PWD/build/web" /tmp/hp-cpr-pages/high-performance-cpr
+nix shell nixpkgs#python3 --command python3 -m http.server 8080 --directory /tmp/hp-cpr-pages
+# open http://localhost:8080/high-performance-cpr/, reload once, then go offline in DevTools
 ```
 
 ## Localization
