@@ -31,6 +31,8 @@
             platformToolsVersion = "latest";
             buildToolsVersions = [ "36.0.0" ];
             platformVersions = [
+              # The vibration plugin hardcodes compileSdk 34.
+              "34"
               "35"
               "36"
             ];
