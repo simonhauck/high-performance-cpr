@@ -77,7 +77,9 @@ ln -s ~/.local/share/high-performance-cpr/android-signing/key.properties android
 
 ## CI caches
 
-The `setup` action restores the Nix store, pub, and Gradle caches. The Nix store cache key contains the job's prefix (`nix-ci`, `nix-android`), the OS, the installed Nix version, and the hash of `flake.lock`. `determinate-nix-action@v3` installs the latest Nix on every run, and `cache-nix-action` cannot merge a store database saved by a Nix version with a different schema; with the version in the key, a Nix update starts with fresh caches instead of failing.
+The `setup` action restores the Nix store, pub, and Gradle caches. The Nix store cache key contains the job's prefix (`nix-ci`, `nix-android`), the OS, the installed Nix version, and the hash of `flake.lock`. With the version in the key, a Nix update starts with fresh caches.
+
+`determinate-nix-action` is pinned to 3.24.5: Determinate Nix 3.25.0 adds a `provenance` column to the store database, and `cache-nix-action` fails to merge that database on every cache restore ([cache-nix-action#372](https://github.com/nix-community/cache-nix-action/issues/372)). Remove the pin in `.github/actions/setup/action.yml` once that issue is fixed.
 
 If a restored cache still breaks the setup, run the **Delete caches** workflow from the Actions tab (`gh workflow run delete-caches.yml -f key-prefix=nix-`). It deletes every cache whose key starts with the given prefix; the next run of each job builds without it and saves a new one.
 

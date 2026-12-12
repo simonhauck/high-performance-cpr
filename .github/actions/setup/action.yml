@@ -21,8 +21,12 @@ inputs:
 runs:
   using: composite
   steps:
+    # Pinned below 3.25.0: its Nix store database has an extra provenance
+    # column that cache-nix-action cannot merge on restore
+    # (https://github.com/nix-community/cache-nix-action/issues/372).
+    # Lift the pin once that issue is fixed.
     - name: Install Nix
-      uses: DeterminateSystems/determinate-nix-action@v3
+      uses: DeterminateSystems/determinate-nix-action@v3.24.5
 
     # cache-nix-action merges the restored Nix database into the installed
     # one, which fails when the two Nix versions use different schemas. The
