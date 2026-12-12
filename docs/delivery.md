@@ -75,6 +75,12 @@ The release job passes the secrets explicitly to the `build-apk` and `build-aab`
 ln -s ~/.local/share/high-performance-cpr/android-signing/key.properties android/key.properties
 ```
 
+## CI caches
+
+The `setup` action restores the Nix store, pub, and Gradle caches. The Nix store cache key contains the job's prefix (`nix-ci`, `nix-android`), the OS, the installed Nix version, and the hash of `flake.lock`. `determinate-nix-action@v3` installs the latest Nix on every run, and `cache-nix-action` cannot merge a store database saved by a Nix version with a different schema; with the version in the key, a Nix update starts with fresh caches instead of failing.
+
+If a restored cache still breaks the setup, run the **Delete caches** workflow from the Actions tab (`gh workflow run delete-caches.yml -f key-prefix=nix-`). It deletes every cache whose key starts with the given prefix; the next run of each job builds without it and saves a new one.
+
 ## Rollback
 
 Revert the bad commit on `main` and merge a new release PR. The live page stays on the previous release until the new release is published. For the APK, use the previous GitHub Release asset. Play Store rollback will be documented with the Play workflow.

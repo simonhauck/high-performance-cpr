@@ -6,7 +6,7 @@ inputs:
     description: Cache key prefix without the OS suffix, for example nix-ci.
     required: true
   nix-restore-prefixes:
-    description: Newline-separated cache key prefixes to restore first. Defaults to the prefix of nix-cache-prefix.
+    description: Newline-separated cache key prefixes without the OS suffix, for example nix-ci, to restore from when the primary key misses. Defaults to nix-cache-prefix.
     required: false
     default: ""
   save-nix-cache:
@@ -24,11 +24,38 @@ runs:
     - name: Install Nix
       uses: DeterminateSystems/determinate-nix-action@v3
 
+    # cache-nix-action merges the restored Nix database into the installed
+    # one, which fails when the two Nix versions use different schemas. The
+    # Nix version in the key keeps every Nix release on its own caches.
+    - name: Compute Nix cache keys
+      id: nix-cache-keys
+      shell: bash
+      env:
+        CACHE_PREFIX: ${{ inputs.nix-cache-prefix }}
+        RESTORE_PREFIXES: ${{ inputs.nix-restore-prefixes || inputs.nix-cache-prefix }}
+        FLAKE_LOCK_HASH: ${{ hashFiles('**/flake.lock') }}
+      run: |
+        set -euo pipefail
+        # "nix (Determinate Nix 3.25.0) 2.33.0" -> "nix-Determinate-Nix-3.25.0-2.33.0"
+        version=$(nix --version | tr -cs 'A-Za-z0-9.' '-' | sed 's/^-*//; s/-*$//')
+        echo "Nix version for the cache keys: $version"
+        echo "primary-key=${CACHE_PREFIX}-${RUNNER_OS}-${version}-${FLAKE_LOCK_HASH}" >>"$GITHUB_OUTPUT"
+        {
+          echo "restore-prefixes<<EOF"
+          while IFS= read -r prefix; do
+            prefix="${prefix//[[:space:]]/}"
+            if [ -n "$prefix" ]; then
+              echo "${prefix}-${RUNNER_OS}-${version}-"
+            fi
+          done <<<"$RESTORE_PREFIXES"
+          echo "EOF"
+        } >>"$GITHUB_OUTPUT"
+
     - name: Cache Nix store
       uses: nix-community/cache-nix-action@v7
       with:
-        primary-key: ${{ inputs.nix-cache-prefix }}-${{ runner.os }}-${{ hashFiles('**/flake.lock') }}
-        restore-prefixes-first-match: ${{ inputs.nix-restore-prefixes || format('{0}-{1}-', inputs.nix-cache-prefix, runner.os) }}
+        primary-key: ${{ steps.nix-cache-keys.outputs.primary-key }}
+        restore-prefixes-first-match: ${{ steps.nix-cache-keys.outputs.restore-prefixes }}
         save: ${{ inputs.save-nix-cache }}
 
     - name: Cache pub packages

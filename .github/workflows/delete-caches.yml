@@ -1,0 +1,41 @@
+name: Delete caches
+
+# Run by hand from the Actions tab when a restored cache breaks CI, for
+# example a Nix store cache that the installed Nix cannot merge. The next
+# run of each job builds without the cache and saves a fresh one.
+on:
+  workflow_dispatch:
+    inputs:
+      key-prefix:
+        description: Delete every Actions cache whose key starts with this prefix (nix- covers nix-ci, nix-android, and nix-release).
+        required: true
+        default: nix-
+
+permissions:
+  actions: write
+
+jobs:
+  delete:
+    name: Delete caches
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete matching caches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          KEY_PREFIX: ${{ inputs.key-prefix }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEY_PREFIX" ]; then
+            echo "::error::The key prefix must not be empty."
+            exit 1
+          fi
+          caches=$(gh cache list --key "$KEY_PREFIX" --limit 1000 --json id,key --jq '.[] | [.id, .key] | @tsv')
+          if [ -z "$caches" ]; then
+            echo "No caches with a key starting with '$KEY_PREFIX'."
+            exit 0
+          fi
+          while IFS=$'\t' read -r id key; do
+            echo "Deleting $key"
+            gh cache delete "$id"
+          done <<<"$caches"

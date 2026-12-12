@@ -80,8 +80,8 @@ jobs:
         with:
           nix-cache-prefix: nix-release
           nix-restore-prefixes: |
-            nix-ci-${{ runner.os }}-
-            nix-android-${{ runner.os }}-
+            nix-ci
+            nix-android
           save-nix-cache: false
           gradle-cache: true
 
