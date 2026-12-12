@@ -1,7 +1,7 @@
 name: high_performance_cpr
 description: "Companion app for the High-Performance CPR standard"
 publish_to: 'none'
-version: 0.5.0+5
+version: 0.6.0+6
 
 environment:
   sdk: ^3.13.3

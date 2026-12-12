@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.6.0](https://github.com/simonhauck/high-performance-cpr/compare/v0.5.0...v0.6.0) (2026-12-10)
+
+
+### Features
+
+* **start:** let users start a new case over an unfinished one ([#135](https://github.com/simonhauck/high-performance-cpr/issues/135)) ([48c3e98](https://github.com/simonhauck/high-performance-cpr/commit/48c3e98bd766b091627070f2a21b448cce769159))
+* **start:** show the app icon and High-Performance CPR ([#128](https://github.com/simonhauck/high-performance-cpr/issues/128)) ([da7847e](https://github.com/simonhauck/high-performance-cpr/commit/da7847e5cb86f1e661bdafab776d2177cd6b9999))
+* **vibration:** vibrate regardless of the touch feedback setting ([#140](https://github.com/simonhauck/high-performance-cpr/issues/140)) ([5476aa1](https://github.com/simonhauck/high-performance-cpr/commit/5476aa1aa5b3f1c493de94b2c305c06aeb160fb7))
+* **web:** add an install prompt for the web app ([#133](https://github.com/simonhauck/high-performance-cpr/issues/133)) ([f415c40](https://github.com/simonhauck/high-performance-cpr/commit/f415c40afc5f79cd5b514eb29a8d3028a0839744))
+* **web:** make the installed web app work offline ([#141](https://github.com/simonhauck/high-performance-cpr/issues/141)) ([6058d79](https://github.com/simonhauck/high-performance-cpr/commit/6058d794e6e62c5e98db016dd8ae0c7e1c8e96be))
+
 ## [0.5.0](https://github.com/simonhauck/high-performance-cpr/compare/v0.4.0...v0.5.0) (2026-11-29)
 
 
